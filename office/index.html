@@ -466,6 +466,7 @@ function renderScene() {
   hot.style.height = h.h + "%";
   hot.setAttribute("aria-label", m.name + " 선택");
   hot.setAttribute("aria-pressed", String(S.sel === m.id));
+  hot.dataset.m = m.id;
 
   tag.style.setProperty("--c", m.color || "#8fcbe0");
   tag.style.left = (h.x + h.w / 2) + "%";
@@ -840,6 +841,9 @@ $("#dbgtg").addEventListener("click", (e) => {
 });
 $("#btn-bg").addEventListener("click", () => openTab("bg", true));
 $("#refresh").addEventListener("click", () => loadData(true));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && S.sel) { S.sel = null; renderScene(); }
+});
 
 /* ---------- 자료 ---------- */
 async function loadData(force) {
