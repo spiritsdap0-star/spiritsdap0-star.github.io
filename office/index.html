@@ -898,7 +898,7 @@ document.addEventListener("click", (e) => {
     }
     return;
   }
-  const tn = e.target.closest("[data-tone]");
+  const tn = e.target.closest("#tonebar button[data-tone]");
   if (tn) { setTone(tn.dataset.tone); return; }
 
   const jump = e.target.closest("[data-tab-jump]");
