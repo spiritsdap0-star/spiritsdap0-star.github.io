@@ -101,6 +101,26 @@
     -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
   .chips.left{left:10px}
   .chips.right{right:10px}
+
+  .chips.tonebar{left:10px;right:auto;top:auto;bottom:10px}
+  .chips.tonebar button{padding:2px 8px;font-size:10.2px}
+
+  /* 추세 차트 */
+  .chartwrap{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fdfbf7;padding:9px 11px 7px}
+  .chartwrap svg{display:block;width:100%;height:auto;max-width:540px;overflow:visible}
+  .chartwrap .ax{font-size:8.5px;font-weight:700;fill:#988d7f;font-variant-numeric:tabular-nums}
+  .chartwrap .grid{stroke:#e9e2d6;stroke-width:1;stroke-dasharray:3 4}
+  .chartwrap .vline{fill:none;stroke:#4e9dbd;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .chartwrap .uarea{fill:#4e9dbd;opacity:.10}
+  .chartwrap .uline{fill:none;stroke:#2f8f6b;stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round}
+  .chartwrap .dotv{fill:#4e9dbd;stroke:#fdfbf7;stroke-width:1.2}
+  .chartwrap .dotu{fill:#2f8f6b;stroke:#fdfbf7;stroke-width:1}
+  .chartwrap .last{font-size:9px;font-weight:900;fill:#3d7f9c}
+  .clg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:10.6px;font-weight:700;color:#8b8172}
+  .clg i{display:inline-block;width:12px;height:2px;border-radius:2px;margin-right:4px;vertical-align:2px}
+  .clg i.v{background:#4e9dbd}
+  .clg i.u{background:#2f8f6b}
+  .clg b{color:#5c5349;font-variant-numeric:tabular-nums}
   .chips button{border:0;background:transparent;color:rgba(255,250,240,.78);border-radius:999px;
     padding:3px 9px;font-size:10.8px;font-weight:800;line-height:1.35;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s}
   .chips button:hover{color:#fff;background:rgba(255,255,255,.12)}
@@ -234,7 +254,7 @@
   .bglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
   .bgcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
   .bgcard.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(78,157,189,.18)}
-  .bgthumb{position:relative;aspect-ratio:1402/1122;background:#1b1916;overflow:hidden}
+  .bgthumb{position:relative;aspect-ratio:1402/1088;background:#1b1916;overflow:hidden}
   .bgthumb img{width:100%;height:100%;object-fit:cover;display:block}
   .bgthumb .tt{position:absolute;inset:0;pointer-events:none}
   .bgthumb[data-tone="day"] img{filter:brightness(1.06) saturate(1.04)}
@@ -339,6 +359,7 @@
         <button type="button" id="dbgtg" aria-pressed="false">⌗ <span class="em">영역</span></button>
       </div>
       <div class="chips right" id="bgbar" role="group" aria-label="배경 전환"></div>
+      <div class="chips tonebar" id="tonebar" role="group" aria-label="빛 톤"></div>
       <button class="hot" type="button" id="hot" aria-pressed="false" aria-label="하루 선택"></button>
       <span class="tag" id="tag"><i></i>하루</span>
       <div class="bub" id="bub" hidden></div>
@@ -383,7 +404,7 @@ const num = (v) => {
 };
 
 let DATA = null;
-const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false };
+const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
 
 const TONES = ["sunset", "day", "night"];
 
@@ -406,6 +427,35 @@ function restoreBg() {
   try { saved = localStorage.getItem("office-bg"); } catch (e) {}
   S.bg = (saved && bgById(saved)) ? saved : ((backgrounds()[0] || {}).id || null);
 }
+function storeTone(t) {
+  try { localStorage.setItem("office-tone", t); } catch (e) {}
+}
+function restoreTone() {
+  let saved = null;
+  try { saved = localStorage.getItem("office-tone"); } catch (e) {}
+  S.tone = (saved && TONES.indexOf(saved) >= 0) ? saved : (((curBg() || {}).tone) || "sunset");
+  if (TONES.indexOf(S.tone) < 0) S.tone = "sunset";
+}
+function applyTone() {
+  const stage = $("#stage");
+  if (stage) stage.setAttribute("data-tone", S.tone);
+  $$("#tonebar button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.tone === S.tone)));
+}
+function renderTone() {
+  const bar = $("#tonebar");
+  if (!bar) return;
+  bar.innerHTML = [["sunset", "노을"], ["day", "낮"], ["night", "밤"]].map((t) =>
+    '<button type="button" data-tone="' + t[0] + '" aria-pressed="' + (S.tone === t[0]) + '">' + t[1] + "</button>"
+  ).join("");
+}
+function setTone(t) {
+  if (TONES.indexOf(t) < 0) return;
+  S.tone = t;
+  storeTone(t);
+  applyTone();
+  renderTone();
+  toast(t === "sunset" ? "노을빛으로 바꿨어요" : (t === "day" ? "낮빛으로 바꿨어요" : "밤빛으로 바꿨어요"));
+}
 function applyBg() {
   const b = curBg();
   const stage = $("#stage");
@@ -413,8 +463,9 @@ function applyBg() {
   if (!b || !stage || !img) return;
   img.src = b.webp || b.file;
   img.alt = b.alt || (b.name + " 배경");
-  if (b.aspect) stage.style.aspectRatio = b.aspect;
-  stage.setAttribute("data-tone", TONES.indexOf(b.tone) >= 0 ? b.tone : "sunset");
+  const ar = String(b.aspect || "").replace(/\//g, "/");
+  if (ar) stage.style.aspectRatio = ar;
+  applyTone();
   $$("#bgbar button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.bg === b.id)));
 }
 
@@ -600,6 +651,52 @@ function panelRev() {
     '<p class="row-note" style="margin-top:12px">기준 ' + esc(stamp(rb.asOf)) + (rb.note ? " · " + esc(rb.note) : "") + "</p>";
 }
 
+function chartHTML(hist) {
+  const days = (Array.isArray(hist) ? hist : []).slice(-15);
+  if (!days.length) return "";
+  const W = 340, H = 132, padL = 30, padR = 10, padT = 14, padB = 22;
+  let maxV = 1;
+  days.forEach((d) => { maxV = Math.max(maxV, Number(d.v) || 0, Number(d.u) || 0); });
+  let top = Math.ceil(maxV / 50) * 50;
+  if (top < 50) top = 50;
+  const n = days.length;
+  const X = (i) => padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1));
+  const Y = (v) => padT + (H - padT - padB) * (1 - v / top);
+  const md = (s) => { const p = String(s).split("-"); return (+p[1]) + "/" + (+p[2]); };
+  const base = H - padB;
+  const vp = [], up = [], dots = [];
+  days.forEach((d, i) => {
+    const x = X(i), yv = Y(Number(d.v) || 0), yu = Y(Number(d.u) || 0);
+    vp.push((i ? "L" : "M") + x.toFixed(1) + " " + yv.toFixed(1));
+    up.push((i ? "L" : "M") + x.toFixed(1) + " " + yu.toFixed(1));
+    dots.push('<circle class="dotv" cx="' + x.toFixed(1) + '" cy="' + yv.toFixed(1) + '" r="2.1"><title>' + md(d.d) + " · 조회 " + d.v + "</title></circle>");
+    dots.push('<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + yu.toFixed(1) + '" r="1.7"><title>' + md(d.d) + " · 순방문 " + d.u + "</title></circle>");
+  });
+  const area = "M" + X(0).toFixed(1) + " " + base.toFixed(1) + " " + vp.join(" ").replace(/^M/, "L") +
+    " L" + X(n - 1).toFixed(1) + " " + base.toFixed(1) + " Z";
+  const grid = [0, top / 2, top].map((t) => {
+    const y = Y(t);
+    return '<line class="grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"></line>' +
+      '<text class="ax" x="' + (padL - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + num(t) + "</text>";
+  }).join("");
+  const idx = n <= 3 ? days.map((d, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
+  const xl = idx.map((i) => '<text class="ax" x="' + X(i).toFixed(1) + '" y="' + (H - 6) +
+    '" text-anchor="' + (i === 0 ? "start" : (i === n - 1 ? "end" : "middle")) + '">' + md(days[i].d) + "</text>").join("");
+  const lastV = days[n - 1];
+  const lastLabel = '<text class="last" x="' + Math.min(X(n - 1), W - padR - 4).toFixed(1) + '" y="' + (Y(Number(lastV.v) || 0) - 6).toFixed(1) + '" text-anchor="end">' + num(lastV.v) + "</text>";
+  const best = days.reduce((a, b) => ((Number(b.v) || 0) > (Number(a.v) || 0) ? b : a), days[0]);
+  return '<div class="ghead">최근 ' + n + "일 추세</div>" +
+    '<div class="chartwrap"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="최근 ' + n + '일 조회수·순방문자 추세">' +
+      grid + xl +
+      '<path class="uarea" d="' + area + '"></path>' +
+      '<path class="uline" d="' + up.join(" ") + '"></path>' +
+      '<path class="vline" d="' + vp.join(" ") + '"></path>' +
+      dots.join("") + lastLabel +
+    "</svg>" +
+    '<div class="clg"><span><i class="v"></i>조회수</span><span><i class="u"></i>순방문자</span>' +
+      '<span>최고 <b>' + num(best.v) + "</b>회 (" + md(best.d) + ") · 마지막 <b>" + num(lastV.v) + "</b>회</span></div></div>";
+}
+
 function panelBlog() {
   const b = (DATA && DATA.blog) || {};
   const d = b.day || {};
@@ -637,7 +734,7 @@ function panelBlog() {
       body: '<p class="row-d">조회수 ' + num(p.views) + "회 · " + esc(d.label || "") + " 기준</p>"
     })).join("");
 
-  return head + dTile + mTile +
+  return head + dTile + chartHTML(b.history) + mTile +
     '<div class="ghead">조회수 상위 글</div>' + (posts || '<p class="empty">표시할 글이 없습니다.</p>') +
     (b.note ? '<p class="row-note" style="margin-top:12px">' + esc(b.note) + "</p>" : "") +
     (b.url ? '<p style="margin-top:10px"><a class="doc" href="' + esc(b.url) + '" target="_blank" rel="noopener">🔗 ' + esc(b.name || "블로그") + " 열기</a></p>" : "");
@@ -679,7 +776,7 @@ function panelBg() {
     const on = cur && b.id === cur.id;
     const tone = TONES.indexOf(b.tone) >= 0 ? b.tone : "sunset";
     return '<div class="bgcard' + (on ? " on" : "") + '">' +
-      '<div class="bgthumb" data-tone="' + tone + '"><img src="' + esc(b.webp || b.file) + '" alt="' + esc(b.name) + ' 썸네일" loading="lazy"><span class="tt"></span></div>' +
+      '<div class="bgthumb" data-tone="' + tone + '" style="aspect-ratio:' + esc(String(b.aspect || "1402 / 1088").replace(/ /g, "")) + '"><img src="' + esc(b.webp || b.file) + '" alt="' + esc(b.name) + ' 썸네일" loading="lazy"><span class="tt"></span></div>' +
       '<div class="bginfo"><b>' + esc(b.name) + "</b><p>" + esc(b.desc || "") + "</p>" +
         '<button class="btn' + (on ? " primary" : "") + '" type="button" data-setbg="' + esc(b.id) + '"' + (on ? " disabled" : "") + ">" +
           (on ? "적용 중" : "이 배경으로") + "</button></div>" +
@@ -724,7 +821,7 @@ function databarHTML() {
       kv("자료 파일", "office/data.json") +
       kv("갱신 시각", esc(stamp(meta.updatedAt)) + " · " + esc(meta.updatedBy || "-")) +
       kv("기준 시점", esc(meta.asOfLabel || "-")) +
-      kv("인원", (DATA.members || []).length + "명 · 배경 " + backgrounds().length + "종") +
+      kv("인원", (DATA.members || []).length + "명 · 배경 " + backgrounds().length + "종 · 빛 톤 3종") +
       kv("원칙", esc(meta.note || "")) +
       kv("개인정보", "실명·연락처·이메일·주소·계좌는 넣지 않습니다 (check_data.py 검사)") +
     "</div></div>";
@@ -752,6 +849,8 @@ function renderAll() {
     '<button type="button" data-bg="' + esc(b.id) + '" title="' + esc(b.name) + '" aria-pressed="false">' + esc(b.short || b.name) + "</button>"
   ).join("");
   applyBg();
+  renderTone();
+  applyTone();
   renderScene();
   renderTabs();
   $("#databar").innerHTML = databarHTML();
@@ -772,6 +871,7 @@ function setBg(id) {
   S.bg = id;
   storeBg(id);
   applyBg();
+  if (S.tab === "bg") renderTabs();
   renderScene();
   if (S.tab === "bg") renderTabs();
   toast("배경을 바꿨어요 · " + ((curBg() || {}).name || ""));
@@ -798,6 +898,9 @@ document.addEventListener("click", (e) => {
     }
     return;
   }
+  const tn = e.target.closest("[data-tone]");
+  if (tn) { setTone(tn.dataset.tone); return; }
+
   const jump = e.target.closest("[data-tab-jump]");
   if (jump) { openTab(jump.dataset.tabJump, true); return; }
 
