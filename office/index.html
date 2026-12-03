@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
+<meta name="build" content="20261204001657">
+<meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
@@ -72,10 +74,10 @@
   .kpi:hover{border-color:#d9cdba;box-shadow:0 2px 4px rgba(92,72,46,.06),0 8px 18px rgba(92,72,46,.07)}
   .kpi:active{transform:translateY(1px)}
   .kpi .lb{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kpi .v{font-size:21px;font-weight:900;line-height:1.22;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#3a342c;
+  .kpi .v{font-size:clamp(16px,4.8vw,21px);font-weight:900;line-height:1.22;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#3a342c;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .v i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:0;color:var(--ink3);margin-left:2px}
-  .kpi .sub{font-size:11px;font-weight:600;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .sub{font-size:10.5px;font-weight:600;color:var(--ink3);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .kpi[data-tone="up"] .v{color:#2b7f60}
   .kpi[data-tone="wait"] .v{color:#96701a}
   .ticker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 3px 0;font-size:11.4px;line-height:1.5;color:var(--ink2)}
@@ -86,7 +88,7 @@
   /* ---------- 사무실 그림 ---------- */
   .stagecard{margin-top:14px;padding:10px;background:var(--card);border:1px solid var(--line);
     border-radius:var(--r-xl);box-shadow:var(--sh)}
-  .stage{position:relative;width:100%;aspect-ratio:1402/1122;border-radius:15px;overflow:hidden;background:#1b1916;isolation:isolate}
+  .stage{position:relative;width:100%;aspect-ratio:var(--ar,1402/1088);border-radius:15px;overflow:hidden;background:#1b1916;isolation:isolate;--ar:1402/1088}
   .stage .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
     display:block;user-select:none;-webkit-user-drag:none;transition:filter .5s}
   .tone{position:absolute;inset:0;z-index:2;pointer-events:none;transition:background .5s,mix-blend-mode .5s}
@@ -116,13 +118,19 @@
   .chartwrap .dotv{fill:#4e9dbd;stroke:#fdfbf7;stroke-width:1.2}
   .chartwrap .dotu{fill:#2f8f6b;stroke:#fdfbf7;stroke-width:1}
   .chartwrap .last{font-size:9px;font-weight:900;fill:#3d7f9c}
+  .chartwrap .dotv,.chartwrap .dotu{cursor:pointer}
+  .chartpick{min-height:20px;margin-top:4px;font-size:11px;font-weight:700;color:#5c5349;font-variant-numeric:tabular-nums}
+  .chartpick b{color:var(--brand-d)}
+  .stale{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border:1px solid #e6c98f;background:#fdf6e6;
+    border-radius:10px;font-size:11.6px;font-weight:700;color:#7a5714}
+  .stale button{margin-left:auto;border:1px solid #d9b463;background:#fff;color:#7a5714;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer}
   .clg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:10.6px;font-weight:700;color:#8b8172}
   .clg i{display:inline-block;width:12px;height:2px;border-radius:2px;margin-right:4px;vertical-align:2px}
   .clg i.v{background:#4e9dbd}
   .clg i.u{background:#2f8f6b}
   .clg b{color:#5c5349;font-variant-numeric:tabular-nums}
   .chips button{border:0;background:transparent;color:rgba(255,250,240,.78);border-radius:999px;
-    padding:3px 9px;font-size:10.8px;font-weight:800;line-height:1.35;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s}
+    min-height:32px;padding:3px 10px;font-size:10.8px;font-weight:800;line-height:1.35;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s}
   .chips button:hover{color:#fff;background:rgba(255,255,255,.12)}
   .chips button[aria-pressed="true"]{background:rgba(255,252,244,.95);color:#3a322a;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 
@@ -189,7 +197,7 @@
 
   /* ---------- 탭 ---------- */
   .tabsbar{margin-top:20px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;
+  .tabbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;padding:4px;
     background:#efe8db;border:1px solid #e5dccc;border-radius:15px}
   .tabbar button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border:0;background:transparent;
     border-radius:11px;padding:9px 6px;cursor:pointer;font-size:12.4px;font-weight:800;color:#7d7264;white-space:nowrap;
@@ -207,9 +215,10 @@
   .cnt{letter-spacing:0;color:#8d8273;background:#f2ece1;border-radius:999px;padding:0 6px;margin-left:4px;font-variant-numeric:tabular-nums}
 
   /* 수익 요약 타일 */
-  .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+  .rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
   .rs > div{min-width:0;border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:#fdfbf7}
-  .rs span{display:block;font-size:10.4px;font-weight:800;letter-spacing:.05em;color:var(--ink3)}
+  .rs span{display:flex;align-items:center;gap:5px;font-size:10.4px;font-weight:800;letter-spacing:.05em;color:var(--ink3)}
+  .rs .exp{font-size:9.5px;font-weight:800;letter-spacing:0;color:#9a6c14;background:#fdf4e3;border-radius:5px;padding:0 5px}
   .rs b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
   .rs small{display:block;font-size:10.4px;font-weight:600;color:var(--ink3);margin-top:1px;line-height:1.45}
 
@@ -313,9 +322,8 @@
     .kpis{gap:6px;margin-top:12px}
     .kpi{padding:8px 9px 9px;border-radius:13px}
     .kpi .lb{font-size:9.6px}
-    .kpi .v{font-size:17px}
     .kpi .v i{font-size:10px}
-    .kpi .sub{font-size:9.8px}
+    .kpi .sub{font-size:10.5px}
     .ticker{font-size:10.6px;gap:5px;margin-top:8px}
     .tabbar button{flex-direction:column;gap:2px;font-size:10.8px;padding:7px 2px}
     .tabbar button .em{font-size:13px}
@@ -347,12 +355,13 @@
 </header>
 
 <main class="wrap">
+  <div class="stale" id="stale" hidden>새 화면이 올라왔어요. 지금 보시는 화면은 예전 판이라 숫자가 어긋날 수 있어요.<button type="button" id="staleReload">새로고침</button></div>
   <section class="kpis" id="kpis" aria-label="3초 요약"></section>
   <div class="ticker" id="ticker"></div>
 
   <section class="stagecard">
     <div class="stage" id="stage" data-tone="sunset">
-      <img class="bgimg" id="bgimg" alt="노을빛 온실 오피스" width="1402" height="1122" decoding="async">
+      <img class="bgimg" id="bgimg" alt="노을빛 온실 오피스" width="1402" height="1088" decoding="async">
       <div class="tone" aria-hidden="true"></div>
       <div class="chips left" role="group" aria-label="무드">
         <button type="button" id="bubtg" aria-pressed="true">💬 <span class="em">말풍선</span></button>
@@ -386,11 +395,10 @@
 <script>
 "use strict";
 /* ============================================================
-   혜담의 피클 사무실 · 1인 사무실 대시보드
-   - data.json 하나로 화면이 그려집니다.
-   - 배경을 바꾸려면: office/ 폴더에 그림을 올리고
-     data.json 의 backgrounds 배열에 항목을 추가하면
-     무드 칩과 '배경' 탭에 자동으로 나타납니다.
+   혜담의 피클 사무실 · 공개 대시보드
+   - office/data.json 하나로 화면을 그립니다.
+   - 화면 판(build)과 자료 판이 다르면 위에 새로고침 안내를 띄웁니다.
+   - 3분마다 작은 version.json 만 확인하고, 바뀐 경우에만 다시 그립니다.
    ============================================================ */
 
 const $  = (s, r) => (r || document).querySelector(s);
@@ -400,36 +408,32 @@ const esc = (v) => String(v == null ? "" : v)
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const num = (v) => {
   const n = Number(v);
-  return Number.isFinite(n) ? n.toLocaleString("ko-KR") : String(v == null ? "" : v);
+  if (!Number.isFinite(n)) return String(v == null ? "" : v);
+  const neg = n < 0;
+  const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return neg ? "-" + s : s;
 };
+const BUILD = "20261204001657";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
-
 const TONES = ["sunset", "day", "night"];
+const openAcc = new Set();
 
 /* ---------- 배경 ---------- */
 function backgrounds() {
   const list = (DATA && Array.isArray(DATA.backgrounds)) ? DATA.backgrounds : [];
   return list.filter((b) => b && b.id && (b.file || b.webp));
 }
-function bgById(id) {
-  return backgrounds().filter((b) => b.id === id)[0] || null;
-}
-function curBg() {
-  return bgById(S.bg) || backgrounds()[0] || null;
-}
-function storeBg(id) {
-  try { localStorage.setItem("office-bg", id); } catch (e) {}
-}
+function bgById(id) { return backgrounds().filter((b) => b.id === id)[0] || null; }
+function curBg() { return bgById(S.bg) || backgrounds()[0] || null; }
+function storeBg(id) { try { localStorage.setItem("office-bg", id); } catch (e) {} }
 function restoreBg() {
   let saved = null;
   try { saved = localStorage.getItem("office-bg"); } catch (e) {}
   S.bg = (saved && bgById(saved)) ? saved : ((backgrounds()[0] || {}).id || null);
 }
-function storeTone(t) {
-  try { localStorage.setItem("office-tone", t); } catch (e) {}
-}
+function storeTone(t) { try { localStorage.setItem("office-tone", t); } catch (e) {} }
 function restoreTone() {
   let saved = null;
   try { saved = localStorage.getItem("office-tone"); } catch (e) {}
@@ -463,21 +467,18 @@ function applyBg() {
   if (!b || !stage || !img) return;
   img.src = b.webp || b.file;
   img.alt = b.alt || (b.name + " 배경");
-  const ar = String(b.aspect || "").replace(/\//g, "/");
-  if (ar) stage.style.aspectRatio = ar;
+  if (b.width) img.setAttribute("width", String(b.width));
+  if (b.height) img.setAttribute("height", String(b.height));
+  const ar = String(b.aspect || "").replace(/\s+/g, "");
+  if (ar) { stage.style.setProperty("--ar", ar); stage.style.aspectRatio = ar; }
   applyTone();
   $$("#bgbar button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.bg === b.id)));
 }
-
-/* 멤버별 클릭 영역: 배경에 hotspots 로 덮어쓸 수 있습니다 */
 function hotspotOf(m) {
   const b = curBg();
   const map = (b && b.hotspots) || {};
   const h = map[m.id] || m.hotspot || { x: 40, y: 40, w: 16, h: 20 };
-  return {
-    x: Number(h.x) || 0, y: Number(h.y) || 0,
-    w: Number(h.w) || 10, h: Number(h.h) || 10
-  };
+  return { x: Number(h.x) || 0, y: Number(h.y) || 0, w: Number(h.w) || 10, h: Number(h.h) || 10 };
 }
 
 /* ---------- 3초 요약 ---------- */
@@ -489,61 +490,47 @@ function kpiHTML() {
     return '<button class="kpi" type="button" data-tab-jump="' + esc(h.tab || "rev") + '" data-tone="' + tone + '">' +
       '<span class="lb">' + esc(h.label) + "</span>" +
       '<span class="v">' + esc(h.value) + (h.unit ? "<i>" + esc(h.unit) + "</i>" : "") + "</span>" +
-      '<span class="sub">' + esc(h.sub || "") + "</span>" +
+      '<span class="sub">' + esc(h.short || h.sub || "") + "</span>" +
     "</button>";
   }).join("");
 }
 function tickerHTML() {
   const items = (DATA && DATA.meta && Array.isArray(DATA.meta.ticker)) ? DATA.meta.ticker : [];
   if (!items.length) return "";
-  return '<span class="lb">요약</span>' +
-    items.map((t) => '<span class="it">' + t + "</span>").join('<span class="sep">·</span>');
+  return '<span class="lb">요약</span>' + items.map((t) => '<span class="it">' + t + "</span>").join('<span class="sep">·</span>');
 }
 
 /* ---------- 그림 위 장면 ---------- */
 function renderScene() {
   const members = (DATA && Array.isArray(DATA.members)) ? DATA.members : [];
-  const stage = $("#stage");
-  const hot = $("#hot");
-  const tag = $("#tag");
-  const bub = $("#bub");
+  const stage = $("#stage"), hot = $("#hot"), tag = $("#tag"), bub = $("#bub");
   if (!stage || !hot || !members.length) return;
-
   const m = members[0];
   const h = hotspotOf(m);
-  hot.style.left = h.x + "%";
-  hot.style.top = h.y + "%";
-  hot.style.width = h.w + "%";
-  hot.style.height = h.h + "%";
+  hot.style.left = h.x + "%"; hot.style.top = h.y + "%";
+  hot.style.width = h.w + "%"; hot.style.height = h.h + "%";
   hot.setAttribute("aria-label", m.name + " 선택");
   hot.setAttribute("aria-pressed", String(S.sel === m.id));
   hot.dataset.m = m.id;
-
   tag.style.setProperty("--c", m.color || "#8fcbe0");
   tag.style.left = (h.x + h.w / 2) + "%";
   tag.style.top = Math.min(h.y + h.h, 95) + "%";
   tag.innerHTML = '<i aria-hidden="true"></i>' + esc(m.name);
-
   const cx = h.x + h.w / 2;
   if (S.bubbles && m.mood) {
     bub.hidden = false;
     bub.style.left = Math.max(14, Math.min(86, cx)) + "%";
     bub.style.top = Math.max(12, h.y - 0.6) + "%";
     bub.textContent = m.mood;
-  } else {
-    bub.hidden = true;
-  }
-
+  } else bub.hidden = true;
   $("#members").innerHTML = members.map((mm) =>
     '<button class="mchip" type="button" data-m="' + esc(mm.id) + '" aria-pressed="' + (S.sel === mm.id) + '"' +
     ' style="--c:' + esc(mm.color || "#cfc4b2") + '"><i aria-hidden="true"></i>' + esc(mm.name) +
     '<span class="pill run" style="margin-left:2px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>"
   ).join("");
-
   $("#bubtg").setAttribute("aria-pressed", String(S.bubbles));
   $("#dbgtg").setAttribute("aria-pressed", String(S.debug));
   stage.classList.toggle("debug", S.debug);
-
   renderMemberCard();
 }
 
@@ -552,56 +539,59 @@ function renderMemberCard() {
   const members = (DATA && Array.isArray(DATA.members)) ? DATA.members : [];
   const m = members.filter((x) => x.id === S.sel)[0];
   if (!m) { box.hidden = true; box.innerHTML = ""; return; }
-
   const tasks = (m.current || []).map((t) => {
     const p = Math.max(0, Math.min(100, Number(t.progress) || 0));
     return '<div class="tk"><div class="tk-h"><span class="tk-t">' + esc(t.title) + "</span>" +
-      '<span class="tk-p">' + p + "%</span></div>" +
-      '<div class="tk-bar"><i style="width:' + p + '%"></i></div>' +
+      '<span class="tk-p">' + p + "%</span></div><div class=\"tk-bar\"><i style=\"width:" + p + '%"></i></div>' +
       '<div class="tk-n">' + esc(t.note || "") + "</div></div>";
   }).join("");
-
   const done = (m.completed || []).map((x) => "<li>" + esc(x) + "</li>").join("");
   const imp = (m.improve || []).map((x) => "<li>" + esc(x) + "</li>").join("");
-
   box.hidden = false;
   box.innerHTML =
     '<div class="mcard" style="--c:' + esc(m.color || "#8fcbe0") + ";--cd:" + esc(m.colorDark || "#4e9dbd") + '">' +
-      '<div class="mc-top">' +
-        '<div class="av" aria-hidden="true">' + esc(m.emoji || "ㅎ") + "</div>" +
+      '<div class="mc-top"><div class="av" aria-hidden="true">' + esc(m.emoji || "ㅎ") + "</div>" +
         '<div class="mc-id"><h2>' + esc(m.name) + "</h2><p>" + esc(m.role || "") + "</p></div>" +
-        '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button>' +
-      "</div>" +
+        '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button></div>' +
       '<div class="mc-body">' +
         '<div><div class="mc-h">맡은 일</div><div class="areas">' +
           ((m.areas || []).map((a) => '<span class="ar">' + esc(a) + "</span>").join("") || '<span class="row-note">등록된 영역이 없습니다.</span>') +
         "</div></div>" +
         '<div><div class="mc-h">진행 중인 업무 <span class="cnt">' + (m.current || []).length + "</span></div>" +
-          (tasks || '<p class="row-note">진행 중인 업무가 없습니다.</p>') +
-        "</div>" +
+          (tasks || '<p class="row-note">진행 중인 업무가 없습니다.</p>') + "</div>" +
       "</div>" +
       '<div class="mc-body" style="margin-top:12px">' +
         '<div><div class="mc-h">최근 완료</div>' + (done ? '<ul class="list">' + done + "</ul>" : '<p class="row-note">기록이 없습니다.</p>') + "</div>" +
-        '<div><div class="mc-h">개선 포인트</div>' + (imp ? '<ul class="list">' + imp + "</ul>" : '<p class="row-note">제안이 없습니다.</p>') + "</div>" +
-      "</div>" +
-    "</div>";
+        '<div><div class="mc-h">다음에 할 일</div>' + (imp ? '<ul class="list">' + imp + "</ul>" : '<p class="row-note">제안이 없습니다.</p>') + "</div>" +
+      "</div></div>";
 }
 
 /* ---------- 탭 ---------- */
-const TABS = [
-  ["rev", "💰", "수익"],
-  ["blog", "📈", "블로그"],
-  ["routine", "🗓️", "루틴"],
-  ["log", "🔒", "로그"],
-  ["bg", "🎨", "배경"]
-];
+const TABS = [["rev", "💰", "수익"], ["blog", "📈", "블로그"], ["routine", "🗓️", "루틴"], ["bg", "🎨", "배경"]];
+
+function captureAccordions() {
+  $$("[data-acc][aria-expanded=\"true\"]").forEach((b) => openAcc.add(b.getAttribute("aria-controls")));
+}
 function renderTabs() {
+  captureAccordions();
   $("#tabbar").innerHTML = TABS.map((t) =>
-    '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' +
+    '<button type="button" role="tab" id="tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '"' +
+      ' aria-controls="panel-main" tabindex="' + (S.tab === t[0] ? "0" : "-1") + '">' +
       '<span class="em" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>"
   ).join("");
-  $("#panel").innerHTML = panelHTML();
+  const panel = $("#panel");
+  panel.setAttribute("aria-labelledby", "tab-" + S.tab);
+  panel.innerHTML = panelHTML();
+  $$("[data-acc]").forEach((b) => {
+    const id = b.getAttribute("aria-controls");
+    if (openAcc.has(id)) {
+      b.setAttribute("aria-expanded", "true");
+      const body = document.getElementById(id);
+      if (body) body.hidden = false;
+    }
+  });
 }
+
 function rowHTML(o) {
   return '<div class="row">' +
     '<button class="row-h" type="button" data-acc aria-expanded="false" aria-controls="' + o.id + '">' +
@@ -618,22 +608,17 @@ function panelRev() {
   const rb = (DATA && DATA.revenueBoard) || {};
   const sums = Array.isArray(rb.summary) ? rb.summary : [];
   const chans = (Array.isArray(rb.channels) ? rb.channels : []).slice();
-  const glob = Array.isArray(rb.global) ? rb.global : [];
-
   const head = '<div class="phead"><h2>통합 수익 보드</h2>' +
-    "<p>애드포스트 · OGQ · 쿠팡 파트너스 세 채널 모두 연동을 마쳤습니다. 확인된 확정치만 적습니다.</p></div>";
-
+    "<p>애드포스트 · OGQ · 쿠팡 파트너스. 확인된 확정치만 합계에 넣고, 예상치는 '예상'으로 따로 표시합니다.</p></div>";
   const tiles = sums.length ? '<div class="rs">' + sums.map((s) =>
-    "<div><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b><small>" + esc(s.sub || "") + "</small></div>"
+    "<div><span>" + esc(s.label) + (s.badge ? '<b class="exp">' + esc(s.badge) + "</b>" : "") + "</span><b>" + esc(s.value) + "</b><small>" + esc(s.sub || "") + "</small></div>"
   ).join("") + "</div>" : "";
-
   const card = (c) => {
     const tone = ["up", "wait", "run", "zero", "neutral"].indexOf(c.tone) >= 0 ? c.tone : "mute";
-    const metrics = (c.metrics || []).map((kv) =>
-      "<b>" + esc(kv.k) + "</b><span>" + esc(kv.v) + "</span>").join("");
+    const metrics = (c.metrics || []).map((kv) => "<b>" + esc(kv.k) + "</b><span>" + esc(kv.v) + "</span>").join("");
     return rowHTML({
       id: "ch-" + esc(c.id),
-      color: c.tone === "wait" ? "#d9b463" : "#7cc4de",
+      color: c.tone === "wait" ? "#d9b463" : (c.id === "coupang" ? "#2f8f6b" : "#7cc4de"),
       title: esc(c.name),
       meta: '<b class="val' + (c.tone === "wait" ? "" : " big") + '">' + esc(c.value) + "</b>" +
         (c.badge ? '<span class="pill ' + (tone === "wait" ? "wait" : "ok") + '">' + esc(c.badge) + "</span>" : ""),
@@ -642,98 +627,95 @@ function panelRev() {
         (c.note ? '<p class="row-d" style="margin-top:9px">' + esc(c.note) + "</p>" : "")
     });
   };
-
-  const body = chans.length ? chans.map(card).join("") : '<p class="empty">등록된 채널이 없습니다.</p>';
-  const gbody = glob.length ? glob.map(card).join("") : "";
-
-  return head + tiles +
-    '<div style="height:4px"></div>' + body + gbody +
+  return head + tiles + '<div style="height:4px"></div>' +
+    (chans.length ? chans.map(card).join("") : '<p class="empty">등록된 채널이 없습니다.</p>') +
     '<p class="row-note" style="margin-top:12px">기준 ' + esc(stamp(rb.asOf)) + (rb.note ? " · " + esc(rb.note) : "") + "</p>";
 }
 
+/* ---------- 차트 (실제 날짜 간격) ---------- */
 function chartHTML(hist) {
-  const days = (Array.isArray(hist) ? hist : []).slice(-15);
-  if (!days.length) return "";
-  const W = 340, H = 132, padL = 30, padR = 10, padT = 14, padB = 22;
+  const all = (Array.isArray(hist) ? hist : []);
+  if (!all.length) return "";
+  const map = {};
+  all.forEach((x) => { map[x.d] = x; });
+  const first = all[0].d, last = all[all.length - 1].d;
+  const days = [];
+  const toD = (s) => new Date(s + "T00:00:00");
+  for (let d = toD(first), guard = 0; d <= toD(last) && guard < 400; d.setDate(d.getDate() + 1), guard++) {
+    days.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"));
+  }
+  const W = 340, H = 136, padL = 30, padR = 10, padT = 14, padB = 22;
   let maxV = 1;
-  days.forEach((d) => { maxV = Math.max(maxV, Number(d.v) || 0, Number(d.u) || 0); });
-  let top = Math.ceil(maxV / 50) * 50;
-  if (top < 50) top = 50;
+  all.forEach((d) => { maxV = Math.max(maxV, Number(d.v) || 0, Number(d.u) || 0); });
+  const top = Math.max(50, Math.ceil(maxV / 50) * 50);
   const n = days.length;
   const X = (i) => padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1));
   const Y = (v) => padT + (H - padT - padB) * (1 - v / top);
   const md = (s) => { const p = String(s).split("-"); return (+p[1]) + "/" + (+p[2]); };
   const base = H - padB;
-  const vp = [], up = [], dots = [];
+  const segs = [];
+  let seg = [];
   days.forEach((d, i) => {
-    const x = X(i), yv = Y(Number(d.v) || 0), yu = Y(Number(d.u) || 0);
-    vp.push((i ? "L" : "M") + x.toFixed(1) + " " + yv.toFixed(1));
-    up.push((i ? "L" : "M") + x.toFixed(1) + " " + yu.toFixed(1));
-    dots.push('<circle class="dotv" cx="' + x.toFixed(1) + '" cy="' + yv.toFixed(1) + '" r="2.1"><title>' + md(d.d) + " · 조회 " + d.v + "</title></circle>");
-    dots.push('<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + yu.toFixed(1) + '" r="1.7"><title>' + md(d.d) + " · 순방문 " + d.u + "</title></circle>");
+    if (!map[d]) { if (seg.length) { segs.push(seg); seg = []; } return; }
+    seg.push([i, map[d]]);
   });
-  const area = "M" + X(0).toFixed(1) + " " + base.toFixed(1) + " " + vp.join(" ").replace(/^M/, "L") +
-    " L" + X(n - 1).toFixed(1) + " " + base.toFixed(1) + " Z";
+  if (seg.length) segs.push(seg);
+  const line = (key) => segs.map((s) => s.map(([i, d], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(Number(d[key]) || 0).toFixed(1)).join(" ")).join(" ");
+  const area = segs.map((s) => "M" + X(s[0][0]).toFixed(1) + " " + base.toFixed(1) +
+    s.map(([i]) => "L" + X(i).toFixed(1) + " " + base.toFixed(1)).join("") +
+    "L" + X(s[s.length - 1][0]).toFixed(1) + " " + base.toFixed(1) + "Z").join(" ");
+  const dots = all.map((d) => {
+    const i = days.indexOf(d.d), x = X(i);
+    return '<circle class="dotv" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="2.3" tabindex="0" role="button" data-k="' + i + '" aria-label="' + md(d.d) + ' 조회 ' + d.v + '회"></circle>' +
+      '<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + Y(d.u).toFixed(1) + '" r="1.8" tabindex="0" role="button" data-k="' + i + '" aria-label="' + md(d.d) + ' 순방문 ' + d.u + '명"></circle>';
+  }).join("");
   const grid = [0, top / 2, top].map((t) => {
     const y = Y(t);
     return '<line class="grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"></line>' +
       '<text class="ax" x="' + (padL - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + num(t) + "</text>";
   }).join("");
-  const idx = n <= 3 ? days.map((d, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
-  const xl = idx.map((i) => '<text class="ax" x="' + X(i).toFixed(1) + '" y="' + (H - 6) +
-    '" text-anchor="' + (i === 0 ? "start" : (i === n - 1 ? "end" : "middle")) + '">' + md(days[i].d) + "</text>").join("");
-  const lastV = days[n - 1];
-  const lastLabel = '<text class="last" x="' + Math.min(X(n - 1), W - padR - 4).toFixed(1) + '" y="' + (Y(Number(lastV.v) || 0) - 6).toFixed(1) + '" text-anchor="end">' + num(lastV.v) + "</text>";
-  const best = days.reduce((a, b) => ((Number(b.v) || 0) > (Number(a.v) || 0) ? b : a), days[0]);
-  return '<div class="ghead">최근 ' + n + "일 추세</div>" +
-    '<div class="chartwrap"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="최근 ' + n + '일 조회수·순방문자 추세">' +
-      grid + xl +
-      '<path class="uarea" d="' + area + '"></path>' +
-      '<path class="uline" d="' + up.join(" ") + '"></path>' +
-      '<path class="vline" d="' + vp.join(" ") + '"></path>' +
-      dots.join("") + lastLabel +
-    "</svg>" +
+  const idx = n <= 3 ? days.map((_, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
+  const xl = idx.map((i) => '<text class="ax" x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : (i === n - 1 ? "end" : "middle")) + '">' + md(days[i]) + "</text>").join("");
+  const lastV = all[all.length - 1];
+  const lastLabel = '<text class="last" x="' + Math.min(X(n - 1), W - padR - 4).toFixed(1) + '" y="' + (Y(lastV.v) - 6).toFixed(1) + '" text-anchor="end">' + num(lastV.v) + "</text>";
+  const best = all.reduce((a, b) => ((Number(b.v) || 0) > (Number(a.v) || 0) ? b : a), all[0]);
+  return '<div class="ghead">최근 기록 ' + all.length + "일 <span class=\"cnt\">" + md(first) + "~" + md(last) + "</span></div>" +
+    '<div class="chartwrap"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + md(first) + "부터 " + md(last) + '까지 조회수·순방문자 추세. 기록이 없는 날은 선이 끊깁니다.">' +
+      grid + xl + '<path class="uarea" d="' + area + '"></path>' +
+      '<path class="uline" d="' + line("u") + '"></path><path class="vline" d="' + line("v") + '"></path>' +
+      dots + lastLabel + "</svg>" +
+    '<div class="chartpick" id="pick">점을 누르면 그날 값이 나옵니다.</div>' +
     '<div class="clg"><span><i class="v"></i>조회수</span><span><i class="u"></i>순방문자</span>' +
-      '<span>최고 <b>' + num(best.v) + "</b>회 (" + md(best.d) + ") · 마지막 <b>" + num(lastV.v) + "</b>회</span></div></div>";
+      "<span>최고 <b>" + num(best.v) + "</b>회 (" + md(best.d) + ") · 마지막 <b>" + num(lastV.v) + "</b>회</span></div></div>";
 }
 
 function panelBlog() {
   const b = (DATA && DATA.blog) || {};
-  const d = b.day || {};
-  const mo = b.month || {};
+  const d = b.day || {}, p = b.prev || {}, mo = b.month || {}, ai = b.ai || {}, dt = d.delta || {};
   const head = '<div class="phead"><h2>' + esc(b.name || "블로그") + "</h2>" +
-    "<p>관리자 통계의 확정치만 적습니다. 집계 중 값은 확정될 때까지 기록하지 않습니다.</p></div>";
-
-  const dTile = '<div class="ghead">' + esc(d.label || "최근 하루") + "</div>" +
+    "<p>관리자 통계의 확정치만 적습니다. 기준 " + esc(stamp(b.asOf)) + "</p></div>";
+  const delta = (v) => '<span class="pill ' + (v < 0 ? "wait" : "ok") + '">' + (v > 0 ? "+" : "") + v + "</span>";
+  const dTile = '<div class="ghead">' + esc(d.label || "최근 하루") + " <span class=\"cnt\">" + esc(d.date || "") + "</span></div>" +
     '<div class="stats">' +
-      '<div class="stat"><span>조회수</span><b>' + num(d.views) + "</b></div>" +
-      '<div class="stat"><span>순방문자</span><b>' + num(d.visitors) + "</b></div>" +
-      '<div class="stat"><span>공감</span><b>' + num(d.likes) + "</b></div>" +
-      '<div class="stat"><span>댓글</span><b>' + num(d.comments) + "</b></div>" +
-    "</div>" +
-    '<div class="legend"><span>이웃 <b>' + num(d.neighbors) + "</b>명</span>" +
-      "<span>AI 브리핑 인용수 12월 <b>" + esc(d.citationMonth || "-") + "</b></span>" +
-      "<span>누적 <b>" + esc(d.citationTotal || "-") + "</b></span></div>";
-
-  const mTile = '<div class="ghead">' + esc(mo.label || "월간") + "</div>" +
+      '<div class="stat"><span>조회수</span><b>' + num(d.views) + "</b>" + delta(dt.views || 0) + "</div>" +
+      '<div class="stat"><span>순방문자</span><b>' + num(d.visitors) + "</b>" + delta(dt.visitors || 0) + "</div>" +
+      '<div class="stat"><span>공감</span><b>' + num(d.likes) + "</b>" + delta(dt.likes || 0) + "</div>" +
+      '<div class="stat"><span>댓글</span><b>' + num(d.comments) + "</b>" + delta(dt.comments || 0) + "</div></div>" +
+    '<div class="legend"><span>전날(' + esc(p.date || "-") + ") 대비</span>" +
+      "<span>이웃 <b>" + num(d.neighbors) + "</b>명 " + delta(d.neighborDelta || 0) + "</span>" +
+      "<span>AI 인용 12월 <b>" + esc(ai.month || "-") + "</b></span></div>" +
+    (d.neighborNote ? '<p class="row-note">' + esc(d.neighborNote) + "</p>" : "");
+  const mTile = '<div class="ghead">' + esc(mo.label || "월간") + " <span class=\"cnt\">" + esc(mo.range || "") + "</span></div>" +
     '<div class="stats">' +
       '<div class="stat"><span>조회수</span><b>' + num(mo.views) + "</b></div>" +
       '<div class="stat"><span>순방문자</span><b>' + num(mo.visitors) + "</b></div>" +
-      '<div class="stat"><span>애드포스트</span><b>' + esc(mo.adpost || "-") + "</b></div>" +
-      '<div class="stat"><span>OGQ</span><b style="font-size:13px">' + esc(mo.ogq || "-") + "</b></div>" +
-    "</div>" +
-    '<div class="legend"><span>공감 <b>' + num(mo.likes) + "</b></span><span>댓글 <b>" + num(mo.comments) + "</b></span>" +
-      "<span>" + esc(mo.delta || "") + "</span></div>";
-
-  const posts = (Array.isArray(b.topPosts) ? b.topPosts : []).map((p, i) =>
-    rowHTML({
-      id: "bp-" + i,
-      color: "#7cc4de",
-      title: esc(p.title),
-      meta: '<b class="val">' + num(p.views) + "</b>",
-      body: '<p class="row-d">조회수 ' + num(p.views) + "회 · " + esc(d.label || "") + " 기준</p>"
-    })).join("");
-
+      '<div class="stat"><span>애드포스트</span><b style="font-size:14px">' + esc(mo.adpost || "-") + "</b></div>" +
+      '<div class="stat"><span>OGQ</span><b style="font-size:13px">' + esc(mo.ogq || "-") + "</b></div></div>" +
+    '<div class="legend"><span>공감 <b>' + num(mo.likes) + "</b></span><span>댓글 <b>" + num(mo.comments) + "</b></span><span>" + esc(mo.delta || "") + "</span></div>" +
+    (mo.dailySumNote ? '<p class="row-note">' + esc(mo.dailySumNote) + "</p>" : "");
+  const posts = (Array.isArray(b.topPosts) ? b.topPosts : []).map((x, i) =>
+    rowHTML({ id: "bp-" + i, color: "#7cc4de", title: esc(x.title), meta: '<b class="val">' + num(x.views) + "</b>",
+      body: '<p class="row-d">조회수 ' + num(x.views) + "회 · " + esc(d.label || "") + " 기준</p>" })).join("");
   return head + dTile + chartHTML(b.history) + mTile +
     '<div class="ghead">조회수 상위 글</div>' + (posts || '<p class="empty">표시할 글이 없습니다.</p>') +
     (b.note ? '<p class="row-note" style="margin-top:12px">' + esc(b.note) + "</p>" : "") +
@@ -743,30 +725,12 @@ function panelBlog() {
 function panelRoutine() {
   const list = (DATA && Array.isArray(DATA.routines)) ? DATA.routines : [];
   const head = '<div class="phead"><h2>루틴 · 할 일</h2><p>매일·매달 반복하는 일과 사무실 관리 항목입니다.</p></div>';
-  const rows = list.map((r) =>
-    rowHTML({
-      id: "rt-" + esc(r.id),
-      color: "#9ecf8f",
-      title: esc(r.title),
-      meta: '<span class="pill run">' + esc(r.when || "") + "</span>",
-      body: '<p class="row-d">' + esc(r.detail || "") + "</p>"
-    })).join("");
+  const rows = list.map((r) => rowHTML({
+    id: "rt-" + esc(r.id), color: "#9ecf8f", title: esc(r.title),
+    meta: '<span class="pill run">' + esc(r.when || "") + "</span>",
+    body: '<p class="row-d">' + esc(r.detail || "") + "</p>"
+  })).join("");
   return head + (rows || '<p class="empty">등록된 루틴이 없습니다.</p>');
-}
-
-function panelLog() {
-  const list = (DATA && Array.isArray(DATA.securityLog)) ? DATA.securityLog : [];
-  const head = '<div class="phead"><h2>작업 로그</h2><p>사무실을 만들고 고친 기록입니다.</p></div>';
-  const rows = list.map((r, i) =>
-    rowHTML({
-      id: "lg-" + i,
-      color: "#cfc4b2",
-      title: '<span class="tstamp" style="font-size:10.4px;font-weight:700;color:#a39684;margin-right:6px">' + esc(r.time) + "</span>" + esc(r.action) +
-        (r.target ? ' <span class="pill mute">' + esc(r.target) + "</span>" : ""),
-      meta: '<span class="pill ' + (r.result === "완료" ? "ok" : "wait") + '">' + esc(r.result || "") + "</span>",
-      body: '<p class="row-d">' + esc(r.memo || "") + "</p><p class=\"row-note\">" + esc(r.time) + " · " + esc(r.who || "-") + "</p>"
-    })).join("");
-  return head + (rows || '<p class="empty">기록이 없습니다.</p>');
 }
 
 function panelBg() {
@@ -776,23 +740,14 @@ function panelBg() {
     const on = cur && b.id === cur.id;
     const tone = TONES.indexOf(b.tone) >= 0 ? b.tone : "sunset";
     return '<div class="bgcard' + (on ? " on" : "") + '">' +
-      '<div class="bgthumb" data-tone="' + tone + '" style="aspect-ratio:' + esc(String(b.aspect || "1402 / 1088").replace(/ /g, "")) + '"><img src="' + esc(b.webp || b.file) + '" alt="' + esc(b.name) + ' 썸네일" loading="lazy"><span class="tt"></span></div>' +
+      '<div class="bgthumb" data-tone="' + tone + '" style="aspect-ratio:' + esc(String(b.aspect || "1402 / 1088").replace(/\s/g, "")) + '"><img src="' + esc(b.webp || b.file) + '" alt="' + esc(b.name) + ' 썸네일" width="' + esc(b.width || 1402) + '" height="' + esc(b.height || 1088) + '" loading="lazy"><span class="tt"></span></div>' +
       '<div class="bginfo"><b>' + esc(b.name) + "</b><p>" + esc(b.desc || "") + "</p>" +
         '<button class="btn' + (on ? " primary" : "") + '" type="button" data-setbg="' + esc(b.id) + '"' + (on ? " disabled" : "") + ">" +
-          (on ? "적용 중" : "이 배경으로") + "</button></div>" +
-    "</div>";
+          (on ? "적용 중" : "이 배경으로") + "</button></div></div>";
   }).join("");
-
-  const sample = '{\n  "id": "my-room",\n  "name": "새 방",\n  "desc": "설명 한 줄",\n  "file": "office-bg-new.png",\n  "webp": "office-bg-new.webp",\n  "tone": "sunset",\n  "hotspots": { "haru": { "x": 33, "y": 39, "w": 15, "h": 20 } }\n}';
-
   return '<div class="phead"><h2>배경 · 사무실 꾸미기</h2>' +
       "<p>마음에 드는 배경을 누르면 바로 바뀌고, 이 브라우저에 기억됩니다.</p></div>" +
-    '<div class="bglist">' + cards + "</div>" +
-    '<div class="tip"><b>새 배경을 넣는 법</b>' +
-      "<p>1) <code>office/</code> 폴더에 그림을 올립니다(권장 1400×1120 안팎).<br>" +
-      "2) <code>data.json</code> 의 <code>backgrounds</code> 배열에 아래 한 줄을 추가합니다.<br>" +
-      "3) <code>hotspots</code> 의 x·y는 캐릭터 왼쪽 위, w·h는 크기이고 단위는 그림 대비 %입니다. 위의 <b>⌗ 영역</b> 칩을 켜면 실제 클릭 영역이 빨간 박스로 보여 맞추기 쉽습니다.</p>" +
-      '<div class="code">' + esc(sample) + "</div></div>";
+    '<div class="bglist">' + cards + "</div>";
 }
 
 function panelHTML() {
@@ -800,11 +755,10 @@ function panelHTML() {
   if (S.tab === "rev") return panelRev();
   if (S.tab === "blog") return panelBlog();
   if (S.tab === "routine") return panelRoutine();
-  if (S.tab === "log") return panelLog();
   return panelBg();
 }
 
-/* ---------- 데이터 기준 · 푸터 ---------- */
+/* ---------- 기준 · 푸터 ---------- */
 function stamp(v) {
   const s = String(v || "");
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
@@ -819,6 +773,7 @@ function databarHTML() {
       '<span class="chev" aria-hidden="true"></span></button>' +
     '<div class="body" id="databar-b" hidden><div class="kv">' +
       kv("자료 파일", "office/data.json") +
+      kv("화면 판", esc(BUILD) + " · 자료 판 " + esc(meta.build || "-")) +
       kv("갱신 시각", esc(stamp(meta.updatedAt)) + " · " + esc(meta.updatedBy || "-")) +
       kv("기준 시점", esc(meta.asOfLabel || "-")) +
       kv("인원", (DATA.members || []).length + "명 · 배경 " + backgrounds().length + "종 · 빛 톤 3종") +
@@ -828,8 +783,7 @@ function databarHTML() {
 }
 function footerHTML() {
   const L = (DATA && DATA.links) || {};
-  const docs = Object.keys(L).map((k) =>
-    '<a class="doc" href="' + esc(L[k].url) + '" target="_blank" rel="noopener">🔗' + esc(L[k].label || k) + "</a>").join("");
+  const docs = Object.keys(L).map((k) => '<a class="doc" href="' + esc(L[k].url) + '" target="_blank" rel="noopener">🔗' + esc(L[k].label || k) + "</a>").join("");
   const meta = (DATA && DATA.meta) || {};
   return '<div class="docs">' + docs + "</div>" +
     "<div><b>" + esc(meta.officeTitle || "혜담의 피클 사무실") + "</b> · " + esc(meta.officeSubtitle || "") + "</div>" +
@@ -846,8 +800,7 @@ function renderAll() {
   $("#kpis").innerHTML = kpiHTML();
   $("#ticker").innerHTML = tickerHTML();
   $("#bgbar").innerHTML = backgrounds().map((b) =>
-    '<button type="button" data-bg="' + esc(b.id) + '" title="' + esc(b.name) + '" aria-pressed="false">' + esc(b.short || b.name) + "</button>"
-  ).join("");
+    '<button type="button" data-bg="' + esc(b.id) + '" title="' + esc(b.name) + '" aria-pressed="false">' + esc(b.short || b.name) + "</button>").join("");
   applyBg();
   renderTone();
   applyTone();
@@ -855,6 +808,7 @@ function renderAll() {
   renderTabs();
   $("#databar").innerHTML = databarHTML();
   $("#foot").innerHTML = footerHTML();
+  checkBuild();
 }
 
 /* ---------- 이벤트 ---------- */
@@ -871,7 +825,6 @@ function setBg(id) {
   S.bg = id;
   storeBg(id);
   applyBg();
-  if (S.tab === "bg") renderTabs();
   renderScene();
   if (S.tab === "bg") renderTabs();
   toast("배경을 바꿨어요 · " + ((curBg() || {}).name || ""));
@@ -895,24 +848,22 @@ document.addEventListener("click", (e) => {
       const open = acc.getAttribute("aria-expanded") === "true";
       acc.setAttribute("aria-expanded", String(!open));
       body.hidden = open;
+      if (open) openAcc.delete(body.id); else openAcc.add(body.id);
     }
     return;
   }
+  const pt = e.target.closest("[data-k]");
+  if (pt) { showPoint(pt.getAttribute("data-k")); return; }
   const tn = e.target.closest("#tonebar button[data-tone]");
   if (tn) { setTone(tn.dataset.tone); return; }
-
   const jump = e.target.closest("[data-tab-jump]");
   if (jump) { openTab(jump.dataset.tabJump, true); return; }
-
   const tab = e.target.closest("[data-tab]");
   if (tab) { openTab(tab.dataset.tab, false); return; }
-
   const setb = e.target.closest("[data-setbg]");
   if (setb) { setBg(setb.dataset.setbg); return; }
-
   const qb = e.target.closest("[data-bg]");
   if (qb) { setBg(qb.dataset.bg); return; }
-
   const mc = e.target.closest("[data-m]");
   if (mc) {
     S.sel = S.sel === mc.dataset.m ? null : mc.dataset.m;
@@ -929,49 +880,94 @@ document.addEventListener("click", (e) => {
   }
   const close = e.target.closest("[data-close]");
   if (close) { S.sel = null; renderScene(); return; }
+  if (e.target.closest("#staleReload")) { location.reload(); return; }
 });
 
-$("#bubtg").addEventListener("click", (e) => {
-  e.stopPropagation();
-  S.bubbles = !S.bubbles;
-  renderScene();
+$("#tabbar").addEventListener("keydown", (e) => {
+  const i = TABS.findIndex((t) => t[0] === S.tab);
+  let next = -1;
+  if (e.key === "ArrowRight") next = (i + 1) % TABS.length;
+  else if (e.key === "ArrowLeft") next = (i - 1 + TABS.length) % TABS.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = TABS.length - 1;
+  if (next < 0) return;
+  e.preventDefault();
+  openTab(TABS[next][0], false);
+  const btn = $("#tab-" + TABS[next][0]);
+  if (btn) btn.focus();
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && S.sel) { S.sel = null; renderScene(); }
+  const k = e.target && e.target.closest && e.target.closest("[data-k]");
+  if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showPoint(k.getAttribute("data-k")); }
+});
+
+function showPoint(i) {
+  const hist = (DATA && DATA.blog && DATA.blog.history) || [];
+  const pick = $("#pick");
+  if (!pick) return;
+  const all = hist.map((x) => x.d);
+  const first = all[0], last = all[all.length - 1];
+  const toD = (s) => new Date(s + "T00:00:00");
+  const d = new Date(toD(first).getTime() + Number(i) * 86400000);
+  const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const x = hist.filter((h) => h.d === key)[0];
+  if (!x) { pick.innerHTML = "<b>" + key.slice(5).replace("-", "/") + "</b> — 기록 없음(집계 결측)"; return; }
+  pick.innerHTML = "<b>" + key.slice(5).replace("-", "/") + "</b> · 조회 " + num(x.v) + "회 · 순방문 " + num(x.u) + "명 · 공감 " + (x.l == null ? "-" : x.l) + " · 댓글 " + (x.c == null ? "-" : x.c);
+}
+
+$("#bubtg").addEventListener("click", (e) => { e.stopPropagation(); S.bubbles = !S.bubbles; renderScene(); });
 $("#dbgtg").addEventListener("click", (e) => {
-  e.stopPropagation();
-  S.debug = !S.debug;
-  renderScene();
+  e.stopPropagation(); S.debug = !S.debug; renderScene();
   if (S.debug) toast("빨간 박스가 캐릭터 클릭 영역이에요");
 });
 $("#btn-bg").addEventListener("click", () => openTab("bg", true));
 $("#refresh").addEventListener("click", () => loadData(true));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && S.sel) { S.sel = null; renderScene(); }
-});
 
 /* ---------- 자료 ---------- */
+function checkBuild() {
+  const stale = $("#stale");
+  if (!stale) return;
+  const mismatch = DATA && DATA.meta && DATA.meta.build && DATA.meta.build !== BUILD;
+  stale.hidden = !mismatch;
+}
 async function loadData(force) {
   try {
-    const res = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
+    const res = await fetch("data.json?v=" + encodeURIComponent(BUILD), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const json = await res.json();
     if (!json || !Array.isArray(json.members)) throw new Error("형식 오류");
+    const same = DATA && DATA.meta && DATA.meta.updatedAt === json.meta.updatedAt;
     DATA = json;
     if (S.sel && !DATA.members.some((m) => m.id === S.sel)) S.sel = null;
     if (!S.bg || !bgById(S.bg)) restoreBg();
-    renderAll();
-    if (force) toast("자료를 다시 불러왔어요");
+    if (!same || force) renderAll();
+    checkBuild();
+    if (force) toast(same ? "이미 최신 자료예요" : "자료를 다시 불러왔어요");
   } catch (err) {
-    $("#kpis").innerHTML = '<div class="kpi"><span class="lb">자료 불러오기 실패</span>' +
-      '<span class="v">—</span><span class="sub">data.json · 새로고침해 주세요</span></div>';
+    if (!DATA) {
+      $("#kpis").innerHTML = '<div class="kpi"><span class="lb">자료 불러오기 실패</span><span class="v">—</span><span class="sub">data.json · 새로고침해 주세요</span></div>';
+    }
     console.warn("load failed", err);
   }
+}
+async function pollVersion() {
+  if (document.hidden || !DATA) return;
+  try {
+    const res = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (v && v.build && DATA.meta && v.build !== DATA.meta.build) loadData(false);
+  } catch (e) {}
 }
 
 /* 시작 */
 restoreBg();
 renderTabs();
 loadData(false);
-setInterval(() => { if (!document.hidden) loadData(false); }, 180000);
+setInterval(pollVersion, 180000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pollVersion(); });
 </script>
 </body>
 </html>

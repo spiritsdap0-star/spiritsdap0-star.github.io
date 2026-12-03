@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 """office/ 자료 검사기 — 커밋·푸시 전에 반드시 통과시킨다.
 
-이 페이지는 공개 GitHub Pages 로 올라간다. 그래서 두 가지를 본다.
+이 페이지는 공개 GitHub Pages 로 올라간다. 그래서 세 가지를 본다.
 
-1) 형식: data.json 의 필수 항목과 값 모양이 화면(index.html)이 기대하는 대로인지
-   - meta / backgrounds / members / revenueBoard / blog / routines / securityLog / links
-   - 캐릭터 클릭 영역(hotspot)이 0~100% 안의 숫자인지
-   - 배경 파일이 실제로 있는지, backgrounds 에 적힌 hotspots 의 멤버 id 가 실재하는지
-   - 배경을 새로 추가할 때 빠뜨리기 쉬운 항목을 경고로 알려 준다
-
-2) 개인정보: office/ 아래 텍스트 파일 전체(.html .json .md .js .css .txt .yml)에
-   실명·연락처·이메일·주소·계좌·계정 아이디 같은 것이 들어갔는지
+1) 형식: data.json 이 화면(index.html)이 기대하는 모양인지
+   - meta / backgrounds / members / revenueBoard / blog / routines / links
+   - 배경 파일 존재·가로세로 비율, 캐릭터 클릭 영역(hotspot) 0~100%
+2) 수치 정합성: 화면이 서로 다른 숫자를 말하지 않는지
+   - 62,307 = 애드포스트 49,472 + OGQ 12,835 (totals·summary·channels 가 모두 같은가)
+   - 11월 합계 = 7,386 + 4,500
+   - 12월 확정 = 애드포스트 + 쿠팡 (예상은 합계에 들어가지 않았는가)
+   - history 마지막 날 = blog.day.date, delta = day − prev
+   - revenueBoard.asOf · blog.asOf ≥ confirmedAt (확정치를 읽은 시각보다 이르지 않은가)
+3) 배포 일관성·개인정보
+   - data.json·version.json·index.html 의 build 가 같은가
+   - office/ 배경 파일이 미니앱 원본과 같은 해시인가
+   - 실명·연락처·이메일·주소·계좌 같은 것이 없는가
 
 실행:  python3 check_data.py
 통과하면 종료 코드 0, 실패하면 1 로 끝난다.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -25,13 +31,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data.json"
+VERSION = ROOT / "version.json"
+SITE = ROOT / "index.html"
+MINI_DIR = ROOT.parent.parent / "mini-apps/pickle-office"
 
 TEXT_SUFFIXES = {".html", ".json", ".md", ".js", ".css", ".txt", ".yml", ".yaml"}
 
-REQUIRED_TOP = [
-    "meta", "backgrounds", "members", "revenueBoard", "blog",
-    "routines", "securityLog", "links",
-]
+REQUIRED_TOP = ["meta", "backgrounds", "members", "revenueBoard", "blog", "routines", "links"]
 REQUIRED_MEMBER = ["id", "name", "role", "color", "hotspot", "areas", "current"]
 REQUIRED_BG = ["id", "name", "file"]
 REQUIRED_CHANNEL = ["id", "name", "owner", "value", "badge", "tone", "metrics"]
@@ -39,10 +45,6 @@ TONES = ("sunset", "day", "night")
 CHANNEL_TONES = ("up", "wait", "run", "zero", "neutral")
 SPOT_KEYS = ("x", "y", "w", "h")
 
-# ---------------------------------------------------------------- 개인정보
-# 공개 페이지에 절대 들어가면 안 되는 것들 — 누구에게나 통하는 일반 패턴만 둔다.
-# (이 파일도 저장소에 공개되므로 특정 이름·주소·아이디를 여기에 적지 않는다.
-#  그런 항목은 저장소에 올리지 않는 check_private.json 에 적는다.)
 FORBIDDEN = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "이메일 주소"),
     (re.compile(r"\b01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}\b"), "휴대폰 번호"),
@@ -52,16 +54,12 @@ FORBIDDEN = [
     (re.compile(r"\b[가-힣]{2,8}(로|길)\s?\d{1,4}(-\d{1,4})?\b"), "도로명 주소 형태"),
 ]
 
-# 로컬 전용 금지어 목록 (저장소에 올리지 않는다: .gitignore)
 PRIVATE = ROOT / "check_private.json"
+errors: list[str] = []
+warnings: list[str] = []
 
 
 def load_private() -> list[tuple[re.Pattern[str], str]]:
-    """check_private.json 이 있으면 목록을 합친다.
-
-    형식: {"patterns": [{"label": "실명", "regex": "..."}, ...]}
-    없으면 일반 패턴만으로 검사한다(그래도 위험한 값은 대부분 걸린다).
-    """
     if not PRIVATE.exists():
         return []
     try:
@@ -69,7 +67,7 @@ def load_private() -> list[tuple[re.Pattern[str], str]]:
     except (json.JSONDecodeError, OSError) as exc:
         warnings.append(f"check_private.json 을 읽지 못했습니다: {exc}")
         return []
-    out: list[tuple[re.Pattern[str], str]] = []
+    out = []
     for item in raw.get("patterns") or []:
         label = str(item.get("label") or "금지어")
         try:
@@ -77,9 +75,6 @@ def load_private() -> list[tuple[re.Pattern[str], str]]:
         except re.error as exc:
             warnings.append(f"check_private.json: '{label}' 정규식 오류: {exc}")
     return out
-
-errors: list[str] = []
-warnings: list[str] = []
 
 
 def iso(value) -> bool:
@@ -93,8 +88,28 @@ def iso(value) -> bool:
         return False
 
 
+def dt(value) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+
+
 def num(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def won(text) -> int | None:
+    m = re.search(r"([\d,]+)\s*원", str(text or ""))
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def md5(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as fp:
+        for chunk in iter(lambda: fp.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def check_spot(where: str, spot) -> None:
@@ -126,20 +141,22 @@ def check_data() -> dict:
     for key in REQUIRED_TOP:
         if key not in data:
             errors.append(f"data.json: '{key}' 항목이 없습니다")
+    if "securityLog" in data:
+        errors.append("data.json: securityLog 는 공개 페이지에 두지 않습니다 (내부 작업 기록은 워크스페이스에만)")
 
     # ---- meta
     meta = data.get("meta") or {}
     if not str(meta.get("officeTitle", "")).strip():
         errors.append("data.json: meta.officeTitle 이 비었습니다")
-    if not str(meta.get("officeSubtitle", "")).strip():
-        warnings.append("data.json: meta.officeSubtitle 이 비었습니다 (상단 부제가 비게 됩니다)")
     if not iso(meta.get("updatedAt")):
-        errors.append("data.json: meta.updatedAt 을 2026-12-02T19:35:00+09:00 형식으로 적어 주세요")
+        errors.append("data.json: meta.updatedAt 을 ISO 시각으로 적어 주세요")
     if not str(meta.get("updatedBy", "")).strip():
-        errors.append("data.json: meta.updatedBy 에 마지막으로 고친 이름을 적어 주세요")
+        errors.append("data.json: meta.updatedBy 가 비었습니다")
+    if not str(meta.get("build", "")).strip():
+        errors.append("data.json: meta.build 가 비었습니다 (scripts/sync_pickle_office.py 가 채웁니다)")
     chips = meta.get("highlights")
-    if not isinstance(chips, list) or not chips:
-        errors.append("data.json: meta.highlights 는 1개 이상의 배열이어야 합니다 (3초 요약 칩)")
+    if not isinstance(chips, list) or len(chips) < 3:
+        errors.append("data.json: meta.highlights 는 3개 이상이어야 합니다")
     else:
         for i, h in enumerate(chips):
             if not isinstance(h, dict) or not str(h.get("label", "")).strip() or not str(h.get("value", "")).strip():
@@ -170,7 +187,7 @@ def check_data() -> dict:
     # ---- backgrounds
     bgs = data.get("backgrounds")
     if not isinstance(bgs, list) or not bgs:
-        errors.append("data.json: backgrounds 는 1개 이상의 배열이어야 합니다 (배경 전환 칩/탭)")
+        errors.append("data.json: backgrounds 는 1개 이상이어야 합니다")
         bgs = []
     bg_ids: set[str] = set()
     default_bg = None
@@ -186,23 +203,30 @@ def check_data() -> dict:
             errors.append(f"data.json: backgrounds id '{bid}' 가 중복입니다")
         bg_ids.add(bid)
         if b.get("tone") and b["tone"] not in TONES:
-            warnings.append(f"data.json: backgrounds[{i}]({bid}): tone 은 {'·'.join(TONES)} 중 하나입니다 (현재 {b['tone']!r})")
-        if not b.get("webp"):
-            warnings.append(f"data.json: backgrounds[{i}]({bid}): webp 가 없어 png 를 그대 불러옵니다")
+            warnings.append(f"data.json: backgrounds[{i}]({bid}): tone 은 {'·'.join(TONES)} 중 하나입니다")
         for key in ("file", "webp"):
             rel = str(b.get(key) or "").strip()
             if not rel:
                 continue
             p = ROOT / rel
             if not p.exists():
-                errors.append(f"data.json: backgrounds[{i}]({bid}): {key} '{rel}' 파일이 office/ 안에 없습니다")
+                errors.append(f"data.json: backgrounds[{i}]({bid}): {key} '{rel}' 파일이 없습니다")
             elif key == "webp" and p.stat().st_size > 900_000:
-                warnings.append(f"{rel}: {p.stat().st_size // 1024}KB 로 큽니다 (webp 품질을 낮춰 보세요)")
+                warnings.append(f"{rel}: {p.stat().st_size // 1024}KB 로 큽니다")
+        w, h = b.get("width"), b.get("height")
+        if not (num(w) and num(h) and w > 0 and h > 0):
+            errors.append(f"data.json: backgrounds[{i}]({bid}): width·height 숫자가 필요합니다")
+        else:
+            m_aspect = re.fullmatch(r"\s*([\d.]+)\s*/\s*([\d.]+)\s*", str(b.get("aspect", "")))
+            if not m_aspect:
+                errors.append(f"data.json: backgrounds[{i}]({bid}): aspect 는 '1402 / 1088' 형식이어야 합니다")
+            elif abs(float(m_aspect.group(1)) / float(m_aspect.group(2)) - w / h) > 0.005:
+                errors.append(f"data.json: backgrounds[{i}]({bid}): aspect 와 width/height({w}x{h})가 다릅니다")
         spots = b.get("hotspots")
         if spots is None:
-            warnings.append(f"data.json: backgrounds[{i}]({bid}): hotspots 가 없어 members 의 기본 좌표를 씁니다")
+            warnings.append(f"data.json: backgrounds[{i}]({bid}): hotspots 가 없습니다")
         elif not isinstance(spots, dict):
-            errors.append(f"data.json: backgrounds[{i}]({bid}): hotspots 는 {{멤버id: {{x,y,w,h}}}} 객체여야 합니다")
+            errors.append(f"data.json: backgrounds[{i}]({bid}): hotspots 는 객체여야 합니다")
         else:
             for mid, spot in spots.items():
                 if ids and mid not in ids:
@@ -210,6 +234,11 @@ def check_data() -> dict:
                 check_spot(f"data.json: backgrounds[{i}]({bid}).hotspots.{mid}", spot)
         if b.get("default"):
             default_bg = bid
+        # 미니앱 원본과 해시 비교 (워크스페이스에 미니앱이 있을 때만)
+        src = MINI_DIR / str(b.get("webp") or b.get("file"))
+        dst = ROOT / str(b.get("webp") or b.get("file"))
+        if src.exists() and dst.exists() and md5(src) != md5(dst):
+            errors.append(f"{dst.name}: 미니앱 원본과 해시가 다릅니다 (scripts/sync_pickle_office.py 로 다시 맞추세요)")
     if default_bg and bgs and isinstance(bgs[0], dict) and default_bg != bgs[0].get("id"):
         warnings.append("data.json: backgrounds 첫 항목이 기본 배경입니다 (default 표시와 순서를 맞춰 주세요)")
 
@@ -217,68 +246,144 @@ def check_data() -> dict:
     rb = data.get("revenueBoard")
     if not isinstance(rb, dict):
         errors.append("data.json: revenueBoard 는 객체여야 합니다")
+        return data
+    if not iso(rb.get("asOf")):
+        errors.append("data.json: revenueBoard.asOf 를 ISO 시각으로 적어 주세요")
+    if not iso(rb.get("confirmedAt")):
+        errors.append("data.json: revenueBoard.confirmedAt 를 ISO 시각으로 적어 주세요")
+    confirmed = dt(rb.get("confirmedAt"))
+    if confirmed and dt(rb.get("asOf")) and dt(rb.get("asOf")) < confirmed:
+        errors.append("data.json: revenueBoard.asOf 가 확정치 확인 시각보다 이릅니다")
+
+    totals = rb.get("totals")
+    if not isinstance(totals, dict):
+        errors.append("data.json: revenueBoard.totals 가 없습니다")
+        totals = {}
     else:
-        if not iso(rb.get("asOf")):
-            errors.append("data.json: revenueBoard.asOf 를 ISO 시각으로 적어 주세요")
-        summary = rb.get("summary")
-        if not isinstance(summary, list) or not summary:
-            errors.append("data.json: revenueBoard.summary 는 1개 이상의 배열이어야 합니다")
+        need = ["total", "adpost", "ogq", "novTotal", "novAdpost", "novOgq", "decConfirmed", "decAdpost", "decCoupang", "decExpectedOgq"]
+        for k in need:
+            if not num(totals.get(k)):
+                errors.append(f"data.json: revenueBoard.totals.{k} 숫자가 필요합니다")
+        if totals.get("total") != totals.get("adpost", 0) + totals.get("ogq", 0):
+            errors.append(f"data.json: 받을 돈 합계가 채널 합과 다릅니다 ({totals.get('total')} ≠ {totals.get('adpost')} + {totals.get('ogq')})")
+        if totals.get("total") != 62307:
+            warnings.append(f"data.json: 받을 돈 합계가 {totals.get('total')}원입니다 (이번 기준 62,307원)")
+        if totals.get("novTotal") != totals.get("novAdpost", 0) + totals.get("novOgq", 0):
+            errors.append("data.json: 11월 합계가 채널 합과 다릅니다")
+        if totals.get("decConfirmed") != totals.get("decAdpost", 0) + totals.get("decCoupang", 0):
+            errors.append("data.json: 12월 확정 합계가 채널 합과 다릅니다")
+        if totals.get("decExpectedOgq") and totals.get("decConfirmed") == totals.get("decExpectedOgq"):
+            errors.append("data.json: 예상치가 확정 합계에 섞였습니다")
+
+    summary = rb.get("summary")
+    if not isinstance(summary, list) or len(summary) < 4:
+        errors.append("data.json: revenueBoard.summary 는 확정 3개 + 예상 1개(4개)여야 합니다")
+    else:
+        labels = [str(s.get("label", "")) for s in summary if isinstance(s, dict)]
+        if not any("예상" in l for l in labels):
+            errors.append("data.json: summary 에 예상 타일이 없습니다 (확정과 분리)")
+        first = won(summary[0].get("value"))
+        if first is not None and first != totals.get("total"):
+            errors.append(f"data.json: summary[0] 값({first})이 totals.total({totals.get('total')})과 다릅니다")
+        for i, s in enumerate(summary):
+            if not isinstance(s, dict) or not str(s.get("label", "")).strip() or not str(s.get("value", "")).strip():
+                errors.append(f"data.json: revenueBoard.summary[{i}] 에 label 과 value 가 필요합니다")
+
+    chans = rb.get("channels")
+    if not isinstance(chans, list) or not chans:
+        errors.append("data.json: revenueBoard.channels 는 1개 이상이어야 합니다")
+        chans = []
+    names = {str(m.get("name", "")) for m in members if isinstance(m, dict)}
+    seen: set[str] = set()
+    chan_won: dict[str, int] = {}
+    for i, c in enumerate(chans):
+        if not isinstance(c, dict):
+            errors.append(f"data.json: revenueBoard.channels[{i}] 는 객체여야 합니다")
+            continue
+        cid = str(c.get("id", "?"))
+        for key in REQUIRED_CHANNEL:
+            if not str(c.get(key, "")).strip():
+                errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): '{key}' 값이 비었습니다")
+        if c.get("tone") not in CHANNEL_TONES:
+            errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): tone 값이 잘못됐습니다")
+        if cid in seen:
+            errors.append(f"data.json: revenueBoard: id '{cid}' 가 중복입니다")
+        seen.add(cid)
+        if names and str(c.get("owner", "")) not in names:
+            warnings.append(f"data.json: revenueBoard.channels[{i}]({cid}): owner 가 members 이름과 다릅니다")
+        metrics = c.get("metrics")
+        if not isinstance(metrics, list) or not metrics:
+            errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): metrics 가 비었습니다")
         else:
-            for i, s in enumerate(summary):
-                if not isinstance(s, dict) or not str(s.get("label", "")).strip() or not str(s.get("value", "")).strip():
-                    errors.append(f"data.json: revenueBoard.summary[{i}] 에 label 과 value 가 필요합니다")
-        chans = rb.get("channels")
-        if not isinstance(chans, list) or not chans:
-            errors.append("data.json: revenueBoard.channels 는 1개 이상이어야 합니다")
-            chans = []
-        names = {str(m.get("name", "")) for m in members if isinstance(m, dict)}
-        seen: set[str] = set()
-        for i, c in enumerate(chans):
-            if not isinstance(c, dict):
-                errors.append(f"data.json: revenueBoard.channels[{i}] 는 객체여야 합니다")
-                continue
-            cid = str(c.get("id", "?"))
-            for key in REQUIRED_CHANNEL:
-                if not str(c.get(key, "")).strip():
-                    errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): '{key}' 값이 비었습니다")
-            if c.get("tone") not in CHANNEL_TONES:
-                errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): tone 은 {'·'.join(CHANNEL_TONES)} 중 하나입니다 (현재 {c.get('tone')!r})")
-            if cid in seen:
-                errors.append(f"data.json: revenueBoard: id '{cid}' 가 중복입니다")
-            seen.add(cid)
-            if names and str(c.get("owner", "")) not in names:
-                warnings.append(f"data.json: revenueBoard.channels[{i}]({cid}): owner '{c.get('owner')}' 가 members 의 이름과 다릅니다")
-            metrics = c.get("metrics")
-            if not isinstance(metrics, list) or not metrics:
-                errors.append(f"data.json: revenueBoard.channels[{i}]({cid}): metrics 는 1개 이상의 배열이어야 합니다")
-            else:
-                for j, kv in enumerate(metrics):
-                    if not isinstance(kv, dict) or not str(kv.get("k", "")).strip() or not str(kv.get("v", "")).strip():
-                        errors.append(f"data.json: revenueBoard.channels[{i}]({cid}).metrics[{j}] 에 k 와 v 가 필요합니다")
-            if c.get("tone") != "wait" and not re.search(r"\d", str(c.get("value", ""))):
-                warnings.append(f"data.json: revenueBoard.channels[{i}]({cid}): value 에 금액 숫자가 없습니다")
+            for j, kv in enumerate(metrics):
+                if not isinstance(kv, dict) or not str(kv.get("k", "")).strip() or not str(kv.get("v", "")).strip():
+                    errors.append(f"data.json: revenueBoard.channels[{i}]({cid}).metrics[{j}] 에 k 와 v 가 필요합니다")
+        v = won(c.get("value"))
+        if v is not None:
+            chan_won[cid] = v
+    if chan_won.get("adpost") is not None and chan_won.get("adpost") != totals.get("adpost"):
+        errors.append("data.json: 애드포스트 카드 값과 totals.adpost 가 다릅니다")
+    if chan_won.get("ogq") is not None and chan_won.get("ogq") != totals.get("ogq"):
+        errors.append("data.json: OGQ 카드 값과 totals.ogq 가 다릅니다")
+    if chan_won.get("coupang") is not None and chan_won.get("coupang") != totals.get("decCoupang"):
+        errors.append("data.json: 쿠팡 카드 값과 totals.decCoupang 이 다릅니다")
 
     # ---- blog
     blog = data.get("blog")
     if not isinstance(blog, dict):
         errors.append("data.json: blog 는 객체여야 합니다")
+        return data
+    if not iso(blog.get("asOf")):
+        errors.append("data.json: blog.asOf 를 ISO 시각으로 적어 주세요")
+    if confirmed and dt(blog.get("asOf")) and dt(blog.get("asOf")) < confirmed:
+        errors.append("data.json: blog.asOf 가 확정치 확인 시각보다 이릅니다")
+    day = blog.get("day") or {}
+    prev = blog.get("prev") or {}
+    for part in ("day", "month"):
+        blk = blog.get(part) or {}
+        for key in ("views", "visitors"):
+            v = blk.get(key)
+            if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                errors.append(f"data.json: blog.{part}.{key} 는 0 이상의 정수여야 합니다 (현재 {v!r})")
+    hist = blog.get("history")
+    if not isinstance(hist, list) or not hist:
+        errors.append("data.json: blog.history 가 비었습니다")
+        hist = []
     else:
-        for part in ("day", "month"):
-            blk = blog.get(part)
-            if not isinstance(blk, dict):
-                errors.append(f"data.json: blog.{part} 가 없습니다")
-                continue
-            for key in ("views", "visitors"):
-                v = blk.get(key)
-                if not isinstance(v, int) or isinstance(v, bool) or v < 0:
-                    errors.append(f"data.json: blog.{part}.{key} 는 0 이상의 정수여야 합니다 (현재 {v!r})")
-        posts = blog.get("topPosts")
-        if not isinstance(posts, list) or not posts:
-            warnings.append("data.json: blog.topPosts 가 비었습니다 (상위 글 목록이 비게 됩니다)")
-        else:
-            for i, p in enumerate(posts):
-                if not isinstance(p, dict) or not str(p.get("title", "")).strip() or not num(p.get("views")):
-                    errors.append(f"data.json: blog.topPosts[{i}] 에 title 과 views 숫자가 필요합니다")
+        dates = [str(h.get("d")) for h in hist if isinstance(h, dict)]
+        if dates != sorted(dates):
+            errors.append("data.json: blog.history 가 날짜 순서가 아닙니다")
+        if day.get("date") and dates and dates[-1] != day.get("date"):
+            errors.append(f"data.json: history 마지막 날짜({dates[-1]})와 blog.day.date({day.get('date')})가 다릅니다")
+        last = hist[-1]
+        if day.get("views") != last.get("v"):
+            errors.append("data.json: blog.day.views 와 history 마지막 값이 다릅니다")
+        delta = day.get("delta") or {}
+        for k, a, b in (("views", "views", "views"), ("visitors", "visitors", "visitors"), ("likes", "likes", "likes"), ("comments", "comments", "comments")):
+            if num(delta.get(k)) and num(day.get(a)) and num(prev.get(b)):
+                if delta[k] != day[a] - prev[b]:
+                    errors.append(f"data.json: blog.day.delta.{k} 가 day−prev 와 다릅니다")
+    for key in ("neighbors", "neighborDelta"):
+        if not num(day.get(key)):
+            errors.append(f"data.json: blog.day.{key} 숫자가 필요합니다")
+    if day.get("neighborDelta") and not str(day.get("neighborNote", "")).strip():
+        errors.append("data.json: 이웃 증감이 있는데 산식 설명(neighborNote)이 없습니다")
+    month = blog.get("month") or {}
+    if not str(month.get("range", "")).strip():
+        errors.append("data.json: blog.month.range (월간 총계 기간)이 필요합니다")
+    if not str(month.get("dailySumNote", "")).strip():
+        errors.append("data.json: blog.month.dailySumNote (일별 합과 다른 이유)가 필요합니다")
+    ai = blog.get("ai") or {}
+    for key in ("cumulative", "month", "prior"):
+        if not str(ai.get(key, "")).strip():
+            errors.append(f"data.json: blog.ai.{key} 가 비었습니다")
+    posts = blog.get("topPosts")
+    if not isinstance(posts, list) or not posts:
+        warnings.append("data.json: blog.topPosts 가 비었습니다")
+    else:
+        for i, p in enumerate(posts):
+            if not isinstance(p, dict) or not str(p.get("title", "")).strip() or not num(p.get("views")):
+                errors.append(f"data.json: blog.topPosts[{i}] 에 title 과 views 숫자가 필요합니다")
 
     # ---- routines
     routines = data.get("routines")
@@ -293,30 +398,37 @@ def check_data() -> dict:
             if not str(r.get(key, "")).strip():
                 errors.append(f"data.json: routines[{i}]: '{key}' 값이 비었습니다")
 
-    # ---- securityLog
-    log = data.get("securityLog")
-    if not isinstance(log, list):
-        errors.append("data.json: securityLog 는 배열이어야 합니다")
-        log = []
-    for i, r in enumerate(log):
-        if not isinstance(r, dict):
-            errors.append(f"data.json: securityLog[{i}] 는 객체여야 합니다")
-            continue
-        for key in ("time", "who", "action", "result"):
-            if not str(r.get(key, "")).strip():
-                errors.append(f"data.json: securityLog[{i}]: '{key}' 값이 비었습니다")
-
     # ---- links
     links = data.get("links")
     if not isinstance(links, dict) or not links:
-        warnings.append("data.json: links 가 비었습니다 (푸터 링크가 비게 됩니다)")
+        warnings.append("data.json: links 가 비었습니다")
     else:
         for key, link in links.items():
             if not isinstance(link, dict) or not str(link.get("url", "")).strip():
                 errors.append(f"data.json: links.{key}.url 이 비었습니다")
             elif not re.match(r"^https?://", str(link["url"])):
-                errors.append(f"data.json: links.{key}.url 은 http(s) 주소여야 합니다 (현재 '{link['url']}')")
+                errors.append(f"data.json: links.{key}.url 은 http(s) 주소여야 합니다")
 
+    # ---- 배포 일관성
+    if VERSION.exists():
+        try:
+            ver = json.loads(VERSION.read_text(encoding="utf-8"))
+            if ver.get("build") != meta.get("build"):
+                errors.append(f"version.json build({ver.get('build')})와 data.json build({meta.get('build')})가 다릅니다")
+        except json.JSONDecodeError:
+            errors.append("version.json 문법 오류")
+    else:
+        warnings.append("version.json 이 없습니다 (3분 확인용)")
+    if SITE.exists():
+        text = SITE.read_text(encoding="utf-8")
+        m = re.search(r'<meta name="build" content="([^"]*)"', text)
+        if not m:
+            errors.append("index.html 에 build 표시가 없습니다")
+        elif m.group(1) != meta.get("build"):
+            errors.append(f"index.html build({m.group(1)})와 data.json build({meta.get('build')})가 다릅니다")
+        m2 = re.search(r'const BUILD = "([^"]*)"', text)
+        if not m2 or m2.group(1) != meta.get("build"):
+            errors.append("index.html 스크립트의 BUILD 값이 data.json 과 다릅니다")
     return data
 
 
@@ -350,13 +462,11 @@ def main() -> int:
         for e in errors:
             print(f"  - {e}")
         return 1
-    n_members = len(data.get("members") or [])
-    n_bg = len(data.get("backgrounds") or [])
-    n_ch = len((data.get("revenueBoard") or {}).get("channels") or [])
+    tot = (data.get("revenueBoard") or {}).get("totals") or {}
     print(
-        "office 검사 통과: data.json 형식 정상"
-        f" (구성원 {n_members}명 · 배경 {n_bg}종 · 수익 채널 {n_ch}개), "
-        "배경 파일 확인 완료, 개인정보 패턴 0건"
+        "office 검사 통과: 형식·수치·배포 일관성 정상"
+        f" (배경 {len(data.get('backgrounds') or [])}종 · 수익 채널 {len((data.get('revenueBoard') or {}).get('channels') or [])}개 · "
+        f"합계 {tot.get('total', 0):,}원 = {tot.get('adpost', 0):,} + {tot.get('ogq', 0):,}), 개인정보 패턴 0건"
     )
     return 0
 
