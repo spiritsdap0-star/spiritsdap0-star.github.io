@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261204001850">
+<meta name="build" content="20261204002210">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -110,14 +110,14 @@
   /* 추세 차트 */
   .chartwrap{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fdfbf7;padding:9px 11px 7px}
   .chartwrap svg{display:block;width:100%;height:auto;max-width:540px;overflow:visible}
-  .chartwrap .ax{font-size:8.5px;font-weight:700;fill:#988d7f;font-variant-numeric:tabular-nums}
+  .chartwrap .ax{font-size:9.5px;font-weight:700;fill:#988d7f;font-variant-numeric:tabular-nums}
   .chartwrap .grid{stroke:#e9e2d6;stroke-width:1;stroke-dasharray:3 4}
   .chartwrap .vline{fill:none;stroke:#4e9dbd;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   .chartwrap .uarea{fill:#4e9dbd;opacity:.10}
   .chartwrap .uline{fill:none;stroke:#2f8f6b;stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round}
   .chartwrap .dotv{fill:#4e9dbd;stroke:#fdfbf7;stroke-width:1.2}
   .chartwrap .dotu{fill:#2f8f6b;stroke:#fdfbf7;stroke-width:1}
-  .chartwrap .last{font-size:9px;font-weight:900;fill:#3d7f9c}
+  .chartwrap .last{font-size:10px;font-weight:900;fill:#3d7f9c}
   .chartwrap .dotv,.chartwrap .dotu{cursor:pointer}
   .chartpick{min-height:20px;margin-top:4px;font-size:11px;font-weight:700;color:#5c5349;font-variant-numeric:tabular-nums}
   .chartpick b{color:var(--brand-d)}
@@ -218,7 +218,7 @@
   .rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
   .rs > div{min-width:0;border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:#fdfbf7}
   .rs span{display:flex;align-items:center;gap:5px;font-size:10.4px;font-weight:800;letter-spacing:.05em;color:var(--ink3)}
-  .rs .exp{font-size:9.5px;font-weight:800;letter-spacing:0;color:#9a6c14;background:#fdf4e3;border-radius:5px;padding:0 5px}
+  .rs .exp{font-size:10.3px;font-weight:800;letter-spacing:0;color:#9a6c14;background:#fdf4e3;border-radius:5px;padding:0 5px}
   .rs b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
   .rs small{display:block;font-size:10.4px;font-weight:600;color:var(--ink3);margin-top:1px;line-height:1.45}
 
@@ -413,7 +413,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261204001850";
+const BUILD = "20261204002210";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -577,7 +577,7 @@ function buildTabs() {
   if (bar.dataset.built === "1") return;
   bar.innerHTML = TABS.map((t) =>
     '<button type="button" role="tab" id="tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="false"' +
-      ' aria-controls="panel-main" tabindex="-1">' +
+      ' aria-controls="panel" tabindex="-1">' +
       '<span class="em" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>"
   ).join("");
   bar.dataset.built = "1";
