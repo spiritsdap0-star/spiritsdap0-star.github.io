@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261204001657">
+<meta name="build" content="20261204001850">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -413,7 +413,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261204001657";
+const BUILD = "20261204001850";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -572,15 +572,29 @@ const TABS = [["rev", "💰", "수익"], ["blog", "📈", "블로그"], ["routin
 function captureAccordions() {
   $$("[data-acc][aria-expanded=\"true\"]").forEach((b) => openAcc.add(b.getAttribute("aria-controls")));
 }
-function renderTabs() {
-  captureAccordions();
-  $("#tabbar").innerHTML = TABS.map((t) =>
-    '<button type="button" role="tab" id="tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '"' +
-      ' aria-controls="panel-main" tabindex="' + (S.tab === t[0] ? "0" : "-1") + '">' +
+function buildTabs() {
+  const bar = $("#tabbar");
+  if (bar.dataset.built === "1") return;
+  bar.innerHTML = TABS.map((t) =>
+    '<button type="button" role="tab" id="tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="false"' +
+      ' aria-controls="panel-main" tabindex="-1">' +
       '<span class="em" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>"
   ).join("");
+  bar.dataset.built = "1";
+}
+function syncTabs() {
+  $$("#tabbar button").forEach((b) => {
+    const on = b.getAttribute("data-tab") === S.tab;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  $("#panel").setAttribute("aria-labelledby", "tab-" + S.tab);
+}
+function renderTabs() {
+  captureAccordions();
+  buildTabs();
+  syncTabs();
   const panel = $("#panel");
-  panel.setAttribute("aria-labelledby", "tab-" + S.tab);
   panel.innerHTML = panelHTML();
   $$("[data-acc]").forEach((b) => {
     const id = b.getAttribute("aria-controls");
