@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261204003406">
+<meta name="build" content="20261204112859">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -413,7 +413,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261204003406";
+const BUILD = "20261204112859";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -567,7 +567,7 @@ function renderMemberCard() {
 }
 
 /* ---------- 탭 ---------- */
-const TABS = [["rev", "💰", "수익"], ["blog", "📈", "블로그"], ["routine", "🗓️", "루틴"], ["bg", "🎨", "배경"]];
+const TABS = [["rev", "💰", "수익"], ["plan", "📅", "일정"], ["blog", "📈", "블로그"], ["routine", "🗓️", "루틴"], ["bg", "🎨", "배경"]];
 
 function captureAccordions() {
   $$("[data-acc][aria-expanded=\"true\"]").forEach((b) => openAcc.add(b.getAttribute("aria-controls")));
@@ -764,9 +764,63 @@ function panelBg() {
     '<div class="bglist">' + cards + "</div>";
 }
 
+function panelPlan() {
+  const routines = (DATA && Array.isArray(DATA.routines)) ? DATA.routines : [];
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const daily = [];
+  const other = [];
+  routines.forEach((r) => {
+    const m = String(r.when || "").match(/(\d{1,2}):(\d{2})/);
+    if (m) {
+      const hh = String(+m[1]).padStart(2, "0");
+      daily.push({ r, mins: +m[1] * 60 + +m[2], label: hh + ":" + m[2] });
+    } else {
+      other.push(r);
+    }
+  });
+  daily.sort((a, b) => a.mins - b.mins);
+  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const clock = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dEnd = Math.round((new Date(endOfMonth.getFullYear(), endOfMonth.getMonth(), endOfMonth.getDate()) - clock) / 86400000);
+  const next = daily.find((d) => d.mins > nowMin);
+  const nextTxt = next ? "오늘 " + next.label : (daily.length ? "내일 " + daily[0].label : "-");
+  const head = '<div class="phead"><h2>📅 일정</h2>' +
+    "<p>사무실이 도는 시간표입니다. 매일 도는 작업과 이번 달 마감을 시간순으로 봅니다.</p></div>";
+  const stats = '<div class="stats">' +
+    '<div class="stat"><span>매일 운영</span><b>' + daily.length + "개</b></div>" +
+    '<div class="stat"><span>다음 자동 실행</span><b style="font-size:14.5px">' + esc(nextTxt) + "</b></div>" +
+    '<div class="stat"><span>월말 결산</span><b>D-' + dEnd + "</b></div>" +
+    '<div class="stat"><span>새 화면 확인</span><b>3분</b></div></div>';
+  const rowsDaily = daily.map((d, i) => {
+    const done = nowMin >= d.mins;
+    return rowHTML({
+      id: "plan-" + i,
+      color: done ? "#8fbf7e" : "#7cc4de",
+      title: esc(d.r.title || ""),
+      meta: '<span class="pill ' + (done ? "ok" : "run") + '">' + (done ? "오늘 지남" : "오늘 예정") + '</span><b class="val">' + d.label + "</b>",
+      body: '<p class="row-d">' + esc(d.r.detail || "") + "</p>" +
+        '<p class="row-note">' + esc(d.r.when || "") + " · 다음 실행 " + (done ? "내일 " : "오늘 ") + d.label + "</p>"
+    });
+  }).join("");
+  const rowsOther = other.map((r, i) => rowHTML({
+    id: "plan-o" + i,
+    color: "#cbbf9f",
+    title: esc(r.title || ""),
+    meta: '<span class="pill">' + esc(r.when || "") + "</span>",
+    body: '<p class="row-d">' + esc(r.detail || "") + "</p>"
+  })).join("");
+  return head + stats +
+    '<div class="ghead">오늘 운영 일정 <span class="cnt">' + daily.length + "개</span></div>" +
+    (rowsDaily || '<p class="empty">등록된 일정이 없습니다.</p>') +
+    (other.length ? '<div class="ghead">그 밖의 루틴 <span class="cnt">' + other.length + "</span></div>" + rowsOther : "") +
+    '<p class="row-note" style="margin-top:12px">시간은 한국 시간 기준입니다. 개인 일정과 받은 자료는 공개 페이지에 담지 않습니다. 수익·블로그 숫자는 💰 수익 탭에만 모았습니다.</p>';
+}
+
 function panelHTML() {
   if (!DATA) return '<p class="empty">자료를 불러오는 중입니다.</p>';
   if (S.tab === "rev") return panelRev();
+  if (S.tab === "plan") return panelPlan();
   if (S.tab === "blog") return panelBlog();
   if (S.tab === "routine") return panelRoutine();
   return panelBg();
