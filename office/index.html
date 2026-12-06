@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261206225026">
+<meta name="build" content="20261207005556">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -152,18 +152,24 @@
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--c,#8fcbe0);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
   .tag.ktag{--c:#E9B949}
 
-  /* 키링 자리 — 하루 옆 책상 (클릭하면 키링 카드로 전환) */
-  .hot.key{border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.16),rgba(255,226,150,0) 74%)}
-  .hot.key:hover{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.26),rgba(255,226,150,0) 76%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.55)}
-  .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.30),rgba(255,226,150,0) 78%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.95)}
+  /* 키링 자리 — 하루 옆 책상 (아이템 배지 대신 작은 캐릭터가 서 있음) */
+  .hot.key{border-radius:20px;background:transparent}
+  .hot.key:hover{background:radial-gradient(circle at 50% 66%,rgba(255,226,150,.20),rgba(255,226,150,0) 72%);box-shadow:none}
+  .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 66%,rgba(255,226,150,.24),rgba(255,226,150,0) 74%);box-shadow:none}
+  .hot.key:focus-visible{outline:2px solid rgba(255,236,176,.85);outline-offset:3px}
   .stage.debug .hot.key{box-shadow:inset 0 0 0 2px rgba(255,96,96,.9);background:rgba(255,96,96,.10)}
-  .kmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(30px,3.2vw,42px);aspect-ratio:1/1;
-    border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;
-    background:radial-gradient(circle at 34% 30%,#fffdf6,rgba(255,236,186,.94) 62%,rgba(233,185,73,.92));
-    box-shadow:0 2px 7px rgba(0,0,0,.34),0 0 0 2px rgba(255,252,240,.6)}
-  .hot.key.wait .kmark::after{content:"";position:absolute;inset:-4px;border-radius:50%;
-    border:2px solid rgba(255,226,150,.85);animation:kpulse 2s ease-in-out infinite;pointer-events:none}
-  @keyframes kpulse{0%,100%{opacity:.18;transform:scale(.94)}50%{opacity:.8;transform:scale(1.05)}}
+  /* 키링 캐릭터 — 따뜻한 버터빛 몸 + 머리 위 열쇠고리 링, 잔잔한 숨쉬기 */
+  .kchar{position:absolute;left:-4%;top:-7%;width:108%;height:107%;overflow:visible;pointer-events:none;
+    filter:drop-shadow(0 3px 6px rgba(24,12,0,.38))}
+  .kchar .kr-bob{animation:krBob 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .kchar .kr-hoop{animation:krSway 5.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .kchar .kr-eyes{animation:krBlink 6.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes krBob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2.2px) scaleY(1.014)}}
+  @keyframes krSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes krBlink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.07)}}
+  @media (prefers-reduced-motion: reduce){.kchar .kr-bob,.kchar .kr-hoop,.kchar .kr-eyes{animation:none}}
+  .hot.key[aria-pressed="true"] .kchar{filter:drop-shadow(0 0 7px rgba(255,224,150,.9)) drop-shadow(0 3px 6px rgba(24,12,0,.36))}
+  .tag.ktag.on{background:rgba(255,248,228,.98);box-shadow:0 0 0 2px rgba(255,226,150,.9),0 2px 8px rgba(0,0,0,.32)}
 
   /* 말풍선 */
   .bub{position:absolute;z-index:4;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:200px;
@@ -182,6 +188,7 @@
     padding:5px 12px 5px 10px;font-size:12.2px;font-weight:700;color:#4d443a;cursor:pointer;transition:background .15s,border-color .15s}
   .mchip:hover{background:#fff;border-color:#d9cdba}
   .mchip i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+  .mchip .kface{width:17px;height:17px;flex:none;display:block;margin-right:1px}
   .mchip[aria-pressed="true"]{background:#fff;border-color:var(--c);box-shadow:0 1px 3px rgba(92,72,46,.10)}
   .foot .hint{margin-left:auto;font-size:11.2px;font-weight:600;color:var(--ink3);white-space:nowrap}
 
@@ -191,6 +198,8 @@
   .mc-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
   .av{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;
     background:linear-gradient(155deg,var(--c),var(--cd));box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 3px 8px rgba(92,72,46,.14)}
+  .av.kav{background:radial-gradient(circle at 38% 26%,#fffaf0,#ffe7b4 64%,#f2c86f);box-shadow:inset 0 -2px 0 rgba(150,96,20,.14),0 3px 8px rgba(92,72,46,.14)}
+  .av .kface{width:33px;height:33px;display:block}
   .mc-id h2{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
   .mc-id p{font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.4}
   .mc-x{margin-left:auto;width:28px;height:28px;flex:none;border-radius:9px;border:1px solid var(--line);
@@ -408,7 +417,53 @@
       <div class="chips right" id="bgbar" role="group" aria-label="배경 전환"></div>
       <div class="chips tonebar" id="tonebar" role="group" aria-label="빛 톤"></div>
       <button class="hot" type="button" id="hot" aria-pressed="false" aria-label="하루 선택"></button>
-      <button class="hot key" type="button" id="hotkey" aria-pressed="false" aria-label="키링 선택" hidden><span class="kmark" aria-hidden="true">🔑</span></button>
+      <button class="hot key" type="button" id="hotkey" aria-pressed="false" aria-label="키링 선택" hidden>
+        <svg class="kchar" viewBox="0 0 124 146" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="krBodyG" x1="34%" y1="4%" x2="68%" y2="100%">
+              <stop offset="0" stop-color="#FFF8E2"/><stop offset="42%" stop-color="#FFE3A8"/><stop offset="100%" stop-color="#F0BE58"/>
+            </linearGradient>
+            <linearGradient id="krRingG" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0" stop-color="#FFEFC6"/><stop offset="48%" stop-color="#E9B949"/><stop offset="100%" stop-color="#B98A22"/>
+            </linearGradient>
+            <radialGradient id="krShineG" cx="40%" cy="30%" r="58%">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".8"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="krFloorG" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#2A1608" stop-opacity=".42"/><stop offset="100%" stop-color="#2A1608" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="krCheekG" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#FF9DB4" stop-opacity=".8"/><stop offset="100%" stop-color="#FF9DB4" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="62" cy="141" rx="34" ry="5.6" fill="url(#krFloorG)"/>
+          <g class="kr-bob">
+            <g class="kr-hoop">
+              <circle cx="62" cy="16" r="9" fill="none" stroke="url(#krRingG)" stroke-width="4.6"/>
+              <path d="M55.2 11.2 A 9 9 0 0 1 68 9.2" fill="none" stroke="#FFF7DC" stroke-width="2.1" stroke-linecap="round" opacity=".85"/>
+            </g>
+            <ellipse cx="47" cy="133" rx="9.5" ry="5.4" fill="#EFB851"/>
+            <ellipse cx="77" cy="133" rx="9.5" ry="5.4" fill="#EFB851"/>
+            <path d="M62 30 C88 30 107 47 108 72 C109 101 90 133.5 62 133.5 C34 133.5 15 101 16 72 C17 47 36 30 62 30 Z" fill="url(#krBodyG)" stroke="#F8DCA0" stroke-width="1.1"/>
+            <ellipse cx="45" cy="52" rx="17" ry="11" transform="rotate(-18 45 52)" fill="url(#krShineG)"/>
+            <ellipse cx="15.6" cy="93" rx="6" ry="7.6" transform="rotate(-12 15.6 93)" fill="#F1C164" stroke="#E9B347" stroke-width="1"/>
+            <ellipse cx="108.4" cy="93" rx="6" ry="7.6" transform="rotate(12 108.4 93)" fill="#F1C164" stroke="#E9B347" stroke-width="1"/>
+            <g class="kr-eyes">
+              <ellipse cx="47" cy="72" rx="5" ry="5.6" fill="#33241A"/>
+              <circle cx="45.2" cy="69.6" r="1.9" fill="#fff"/>
+              <circle cx="48.9" cy="74.6" r="1" fill="#fff" opacity=".75"/>
+              <ellipse cx="77" cy="72" rx="5" ry="5.6" fill="#33241A"/>
+              <circle cx="75.2" cy="69.6" r="1.9" fill="#fff"/>
+              <circle cx="78.9" cy="74.6" r="1" fill="#fff" opacity=".75"/>
+            </g>
+            <ellipse cx="31.5" cy="84" rx="7.6" ry="4.8" fill="url(#krCheekG)"/>
+            <ellipse cx="92.5" cy="84" rx="7.6" ry="4.8" fill="url(#krCheekG)"/>
+            <path d="M57 84.6 q5 6 10 0" fill="none" stroke="#4A3323" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="57.4" y="23.4" width="9.2" height="7" rx="2.8" fill="#E4B449"/>
+            <rect x="58.7" y="24.6" width="3.2" height="4.2" rx="1.5" fill="#FFF1C8" opacity=".8"/>
+          </g>
+        </svg>
+      </button>
       <span class="tag" id="tag"><i></i>하루</span>
       <span class="tag ktag" id="ktag" hidden><i></i>키링</span>
       <div class="bub" id="bub" hidden></div>
@@ -453,7 +508,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261206225026";
+const BUILD = "20261207005556";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -531,6 +586,19 @@ function hotspotOf(m) {
   if (!h) h = m.hotspot || { x: 40, y: 40, w: 16, h: 20 };
   return { x: Number(h.x) || 0, y: Number(h.y) || 0, w: Number(h.w) || 10, h: Number(h.h) || 10 };
 }
+
+/* ---------- 키링 캐릭터 얼굴 (칩·카드 아바타) ---------- */
+const KR_FACE_SVG = '<svg class="kface" viewBox="0 0 64 60" aria-hidden="true" focusable="false">' +
+  '<defs><linearGradient id="krFaceG" x1="34%" y1="6%" x2="68%" y2="100%">' +
+    '<stop offset="0" stop-color="#FFF8E2"/><stop offset="42%" stop-color="#FFE3A8"/><stop offset="100%" stop-color="#F0BE58"/>' +
+  '</linearGradient></defs>' +
+  '<circle cx="32" cy="8" r="4.8" fill="none" stroke="#E9B949" stroke-width="3.2"/>' +
+  '<rect x="28.9" y="11.6" width="6.2" height="4.4" rx="1.7" fill="#E4B449"/>' +
+  '<path d="M32 14.6 C44.5 14.6 53 23.6 53 35.6 C53 50 43.8 57.2 32 57.2 C20.2 57.2 11 50 11 35.6 C11 23.6 19.5 14.6 32 14.6 Z" fill="url(#krFaceG)" stroke="#F8DCA0" stroke-width="1"/>' +
+  '<ellipse cx="24.4" cy="34.6" rx="2.9" ry="3.2" fill="#33241A"/><circle cx="23.4" cy="33.4" r="1.1" fill="#fff"/>' +
+  '<ellipse cx="39.6" cy="34.6" rx="2.9" ry="3.2" fill="#33241A"/><circle cx="38.6" cy="33.4" r="1.1" fill="#fff"/>' +
+  '<ellipse cx="18.2" cy="41.6" rx="4.2" ry="2.7" fill="#FF9DB4" opacity=".55"/><ellipse cx="45.8" cy="41.6" rx="4.2" ry="2.7" fill="#FF9DB4" opacity=".55"/>' +
+  '<path d="M28.6 41.8 q3.4 3.8 6.8 0" fill="none" stroke="#4A3323" stroke-width="1.9" stroke-linecap="round"/></svg>';
 
 /* ---------- 키링 협업 상태 (office/keyring-data.json) ---------- */
 let KEYRING = null;
@@ -628,6 +696,7 @@ function renderScene() {
     hotk.dataset.m = km.id;
     hotk.classList.toggle("wait", ["working", "run"].indexOf(String(km.status)) < 0);
     placeTag(ktag, km, kh, km.short || km.name);
+    ktag.classList.toggle("on", S.sel === km.id);
   } else {
     if (hotk) hotk.hidden = true;
     if (ktag) ktag.hidden = true;
@@ -642,11 +711,13 @@ function renderScene() {
     bub.textContent = shown.mood || shown.statusLabel;
   } else bub.hidden = true;
 
-  $("#members").innerHTML = members.map((mm) =>
-    '<button class="mchip" type="button" data-m="' + esc(mm.id) + '" aria-pressed="' + (S.sel === mm.id) + '"' +
-    ' style="--c:' + esc(mm.color || "#cfc4b2") + '"><i aria-hidden="true"></i>' + esc(mm.emoji ? mm.emoji + " " : "") + esc(mm.name) +
-    '<span class="pill run" style="margin-left:6px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>"
-  ).join("");
+  $("#members").innerHTML = members.map((mm) => {
+    const isKr = mm.id === "keyring";
+    return '<button class="mchip" type="button" data-m="' + esc(mm.id) + '" aria-pressed="' + (S.sel === mm.id) + '"' +
+      ' style="--c:' + esc(mm.color || "#cfc4b2") + '">' + (isKr ? KR_FACE_SVG : '<i aria-hidden="true"></i>') +
+      esc(isKr ? mm.name : (mm.emoji ? mm.emoji + " " : "") + mm.name) +
+      '<span class="pill run" style="margin-left:6px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>";
+  }).join("");
   $("#bubtg").setAttribute("aria-pressed", String(S.bubbles));
   $("#dbgtg").setAttribute("aria-pressed", String(S.debug));
   stage.classList.toggle("debug", S.debug);
@@ -680,7 +751,7 @@ function keyringCardHTML(m) {
   const done = (m.completed || []).map((x) => "<li>" + esc(x) + "</li>").join("");
   const meta = m.meta || {};
   return '<div class="mcard" style="--c:' + esc(m.color) + ";--cd:" + esc(m.colorDark) + '">' +
-    '<div class="mc-top"><div class="av" aria-hidden="true">' + esc(m.emoji) + "</div>" +
+    '<div class="mc-top"><div class="av kav" aria-hidden="true">' + KR_FACE_SVG + "</div>" +
       '<div class="mc-id"><h2>' + esc(m.name) + " <span class=\"kst working\" style=\"vertical-align:2px\">키링 AI</span></h2><p>" + esc(m.role) + "</p></div>" +
       '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button></div>' +
     '<div class="mstat"><b>지금 상태</b><span>' + esc(m.statusLabel || m.mood || "-") + "</span></div>" +
