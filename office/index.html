@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261207022437">
+<meta name="build" content="20261207022623">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -409,6 +409,10 @@
     .chips.left .em{display:none}
     .foot .hint{display:none}
     .kv2{grid-template-columns:88px minmax(0,1fr);font-size:11px}
+    .subbar button{padding:5px 10px;font-size:11.4px}
+    .svtable th,.svtable td{padding:7px 6px;font-size:11px}
+    .svitem{grid-template-columns:auto minmax(0,1fr) auto;gap:1px 7px}
+    .svitem .t{font-size:11.6px}
   }
 </style>
 </head>
@@ -489,7 +493,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261207022437";
+const BUILD = "20261207022623";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
