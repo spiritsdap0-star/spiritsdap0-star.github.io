@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261206224536">
+<meta name="build" content="20261206224837">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -141,6 +141,8 @@
   .hot:hover{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,255,255,.38)}
   .hot[aria-pressed="true"]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
   .stage.debug .hot{box-shadow:inset 0 0 0 2px rgba(255,96,96,.9);background:rgba(255,96,96,.10)}
+  .hot:focus{outline:none}
+  .hot:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
 
   /* 발밑 이름표 */
   .tag{position:absolute;transform:translate(-50%,4px);z-index:3;display:inline-flex;align-items:center;gap:5px;
@@ -451,7 +453,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261206224536";
+const BUILD = "20261206224837";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
