@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261206224837">
+<meta name="build" content="20261206225026">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -453,7 +453,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261206224837";
+const BUILD = "20261206225026";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -645,7 +645,7 @@ function renderScene() {
   $("#members").innerHTML = members.map((mm) =>
     '<button class="mchip" type="button" data-m="' + esc(mm.id) + '" aria-pressed="' + (S.sel === mm.id) + '"' +
     ' style="--c:' + esc(mm.color || "#cfc4b2") + '"><i aria-hidden="true"></i>' + esc(mm.emoji ? mm.emoji + " " : "") + esc(mm.name) +
-    '<span class="pill run" style="margin-left:2px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>"
+    '<span class="pill run" style="margin-left:6px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>"
   ).join("");
   $("#bubtg").setAttribute("aria-pressed", String(S.bubbles));
   $("#dbgtg").setAttribute("aria-pressed", String(S.debug));
