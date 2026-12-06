@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261206224142">
+<meta name="build" content="20261206224536">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -155,7 +155,7 @@
   .hot.key:hover{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.26),rgba(255,226,150,0) 76%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.55)}
   .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.30),rgba(255,226,150,0) 78%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.95)}
   .stage.debug .hot.key{box-shadow:inset 0 0 0 2px rgba(255,96,96,.9);background:rgba(255,96,96,.10)}
-  .kmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(26px,7.2vw,36px);aspect-ratio:1/1;
+  .kmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(30px,3.2vw,42px);aspect-ratio:1/1;
     border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;
     background:radial-gradient(circle at 34% 30%,#fffdf6,rgba(255,236,186,.94) 62%,rgba(233,185,73,.92));
     box-shadow:0 2px 7px rgba(0,0,0,.34),0 0 0 2px rgba(255,252,240,.6)}
@@ -200,7 +200,7 @@
   .tk{padding-bottom:9px;margin-bottom:9px;border-bottom:1px dashed #efe7da}
   .tk:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
   .tk-h{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
-  .tk-t{font-size:12.2px;font-weight:700;line-height:1.45;color:#332e27}
+  .tk-t{font-size:12.2px;font-weight:700;line-height:1.45;color:#332e27;min-width:0;flex:1}
   .tk-p{font-size:10.8px;font-weight:900;color:#8d8273;font-variant-numeric:tabular-nums;flex:none}
   .tk-bar{height:5px;border-radius:99px;background:#f1eade;overflow:hidden;margin:5px 0 4px}
   .tk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c,#8fcbe0),var(--cd,#4e9dbd))}
@@ -451,7 +451,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261206224142";
+const BUILD = "20261206224536";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
