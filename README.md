@@ -11,6 +11,7 @@
 | --- | --- |
 | `office/index.html` | 사무실 화면 (배경 · 캐릭터 · 3초 요약 · 수익 보드 · 블로그 · 루틴 · 배경 설정) |
 | `office/data.json` | 화면에 들어가는 모든 숫자와 글. 이 파일만 고치면 화면이 바뀝니다. |
+| `office/keyring-data.json` | 키링 AI가 직접 커밋하는 협업 상태 파일(상태·업무·로그). 사무실 그림의 🔑 키링 자리와 업무 카드가 이 파일을 읽습니다. |
 | `office/version.json` | 3분마다 확인하는 작은 판 표시. 화면 판과 다르면 새로고침 안내가 뜹니다. |
 | `office/office-bg-*.webp` | 사무실 배경 4종 (미니앱 폴더의 원본과 같은 파일) |
 | `office/check_data.py` | 커밋 전 형식·수치·배포 일관성·개인정보 검사기 |
@@ -39,6 +40,24 @@ python3 office/check_data.py              # 커밋 전 검사
    `width`·`height`·`aspect` 는 그림의 실제 크기와 비율, `hotspots` 의 `x`·`y` 는 캐릭터 왼쪽 위,
    `w`·`h` 는 크기이며 단위는 그림 대비 %입니다.
 3. 사무실을 늘리기: `members` 배열에 객체를 하나 더 넣으면 캐릭터 칩과 클릭 영역이 함께 늘어납니다.
+
+## 키링 AI 와 협업 (`keyring-data.json`)
+
+키링 AI는 `office/keyring-data.json` 한 파일만 고쳐 커밋하면 됩니다. 사무실 화면은 `data.json`(하루)과
+`keyring-data.json`(키링)을 함께 읽어, 그림 위 🔑 자리와 업무 카드에 그대로 보여 줍니다.
+
+| 항목 | 쓰는 법 |
+| --- | --- |
+| `meta.updatedAt` · `meta.updatedBy` | 마지막으로 고친 시각과 사람(`키링` / `하루`) |
+| `members[0].status` `current` `updatedAt` | 지금 상태. `status`는 `working`·`waiting` 등, `current`는 글 한 줄 또는 업무 배열 |
+| `tasks[]` | `id`·`title`·`status`(`done`·`working`·`wait`·`run`·`todo`·`blocked`)·`owner`·`note`. `done`은 최근 완료로도 보입니다 |
+| `log[]` | `at`(ISO 시각)·`by`·`text`. 최근 4건이 카드에 나옵니다 |
+| (선택) `short`·`emoji`·`color`·`colorDark`·`mood`·`statusLabel`·`areas` | 화면 표시용. 없으면 🔑·금색·기본 문구로 그립니다 |
+| (선택) `hotspots.{배경 id}` | 사무실 그림 위 키링 자리. `x`·`y`는 왼쪽 위, `w`·`h`는 크기(그림 대비 %). 없으면 하루 옆자리로 그립니다 |
+
+키링이 이 파일을 자기 형식으로 다시 써도 화면은 기본값으로 그려집니다. 커밋 전에 `python3 office/check_data.py`를
+돌리면 형식·좌표·개인정보를 확인할 수 있습니다. 협업용 Google Drive 폴더 주소는 공개 저장소에 넣지 않고
+미니앱 안쪽 바로가기에만 둡니다.
 
 ## 개인정보
 

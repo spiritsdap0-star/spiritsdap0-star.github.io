@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261204113829">
+<meta name="build" content="20261206224142">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -148,6 +148,20 @@
     font-size:10.8px;font-weight:800;line-height:1.5;white-space:nowrap;pointer-events:none;user-select:none;
     box-shadow:0 1px 4px rgba(0,0,0,.30),0 0 0 1px rgba(255,255,255,.42)}
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--c,#8fcbe0);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+  .tag.ktag{--c:#E9B949}
+
+  /* 키링 자리 — 하루 옆 책상 (클릭하면 키링 카드로 전환) */
+  .hot.key{border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.16),rgba(255,226,150,0) 74%)}
+  .hot.key:hover{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.26),rgba(255,226,150,0) 76%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.55)}
+  .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.30),rgba(255,226,150,0) 78%);box-shadow:inset 0 0 0 2px rgba(255,226,150,.95)}
+  .stage.debug .hot.key{box-shadow:inset 0 0 0 2px rgba(255,96,96,.9);background:rgba(255,96,96,.10)}
+  .kmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(26px,7.2vw,36px);aspect-ratio:1/1;
+    border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;
+    background:radial-gradient(circle at 34% 30%,#fffdf6,rgba(255,236,186,.94) 62%,rgba(233,185,73,.92));
+    box-shadow:0 2px 7px rgba(0,0,0,.34),0 0 0 2px rgba(255,252,240,.6)}
+  .hot.key.wait .kmark::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+    border:2px solid rgba(255,226,150,.85);animation:kpulse 2s ease-in-out infinite;pointer-events:none}
+  @keyframes kpulse{0%,100%{opacity:.18;transform:scale(.94)}50%{opacity:.8;transform:scale(1.05)}}
 
   /* 말풍선 */
   .bub{position:absolute;z-index:4;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:200px;
@@ -194,6 +208,28 @@
   .list{list-style:none;padding:0;margin:0}
   .list li{position:relative;padding-left:12px;font-size:11.6px;color:#5c5349;line-height:1.55;margin-bottom:5px}
   .list li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#d8cbb6}
+
+  /* 키링 카드 — 상태·협업 업무·로그 */
+  .mc-sec{margin-top:14px}
+  .mstat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;padding:9px 11px;border-radius:11px;
+    background:#fdf7e8;border:1px solid #f0e2c2}
+  .mstat b{font-size:10.4px;font-weight:800;letter-spacing:.05em;color:#9a7a25;flex:none}
+  .mstat span{font-size:12.2px;font-weight:700;color:#4a3f22;line-height:1.45;min-width:0}
+  .krow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed #efe7da}
+  .krow:last-child{border-bottom:0}
+  .kst{font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:2px 6px;line-height:1.5;white-space:nowrap}
+  .kst.done{background:#e8f3ec;color:#2f7a52;border:1px solid #cfe6d8}
+  .kst.working{background:#fdf1dd;color:#9a6c14;border:1px solid #f0dcb6}
+  .kst.wait,.kst.todo,.kst.blocked{background:#f1eee7;color:#7d7264;border:1px solid #e4ddd0}
+  .kst.run{background:#e7f0f7;color:#3d7f9c;border:1px solid #cfe0ec}
+  .krow b{font-size:12px;font-weight:700;color:#332e27;line-height:1.45}
+  .krow p{font-size:10.8px;font-weight:500;color:#8b8172;line-height:1.5;margin-top:2px}
+  .klog{list-style:none;padding:0;margin:0}
+  .klog li{font-size:11.4px;color:#5c5349;line-height:1.55;padding:6px 0;border-bottom:1px dashed #efe7da}
+  .klog li:last-child{border-bottom:0}
+  .klog b{font-weight:800;color:#6b5410}
+  .klog em{font-style:normal;font-size:10.4px;color:#8d8273;margin-left:6px}
+  .kfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:10.8px;font-weight:600;color:#8d8273;line-height:1.6}
 
   /* ---------- 탭 ---------- */
   .tabsbar{margin-top:20px}
@@ -370,12 +406,14 @@
       <div class="chips right" id="bgbar" role="group" aria-label="배경 전환"></div>
       <div class="chips tonebar" id="tonebar" role="group" aria-label="빛 톤"></div>
       <button class="hot" type="button" id="hot" aria-pressed="false" aria-label="하루 선택"></button>
+      <button class="hot key" type="button" id="hotkey" aria-pressed="false" aria-label="키링 선택" hidden><span class="kmark" aria-hidden="true">🔑</span></button>
       <span class="tag" id="tag"><i></i>하루</span>
+      <span class="tag ktag" id="ktag" hidden><i></i>키링</span>
       <div class="bub" id="bub" hidden></div>
     </div>
-    <div class="foot">
+      <div class="foot">
       <div class="members" id="members"></div>
-      <span class="hint" id="foothint">캐릭터를 눌러 보세요</span>
+      <span class="hint" id="foothint">캐릭터를 눌러 보세요 · 하루 ↔ 키링</span>
     </div>
   </section>
 
@@ -413,7 +451,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261204113829";
+const BUILD = "20261206224142";
 
 let DATA = null;
 const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -474,11 +512,63 @@ function applyBg() {
   applyTone();
   $$("#bgbar button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.bg === b.id)));
 }
+function krFallbackSpot() {
+  const b = curBg() || {};
+  const base = (b.hotspots || {}).haru || { x: 33.2, y: 37.4, w: 15.4, h: 22.8 };
+  const w = Math.max(9, Math.min(13, Number(base.w) * 0.68));
+  let x = Number(base.x) + Number(base.w) + 2.4;
+  if (x + w > 97) x = Math.max(1.5, Number(base.x) - w - 2.4);
+  return { x: x, y: Number(base.y) + Number(base.h) * 0.10, w: w, h: Math.max(9, Number(base.h) * 0.58) };
+}
 function hotspotOf(m) {
   const b = curBg();
   const map = (b && b.hotspots) || {};
-  const h = map[m.id] || m.hotspot || { x: 40, y: 40, w: 16, h: 20 };
+  let h = map[m.id] || null;
+  if (!h && b && m.hotspots && m.hotspots[b.id]) h = m.hotspots[b.id];
+  if (!h && m.id === "keyring") h = krFallbackSpot();
+  if (!h) h = m.hotspot || { x: 40, y: 40, w: 16, h: 20 };
   return { x: Number(h.x) || 0, y: Number(h.y) || 0, w: Number(h.w) || 10, h: Number(h.h) || 10 };
+}
+
+/* ---------- 키링 협업 상태 (office/keyring-data.json) ---------- */
+let KEYRING = null;
+const TASK_LABEL = { done: "완료", working: "진행 중", run: "진행 중", wait: "대기", todo: "할 일", blocked: "보류" };
+function taskLabel(s) { return TASK_LABEL[String(s || "")] || String(s || "-"); }
+function taskTone(s) { s = String(s || ""); return TASK_LABEL[s] ? s : "wait"; }
+function keyringMember() {
+  if (!KEYRING || typeof KEYRING !== "object") return null;
+  const src = (Array.isArray(KEYRING.members) && KEYRING.members[0]) || KEYRING.member || null;
+  if (!src || !src.id) return null;
+  const tasks = Array.isArray(KEYRING.tasks) ? KEYRING.tasks : [];
+  const cur = src.current;
+  const curList = Array.isArray(cur) ? cur.map((t) => (typeof t === "string" ? { title: t } : t))
+    : (typeof cur === "string" && cur.trim() ? [{ title: cur, note: "" }] : []);
+  const doneFromTasks = tasks.filter((t) => t && t.status === "done").map((t) => t.title || "").filter(Boolean);
+  const own = Array.isArray(src.completed) ? src.completed : [];
+  return {
+    id: String(src.id), name: src.name || "키링", short: src.short || src.name || "키링",
+    role: src.role || "키링 AI · 협업 담당", emoji: src.emoji || "🔑",
+    color: src.color || "#E9B949", colorDark: src.colorDark || "#A97C10",
+    mood: src.mood || src.statusLabel || (typeof cur === "string" ? cur : "") || "첫 업무 대기 중",
+    status: src.status || "waiting", statusLabel: src.statusLabel || "",
+    areas: Array.isArray(src.areas) ? src.areas : [],
+    current: curList,
+    completed: own.concat(doneFromTasks.filter((x) => own.indexOf(x) < 0)),
+    improve: Array.isArray(src.improve) ? src.improve : [],
+    hotspots: (src.hotspots && typeof src.hotspots === "object") ? src.hotspots : {},
+    updatedAt: src.updatedAt || (KEYRING.meta || {}).updatedAt || "",
+    tasks: tasks, log: Array.isArray(KEYRING.log) ? KEYRING.log : [],
+    meta: KEYRING.meta || {}
+  };
+}
+function memberList() {
+  const base = (DATA && Array.isArray(DATA.members)) ? DATA.members.slice() : [];
+  const kr = keyringMember();
+  return kr ? base.concat([kr]) : base;
+}
+function memberById(id) {
+  const list = memberList();
+  return (list.filter((m) => m.id === id)[0]) || null;
 }
 
 /* ---------- 3초 요약 ---------- */
@@ -501,31 +591,58 @@ function tickerHTML() {
 }
 
 /* ---------- 그림 위 장면 ---------- */
+function placeHot(el, h) {
+  el.style.left = h.x + "%"; el.style.top = h.y + "%";
+  el.style.width = h.w + "%"; el.style.height = h.h + "%";
+}
+function placeTag(el, m, h, label) {
+  el.style.setProperty("--c", m.color || "#8fcbe0");
+  el.style.left = Math.max(6, Math.min(94, h.x + h.w / 2)) + "%";
+  el.style.top = Math.min(h.y + h.h, 95) + "%";
+  el.innerHTML = '<i aria-hidden="true"></i>' + esc(label || m.name);
+}
 function renderScene() {
-  const members = (DATA && Array.isArray(DATA.members)) ? DATA.members : [];
+  const members = memberList();
   const stage = $("#stage"), hot = $("#hot"), tag = $("#tag"), bub = $("#bub");
+  const hotk = $("#hotkey"), ktag = $("#ktag");
   if (!stage || !hot || !members.length) return;
   const m = members[0];
   const h = hotspotOf(m);
-  hot.style.left = h.x + "%"; hot.style.top = h.y + "%";
-  hot.style.width = h.w + "%"; hot.style.height = h.h + "%";
+  placeHot(hot, h);
   hot.setAttribute("aria-label", m.name + " 선택");
   hot.setAttribute("aria-pressed", String(S.sel === m.id));
   hot.dataset.m = m.id;
-  tag.style.setProperty("--c", m.color || "#8fcbe0");
-  tag.style.left = (h.x + h.w / 2) + "%";
-  tag.style.top = Math.min(h.y + h.h, 95) + "%";
-  tag.innerHTML = '<i aria-hidden="true"></i>' + esc(m.name);
-  const cx = h.x + h.w / 2;
-  if (S.bubbles && m.mood) {
+  placeTag(tag, m, h, m.name);
+
+  const km = (members[1] && members[1].id !== m.id) ? members[1] : null;
+  let kh = null;
+  if (km && hotk && ktag) {
+    kh = hotspotOf(km);
+    hotk.hidden = false;
+    ktag.hidden = false;
+    placeHot(hotk, kh);
+    hotk.setAttribute("aria-label", km.name + " 선택");
+    hotk.setAttribute("aria-pressed", String(S.sel === km.id));
+    hotk.dataset.m = km.id;
+    hotk.classList.toggle("wait", ["working", "run"].indexOf(String(km.status)) < 0);
+    placeTag(ktag, km, kh, km.short || km.name);
+  } else {
+    if (hotk) hotk.hidden = true;
+    if (ktag) ktag.hidden = true;
+  }
+
+  const shown = memberById(S.sel) || m;
+  const sh = (km && shown.id === km.id) ? kh : (shown.id === m.id ? h : hotspotOf(shown));
+  if (S.bubbles && (shown.mood || shown.statusLabel)) {
     bub.hidden = false;
-    bub.style.left = Math.max(14, Math.min(86, cx)) + "%";
-    bub.style.top = Math.max(12, h.y - 0.6) + "%";
-    bub.textContent = m.mood;
+    bub.style.left = Math.max(14, Math.min(86, sh.x + sh.w / 2)) + "%";
+    bub.style.top = Math.max(12, sh.y - 0.6) + "%";
+    bub.textContent = shown.mood || shown.statusLabel;
   } else bub.hidden = true;
+
   $("#members").innerHTML = members.map((mm) =>
     '<button class="mchip" type="button" data-m="' + esc(mm.id) + '" aria-pressed="' + (S.sel === mm.id) + '"' +
-    ' style="--c:' + esc(mm.color || "#cfc4b2") + '"><i aria-hidden="true"></i>' + esc(mm.name) +
+    ' style="--c:' + esc(mm.color || "#cfc4b2") + '"><i aria-hidden="true"></i>' + esc(mm.emoji ? mm.emoji + " " : "") + esc(mm.name) +
     '<span class="pill run" style="margin-left:2px">' + esc(mm.role ? String(mm.role).split("·")[0].trim() : "") + "</span></button>"
   ).join("");
   $("#bubtg").setAttribute("aria-pressed", String(S.bubbles));
@@ -534,11 +651,60 @@ function renderScene() {
   renderMemberCard();
 }
 
+function taskBoardHTML(m) {
+  const rows = (m.tasks || []).slice().map((t) =>
+    '<div class="krow"><span class="kst ' + esc(taskTone(t.status)) + '">' + esc(taskLabel(t.status)) + "</span>" +
+      "<div><b>" + esc(t.title || "") + '</b><p>' + esc([t.owner && (t.owner + " 담당"), t.note].filter(Boolean).join(" · ")) + "</p></div></div>"
+  ).join("");
+  if (!rows) return '<p class="row-note">아직 주고받은 업무가 없습니다.</p>';
+  return rows;
+}
+function taskLogHTML(m) {
+  const rows = (m.log || []).slice(-4).reverse().map((x) =>
+    "<li><b>" + esc(x.by || "-") + "</b><em>" + esc(stamp(x.at)) + "</em><br>" + esc(x.text || "") + "</li>"
+  ).join("");
+  if (!rows) return '<p class="row-note">아직 협업 기록이 없습니다.</p>';
+  return '<ul class="klog">' + rows + "</ul>";
+}
+function keyringCardHTML(m) {
+  const tasks = (m.current || []).map((t) => {
+    const hasP = t.progress != null && Number.isFinite(Number(t.progress));
+    const p = hasP ? Math.max(0, Math.min(100, Number(t.progress))) : null;
+    return '<div class="tk"><div class="tk-h"><span class="tk-t">' + esc(t.title || "") + "</span>" +
+      '<span class="tk-p">' + (p == null ? "진행 중" : p + "%") + "</span></div>" +
+      (p == null ? "" : '<div class="tk-bar"><i style="width:' + p + '%"></i></div>') +
+      '<div class="tk-n">' + esc(t.note || "") + "</div></div>";
+  }).join("");
+  const done = (m.completed || []).map((x) => "<li>" + esc(x) + "</li>").join("");
+  const meta = m.meta || {};
+  return '<div class="mcard" style="--c:' + esc(m.color) + ";--cd:" + esc(m.colorDark) + '">' +
+    '<div class="mc-top"><div class="av" aria-hidden="true">' + esc(m.emoji) + "</div>" +
+      '<div class="mc-id"><h2>' + esc(m.name) + " <span class=\"kst working\" style=\"vertical-align:2px\">키링 AI</span></h2><p>" + esc(m.role) + "</p></div>" +
+      '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button></div>' +
+    '<div class="mstat"><b>지금 상태</b><span>' + esc(m.statusLabel || m.mood || "-") + "</span></div>" +
+    '<div class="mc-body">' +
+      '<div><div class="mc-h">맡은 일</div><div class="areas">' +
+        ((m.areas || []).map((a) => '<span class="ar">' + esc(a) + "</span>").join("") || '<span class="row-note">등록된 영역이 없습니다.</span>') +
+      "</div></div>" +
+      '<div><div class="mc-h">진행 중 <span class="cnt">' + (m.current || []).length + "</span></div>" +
+        (tasks || '<p class="row-note">진행 중인 업무가 없습니다 — 첫 업무 대기 중.</p>') + "</div>" +
+    "</div>" +
+    '<div class="mc-body" style="margin-top:12px">' +
+      '<div><div class="mc-h">최근 완료</div>' + (done ? '<ul class="list">' + done + "</ul>" : '<p class="row-note">아직 없습니다.</p>') + "</div>" +
+      '<div><div class="mc-h">협업 메모</div>' + ((m.improve || []).length ? '<ul class="list">' + m.improve.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : '<p class="row-note">메모가 없습니다.</p>') + "</div>" +
+    "</div>" +
+    '<div class="mc-sec"><div class="mc-h">🤝 협업 업무 <span class="cnt">' + (m.tasks || []).length + "</span> <span class=\"row-note\" style=\"font-weight:600\">office/keyring-data.json</span></div>" + taskBoardHTML(m) + "</div>" +
+    '<div class="mc-sec"><div class="mc-h">🕘 협업 로그</div>' + taskLogHTML(m) + "</div>" +
+    '<div class="kfoot">마지막 업데이트 ' + esc(stamp(m.updatedAt)) + " · 파일 갱신 " + esc(stamp(meta.updatedAt)) +
+      (meta.updatedBy ? " (" + esc(meta.updatedBy) + ")" : "") + "</div></div>";
+}
+
 function renderMemberCard() {
   const box = $("#mcard");
-  const members = (DATA && Array.isArray(DATA.members)) ? DATA.members : [];
-  const m = members.filter((x) => x.id === S.sel)[0];
+  const m = memberById(S.sel);
   if (!m) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  if (m.id === "keyring" && m.meta && Object.keys(m.meta).length) { box.innerHTML = keyringCardHTML(m); return; }
   const tasks = (m.current || []).map((t) => {
     const p = Math.max(0, Math.min(100, Number(t.progress) || 0));
     return '<div class="tk"><div class="tk-h"><span class="tk-t">' + esc(t.title) + "</span>" +
@@ -547,7 +713,6 @@ function renderMemberCard() {
   }).join("");
   const done = (m.completed || []).map((x) => "<li>" + esc(x) + "</li>").join("");
   const imp = (m.improve || []).map((x) => "<li>" + esc(x) + "</li>").join("");
-  box.hidden = false;
   box.innerHTML =
     '<div class="mcard" style="--c:' + esc(m.color || "#8fcbe0") + ";--cd:" + esc(m.colorDark || "#4e9dbd") + '">' +
       '<div class="mc-top"><div class="av" aria-hidden="true">' + esc(m.emoji || "ㅎ") + "</div>" +
@@ -835,16 +1000,19 @@ function stamp(v) {
 function databarHTML() {
   if (!DATA) return "";
   const meta = DATA.meta || {};
+  const list = memberList();
+  const kr = (list.length > 1 && list[1].id === "keyring") ? list[1] : null;
   const kv = (k, v) => v ? "<b>" + k + "</b><span>" + v + "</span>" : "";
   return '<button type="button" data-acc aria-expanded="false" aria-controls="databar-b">' +
       "데이터 기준 · 갱신 " + esc(stamp(meta.updatedAt)) + " · 작성 " + esc(meta.updatedBy || "-") +
       '<span class="chev" aria-hidden="true"></span></button>' +
     '<div class="body" id="databar-b" hidden><div class="kv">' +
       kv("자료 파일", "office/data.json") +
+      (kr ? kv("키링 상태 파일", "office/keyring-data.json · 마지막 기록 " + esc(stamp(kr.updatedAt)) + " · 협업 업무 " + kr.tasks.length + "건") : "") +
       kv("화면 판", esc(BUILD) + " · 자료 판 " + esc(meta.build || "-")) +
       kv("갱신 시각", esc(stamp(meta.updatedAt)) + " · " + esc(meta.updatedBy || "-")) +
       kv("기준 시점", esc(meta.asOfLabel || "-")) +
-      kv("인원", (DATA.members || []).length + "명 · 배경 " + backgrounds().length + "종 · 빛 톤 3종") +
+      kv("인원", list.length + "명 · 배경 " + backgrounds().length + "종 · 빛 톤 3종") +
       kv("원칙", esc(meta.note || "")) +
       kv("개인정보", "실명·연락처·이메일·주소·계좌는 넣지 않습니다 (check_data.py 검사)") +
     "</div></div>";
@@ -1000,17 +1168,29 @@ function checkBuild() {
   const mismatch = DATA && DATA.meta && DATA.meta.build && DATA.meta.build !== BUILD;
   stale.hidden = !mismatch;
 }
+async function loadKeyring() {
+  try {
+    const res = await fetch("keyring-data.json?v=" + encodeURIComponent(BUILD), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    KEYRING = (json && typeof json === "object" && (Array.isArray(json.members) || json.member)) ? json : null;
+  } catch (e) {
+    // 키링 상태 파일이 없거나 깨져도 하루 화면은 그대로 그립니다.
+    KEYRING = null;
+  }
+}
 async function loadData(force) {
   try {
+    await loadKeyring();
     const res = await fetch("data.json?v=" + encodeURIComponent(BUILD), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const json = await res.json();
     if (!json || !Array.isArray(json.members)) throw new Error("형식 오류");
     const same = DATA && DATA.meta && DATA.meta.updatedAt === json.meta.updatedAt;
     DATA = json;
-    if (S.sel && !DATA.members.some((m) => m.id === S.sel)) S.sel = null;
+    if (S.sel && !memberById(S.sel)) S.sel = null;
     if (!S.bg || !bgById(S.bg)) restoreBg();
-    if (!same || force) renderAll();
+    if (!same || force || !S.rendered) { S.rendered = true; renderAll(); }
     checkBuild();
     if (force) toast(same ? "이미 최신 자료예요" : "자료를 다시 불러왔어요");
   } catch (err) {
@@ -1023,6 +1203,10 @@ async function loadData(force) {
 async function pollVersion() {
   if (document.hidden || !DATA) return;
   try {
+    const before = (KEYRING && KEYRING.meta || {}).updatedAt;
+    await loadKeyring();
+    const after = (KEYRING && KEYRING.meta || {}).updatedAt;
+    if (before !== after) renderScene();
     const res = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const v = await res.json();

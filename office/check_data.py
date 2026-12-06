@@ -26,7 +26,7 @@ import hashlib
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -34,10 +34,16 @@ DATA = ROOT / "data.json"
 VERSION = ROOT / "version.json"
 SITE = ROOT / "index.html"
 MINI_DIR = ROOT.parent.parent / "mini-apps/pickle-office"
+KEYRING = ROOT / "keyring-data.json"
 
 TEXT_SUFFIXES = {".html", ".json", ".md", ".js", ".css", ".txt", ".yml", ".yaml"}
 
 REQUIRED_TOP = ["meta", "backgrounds", "members", "revenueBoard", "blog", "routines", "links"]
+# 키링 AI 가 직접 커밋하는 협업 상태 파일 (K가 없어도 화면은 하루만 그립니다)
+REQUIRED_KEYRING_TOP = ["meta", "members", "tasks", "log"]
+REQUIRED_KEYRING_MEMBER = ["id", "name", "role", "status", "updatedAt"]
+KEYRING_TASK_STATUS = ("done", "working", "wait", "run", "todo", "blocked")
+KEYRING_LOG_MAX = 40
 REQUIRED_MEMBER = ["id", "name", "role", "color", "hotspot", "areas", "current"]
 REQUIRED_BG = ["id", "name", "file"]
 REQUIRED_CHANNEL = ["id", "name", "owner", "value", "badge", "tone", "metrics"]
@@ -52,6 +58,7 @@ FORBIDDEN = [
     (re.compile(r"\b\d{3}-\d{2}-\d{3,6}-\d{2,6}\b"), "계좌번호 형태"),
     (re.compile(r"(?i)password\s*[:=]|비밀번호\s*[:=]"), "비밀번호 표기"),
     (re.compile(r"\b[가-힣]{2,8}(로|길)\s?\d{1,4}(-\d{1,4})?\b"), "도로명 주소 형태"),
+    (re.compile(r"drive\.google\.com/drive/(?:u/\d+/)?(?:folders|shared-drives)", re.IGNORECASE), "비공개 드라이브 폴더 주소"),
 ]
 
 PRIVATE = ROOT / "check_private.json"
@@ -429,7 +436,135 @@ def check_data() -> dict:
         m2 = re.search(r'const BUILD = "([^"]*)"', text)
         if not m2 or m2.group(1) != meta.get("build"):
             errors.append("index.html 스크립트의 BUILD 값이 data.json 과 다릅니다")
+        if 'fetch("keyring-data.json' not in text and "keyring-data.json" not in text:
+            errors.append("index.html 이 keyring-data.json 을 읽지 않습니다 (키링 자리 표시)")
+    kr = check_keyring(
+        {str(b.get("id")) for b in bgs if isinstance(b, dict)},
+        {str(m.get("name")) for m in members if isinstance(m, dict)},
+    )
+    data["_keyring"] = kr
     return data
+
+
+def check_keyring(bg_ids: set[str], extra_owners: set[str] | None = None) -> dict:
+    """keyring-data.json — 키링 AI 가 커밋하는 협업 상태 파일.
+
+    형식은 키링이 처음 만든 모양(meta·members·tasks·log)을 그대로 쓴다.
+    화면 표시용 항목(short·emoji·color·areas·hotspots 등)은 선택이고, 없으면 화면이 기본값으로 그린다.
+    """
+    if not KEYRING.exists():
+        errors.append("keyring-data.json 파일이 없습니다 (키링 AI 협업 상태판)")
+        return {}
+    try:
+        kr = json.loads(KEYRING.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"keyring-data.json JSON 문법 오류: {exc}")
+        return {}
+    if not isinstance(kr, dict):
+        errors.append("keyring-data.json 은 객체여야 합니다")
+        return {}
+    for key in REQUIRED_KEYRING_TOP:
+        if key not in kr:
+            errors.append(f"keyring-data.json: '{key}' 항목이 없습니다")
+
+    meta = kr.get("meta") or {}
+    if not str(meta.get("title", "")).strip():
+        errors.append("keyring-data.json: meta.title 이 비었습니다")
+    if not iso(meta.get("updatedAt")):
+        errors.append("keyring-data.json: meta.updatedAt 을 ISO 시각으로 적어 주세요")
+    else:
+        updated = dt(meta["updatedAt"])
+        if updated:
+            if updated.tzinfo is None:
+                updated = updated.replace(tzinfo=timezone(timedelta(hours=9)))
+            if updated > datetime.now(timezone.utc) + timedelta(days=1):
+                errors.append("keyring-data.json: meta.updatedAt 이 지금보다 하루 이상 앞섭니다")
+    if not str(meta.get("updatedBy", "")).strip():
+        errors.append("keyring-data.json: meta.updatedBy 가 비었습니다")
+    if "schema" not in meta:
+        warnings.append("keyring-data.json: meta.schema 표시가 없습니다")
+
+    members = kr.get("members")
+    ids: set[str] = set()
+    if not isinstance(members, list) or not members:
+        errors.append("keyring-data.json: members 는 1명 이상의 배열이어야 합니다")
+        members = []
+    for i, m in enumerate(members):
+        if not isinstance(m, dict):
+            errors.append(f"keyring-data.json: members[{i}] 는 객체여야 합니다")
+            continue
+        mid = str(m.get("id", "?"))
+        for key in REQUIRED_KEYRING_MEMBER:
+            if not str(m.get(key, "")).strip():
+                errors.append(f"keyring-data.json: members[{i}]({mid}): '{key}' 값이 비었습니다")
+        if mid in ids:
+            errors.append(f"keyring-data.json: members id '{mid}' 가 중복입니다")
+        ids.add(mid)
+        if not iso(m.get("updatedAt")):
+            errors.append(f"keyring-data.json: members[{i}]({mid}): updatedAt 을 ISO 시각으로 적어 주세요")
+        if m.get("color") and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(m.get("color"))):
+            warnings.append(f"keyring-data.json: members[{i}]({mid}): color 는 #RRGGBB 형식이 좋습니다")
+        areas = m.get("areas")
+        if areas is not None and not (isinstance(areas, list) and all(isinstance(a, str) for a in areas)):
+            errors.append(f"keyring-data.json: members[{i}]({mid}): areas 는 글자 배열이어야 합니다")
+        spots = m.get("hotspots")
+        if spots is None:
+            warnings.append(f"keyring-data.json: members[{i}]({mid}): hotspots 가 없어 기본 위치(하루 옆자리)로 그립니다")
+        elif not isinstance(spots, dict):
+            errors.append(f"keyring-data.json: members[{i}]({mid}): hotspots 는 객체여야 합니다")
+        else:
+            for bg_id, spot in spots.items():
+                if bg_ids and bg_id not in bg_ids:
+                    errors.append(f"keyring-data.json: hotspots 의 '{bg_id}' 가 backgrounds 에 없습니다")
+                check_spot(f"keyring-data.json: members[{i}]({mid}).hotspots.{bg_id}", spot)
+            if bg_ids:
+                missing = sorted(bg_ids - set(spots.keys()))
+                if missing:
+                    warnings.append(f"keyring-data.json: {', '.join(missing)} 배경에 키링 hotspot 이 없어 기본 위치로 그립니다")
+        cur = m.get("current")
+        if cur is not None and not isinstance(cur, (str, list)):
+            errors.append(f"keyring-data.json: members[{i}]({mid}): current 는 글 또는 배열이어야 합니다")
+
+    tasks = kr.get("tasks")
+    if not isinstance(tasks, list):
+        errors.append("keyring-data.json: tasks 는 배열이어야 합니다")
+        tasks = []
+    owners = {str(m.get("name", "")) for m in members if isinstance(m, dict)} | set(extra_owners or ())
+    for i, t in enumerate(tasks):
+        if not isinstance(t, dict):
+            errors.append(f"keyring-data.json: tasks[{i}] 는 객체여야 합니다")
+            continue
+        tid = str(t.get("id", "?"))
+        for key in ("id", "title", "status", "owner"):
+            if not str(t.get(key, "")).strip():
+                errors.append(f"keyring-data.json: tasks[{i}]({tid}): '{key}' 값이 비었습니다")
+        if str(t.get("status")) not in KEYRING_TASK_STATUS:
+            errors.append(
+                f"keyring-data.json: tasks[{i}]({tid}): status 는 {'·'.join(KEYRING_TASK_STATUS)} 중 하나여야 합니다"
+                f" (현재 {t.get('status')!r})"
+            )
+        for key in ("startedAt", "doneAt"):
+            if t.get(key) and not iso(t[key]):
+                errors.append(f"keyring-data.json: tasks[{i}]({tid}): {key} 를 ISO 시각으로 적어 주세요")
+        if owners and str(t.get("owner")) not in owners:
+            warnings.append(f"keyring-data.json: tasks[{i}]({tid}): owner '{t.get('owner')}' 가 members 이름과 다릅니다")
+
+    log = kr.get("log")
+    if not isinstance(log, list):
+        errors.append("keyring-data.json: log 는 배열이어야 합니다")
+        log = []
+    elif len(log) > KEYRING_LOG_MAX:
+        warnings.append(f"keyring-data.json: log 가 {len(log)}건입니다 — 최근 {KEYRING_LOG_MAX}건만 남기는 편이 좋습니다")
+    for i, x in enumerate(log):
+        if not isinstance(x, dict):
+            errors.append(f"keyring-data.json: log[{i}] 는 객체여야 합니다")
+            continue
+        if not iso(x.get("at")):
+            errors.append(f"keyring-data.json: log[{i}]: at 을 ISO 시각으로 적어 주세요")
+        for key in ("by", "text"):
+            if not str(x.get(key, "")).strip():
+                errors.append(f"keyring-data.json: log[{i}]: '{key}' 값이 비었습니다")
+    return kr
 
 
 def check_secrets() -> None:
@@ -463,11 +598,16 @@ def main() -> int:
             print(f"  - {e}")
         return 1
     tot = (data.get("revenueBoard") or {}).get("totals") or {}
+    kr = data.get("_keyring") or {}
+    km = (kr.get("members") or [{}])[0] if isinstance(kr.get("members"), list) and kr.get("members") else {}
     print(
         "office 검사 통과: 형식·수치·배포 일관성 정상"
         f" (배경 {len(data.get('backgrounds') or [])}종 · 수익 채널 {len((data.get('revenueBoard') or {}).get('channels') or [])}개 · "
         f"합계 {tot.get('total', 0):,}원 = {tot.get('adpost', 0):,} + {tot.get('ogq', 0):,}), 개인정보 패턴 0건"
     )
+    if km:
+        print(f"키링 상태 파일: {km.get('name', '키링')} · {km.get('status', '-')} · "
+              f"업무 {len(kr.get('tasks') or [])}건 · 기록 {len(kr.get('log') or [])}건 · 개인정보 패턴 0건")
     return 0
 
 
