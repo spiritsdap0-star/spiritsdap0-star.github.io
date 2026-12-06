@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec">
-<meta name="build" content="20261207010640">
+<meta name="build" content="20261207021820">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -152,23 +152,18 @@
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--c,#8fcbe0);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
   .tag.ktag{--c:#E9B949}
 
-  /* 키링 자리 — 하루 옆 책상 (아이템 배지 대신 작은 캐릭터가 서 있음) */
+  /* 사람 자리 — 그림 속 하루·키링 위에 겹치는 투명 클릭 영역과 발광 */
   .hot.key{border-radius:20px;background:transparent}
-  .hot.key:hover{background:radial-gradient(circle at 50% 66%,rgba(255,226,150,.20),rgba(255,226,150,0) 72%);box-shadow:none}
-  .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 66%,rgba(255,226,150,.24),rgba(255,226,150,0) 74%);box-shadow:none}
+  .hot.key::before{content:"";position:absolute;inset:-7% -9%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 50% 58%,rgba(255,238,188,.40),rgba(255,236,178,.12) 54%,rgba(255,236,178,0) 74%);
+    opacity:.46;animation:krHalo 5.6s ease-in-out infinite;transition:opacity .2s}
+  .hot.key:hover{background:radial-gradient(circle at 50% 62%,rgba(255,226,150,.18),rgba(255,226,150,0) 74%);box-shadow:none}
+  .hot.key:hover::before,.hot.key[aria-pressed="true"]::before{opacity:1}
+  .hot.key[aria-pressed="true"]{background:radial-gradient(circle at 50% 62%,rgba(255,226,150,.22),rgba(255,226,150,0) 76%);box-shadow:none}
   .hot.key:focus-visible{outline:2px solid rgba(255,236,176,.85);outline-offset:3px}
   .stage.debug .hot.key{box-shadow:inset 0 0 0 2px rgba(255,96,96,.9);background:rgba(255,96,96,.10)}
-  /* 키링 캐릭터 — 따뜻한 버터빛 몸 + 머리 위 열쇠고리 링, 잔잔한 숨쉬기 */
-  .kchar{position:absolute;left:-8%;top:-12%;width:116%;height:112%;overflow:visible;pointer-events:none;
-    filter:drop-shadow(0 3px 6px rgba(24,12,0,.38))}
-  .kchar .kr-bob{animation:krBob 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .kchar .kr-hoop{animation:krSway 5.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .kchar .kr-eyes{animation:krBlink 6.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
-  @keyframes krBob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2.2px) scaleY(1.014)}}
-  @keyframes krSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-  @keyframes krBlink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.07)}}
-  @media (prefers-reduced-motion: reduce){.kchar .kr-bob,.kchar .kr-hoop,.kchar .kr-eyes{animation:none}}
-  .hot.key[aria-pressed="true"] .kchar{filter:drop-shadow(0 0 7px rgba(255,224,150,.9)) drop-shadow(0 3px 6px rgba(24,12,0,.36))}
+  @keyframes krHalo{0%,100%{opacity:.32}50%{opacity:.70}}
+  @media (prefers-reduced-motion: reduce){.hot.key::before{animation:none;opacity:.48}}
   .tag.ktag.on{background:rgba(255,248,228,.98);box-shadow:0 0 0 2px rgba(255,226,150,.9),0 2px 8px rgba(0,0,0,.32)}
 
   /* 말풍선 */
@@ -198,7 +193,7 @@
   .mc-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
   .av{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;
     background:linear-gradient(155deg,var(--c),var(--cd));box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 3px 8px rgba(92,72,46,.14)}
-  .av.kav{background:radial-gradient(circle at 38% 26%,#fffaf0,#ffe7b4 64%,#f2c86f);box-shadow:inset 0 -2px 0 rgba(150,96,20,.14),0 3px 8px rgba(92,72,46,.14)}
+  .av.kav{background:radial-gradient(circle at 38% 26%,#ffffff,#fdf7ec 60%,#ece0cb);box-shadow:inset 0 -2px 0 rgba(150,120,80,.12),0 3px 8px rgba(92,72,46,.14)}
   .av .kface{width:33px;height:33px;display:block}
   .mc-id h2{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
   .mc-id p{font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.4}
@@ -221,6 +216,36 @@
   .list li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#d8cbb6}
 
   /* 키링 카드 — 상태·협업 업무·로그 */
+  /* 수익 서브탭 */
+  .subbar{display:inline-flex;gap:3px;padding:3px;margin:12px 0 2px;background:#efe8db;border:1px solid #e5dccc;border-radius:12px;max-width:100%;overflow-x:auto}
+  .subbar button{border:0;background:transparent;border-radius:9px;padding:6px 13px;font-size:12px;font-weight:800;color:#7d7264;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+  .subbar button:hover{color:#5f544a}
+  .subbar button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(92,72,46,.13),0 0 0 1px rgba(190,160,130,.24)}
+  .svtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+  .svtile{min-width:0;border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:#fdfbf7}
+  .svtile span{display:block;font-size:10.6px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+  .svtile b{display:block;font-size:clamp(15px,4.4vw,19px);font-weight:900;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+  .svtile b i{font-style:normal;font-size:11.5px;font-weight:800;color:var(--ink3);margin-left:2px}
+  .svtile small{display:block;font-size:10.4px;font-weight:600;color:var(--ink3);margin-top:1px;line-height:1.45}
+  .svtablewrap{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fdfbf7}
+  .svtable{width:100%;border-collapse:collapse;font-size:11.8px;font-variant-numeric:tabular-nums}
+  .svtable th{font-size:10.4px;font-weight:800;color:var(--ink3);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fbf6ec}
+  .svtable th:first-child{text-align:left}
+  .svtable td{padding:8px 10px;border-bottom:1px solid var(--line2);text-align:right;color:#4c443a;white-space:nowrap}
+  .svtable td:first-child{text-align:left;font-weight:800;color:#332e27}
+  .svtable tr:last-child td{border-bottom:0}
+  .svtable tr.sum td{font-weight:900;color:#332e27;background:#fdf8ee}
+  .svlist{list-style:none;padding:0;margin:8px 0 0}
+  .svitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px dashed #efe7da}
+  .svitem:last-child{border-bottom:0}
+  .svitem .d{grid-row:1/3;font-size:10.8px;font-weight:800;color:#8b8172;white-space:nowrap}
+  .svitem .t{font-size:12.2px;font-weight:700;color:#332e27;line-height:1.4;min-width:0}
+  .svitem .p{font-size:10.6px;font-weight:600;color:#8b8172}
+  .svitem .r{grid-row:1/3;text-align:right}
+  .svitem .r b{display:block;font-size:12.6px;font-weight:900;font-variant-numeric:tabular-nums;color:#3a342c;white-space:nowrap}
+  .svnote{margin-top:12px;border:1px dashed #e4dac9;background:#fbf7f0;border-radius:10px;padding:10px 12px;font-size:11.4px;font-weight:500;color:#685e51;line-height:1.65}
+  .svnote b{font-weight:800;color:#7a6a55}
+
   .mc-sec{margin-top:14px}
   .mstat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;padding:9px 11px;border-radius:11px;
     background:#fdf7e8;border:1px solid #f0e2c2}
@@ -358,6 +383,8 @@
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .rs{grid-template-columns:1fr;gap:8px}
     .rs b{font-size:17px}
+    .svtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .svtile b{font-size:17px}
   }
   @media (max-width:600px){
     .wrap{padding:0 12px}
@@ -417,58 +444,9 @@
       <div class="chips right" id="bgbar" role="group" aria-label="배경 전환"></div>
       <div class="chips tonebar" id="tonebar" role="group" aria-label="빛 톤"></div>
       <button class="hot" type="button" id="hot" aria-pressed="false" aria-label="하루 선택"></button>
-      <button class="hot key" type="button" id="hotkey" aria-pressed="false" aria-label="키링 선택" hidden>
-        <svg class="kchar" viewBox="0 0 124 146" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-        <defs>
-        <linearGradient id="krBodyG" x1="32%" y1="2%" x2="72%" y2="100%">
-        <stop offset="0" stop-color="#FFFAEC"/><stop offset="30%" stop-color="#FFE0A2"/><stop offset="66%" stop-color="#FBCC72"/><stop offset="100%" stop-color="#E9A93C"/>
-        </linearGradient>
-        <linearGradient id="krRingG" x1="10%" y1="0%" x2="92%" y2="100%">
-        <stop offset="0" stop-color="#FFF1CE"/><stop offset="46%" stop-color="#EDBE4F"/><stop offset="100%" stop-color="#B07F1B"/>
-        </linearGradient>
-        <radialGradient id="krShineG" cx="42%" cy="30%" r="54%">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".7"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="krFloorG" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#2A1608" stop-opacity=".45"/><stop offset="100%" stop-color="#2A1608" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="krCheekG" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#FF8FA8" stop-opacity=".85"/><stop offset="100%" stop-color="#FF8FA8" stop-opacity="0"/>
-        </radialGradient>
-        <clipPath id="krClipG"><path d="M62 30 C88 30 107 47 108 72 C109 101 90 133.5 62 133.5 C34 133.5 15 101 16 72 C17 47 36 30 62 30 Z"/></clipPath>
-        </defs>
-        <ellipse cx="62" cy="139.5" rx="31" ry="5.2" fill="url(#krFloorG)" opacity="1.0"/><ellipse cx="62" cy="138.6" rx="19" ry="2.6" fill="#3A2008" opacity=".35"/>
-        <g class="kr-bob">
-        <g class="kr-hoop">
-        <circle cx="62" cy="16" r="8.8" fill="none" stroke="url(#krRingG)" stroke-width="4.8"/>
-        <path d="M55.4 11.4 A 8.8 8.8 0 0 1 67.6 9" fill="none" stroke="#FFF8E0" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
-        </g>
-        <ellipse cx="47" cy="132.6" rx="9.6" ry="5.4" fill="#E8A73C"/>
-        <ellipse cx="77" cy="132.6" rx="9.6" ry="5.4" fill="#EFB44C"/>
-        <path d="M62 30 C88 30 107 47 108 72 C109 101 90 133.5 62 133.5 C34 133.5 15 101 16 72 C17 47 36 30 62 30 Z" fill="url(#krBodyG)" stroke="#F6CF83" stroke-width="1.2"/>
-        <g clip-path="url(#krClipG)"><ellipse cx="62" cy="150" rx="58" ry="30" fill="#C0821A" opacity=".22"/></g>
-        <ellipse cx="44" cy="52" rx="16" ry="10" transform="rotate(-18 44 52)" fill="url(#krShineG)"/>
-        <ellipse cx="15.4" cy="93" rx="6.2" ry="7.8" transform="rotate(-12 15.4 93)" fill="#F3C468" stroke="#DDA339" stroke-width="1.1"/>
-        <ellipse cx="108.6" cy="93" rx="6.2" ry="7.8" transform="rotate(12 108.6 93)" fill="#F3C468" stroke="#DDA339" stroke-width="1.1"/>
-        <path d="M62 30 C84 30 102 44 106 66" fill="none" stroke="#FFF6DA" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
-        <g class="kr-eyes">
-<ellipse cx="46" cy="71.4" rx="6.2" ry="7.1" fill="#33241A"/>
-<circle cx="43.6" cy="68.4" r="2.4" fill="#fff"/>
-<circle cx="48.6" cy="74.8" r="1.2" fill="#fff" opacity=".8"/>
-<ellipse cx="78" cy="71.4" rx="6.2" ry="7.1" fill="#33241A"/>
-<circle cx="75.6" cy="68.4" r="2.4" fill="#fff"/>
-<circle cx="80.6" cy="74.8" r="1.2" fill="#fff" opacity=".8"/>
-</g>
-        <ellipse cx="29.6" cy="85.4" rx="8.8" ry="5.4" fill="url(#krCheekG)"/>
-        <ellipse cx="94.4" cy="85.4" rx="8.8" ry="5.4" fill="url(#krCheekG)"/>
-        <path d="M55.8 85.4 q6.2 7 12.4 0" fill="none" stroke="#4A3323" stroke-width="2.9" stroke-linecap="round"/>
-        <rect x="57.4" y="23.2" width="9.2" height="7" rx="2.8" fill="#E4B449"/>
-        <rect x="58.7" y="24.4" width="3.2" height="4.2" rx="1.5" fill="#FFF3CC" opacity=".85"/>
-        </g>
-        </svg>
-      </button>
-      <span class="tag" id="tag"><i></i>하루</span>
-      <span class="tag ktag" id="ktag" hidden><i></i>키링</span>
+      <button class="hot key" type="button" id="hotkey" aria-pressed="false" aria-label="키링 선택" hidden></button>
+      <span class="tag" id="tag"><i></i>하루 · 비서</span>
+      <span class="tag ktag" id="ktag" hidden><i></i>키링 · AI 비서</span>
       <div class="bub" id="bub" hidden></div>
     </div>
       <div class="foot">
@@ -511,10 +489,10 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261207010640";
+const BUILD = "20261207021820";
 
 let DATA = null;
-const S = { tab: "rev", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
+const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
 const TONES = ["sunset", "day", "night"];
 const openAcc = new Set();
 
@@ -592,16 +570,18 @@ function hotspotOf(m) {
 
 /* ---------- 키링 캐릭터 얼굴 (칩·카드 아바타) ---------- */
 const KR_FACE_SVG = '<svg class="kface" viewBox="0 0 64 60" aria-hidden="true" focusable="false">' +
-  '<defs><linearGradient id="krFaceG" x1="34%" y1="6%" x2="68%" y2="100%">' +
-    '<stop offset="0" stop-color="#FFFAEC"/><stop offset="32%" stop-color="#FFE0A2"/><stop offset="100%" stop-color="#E9A93C"/>' +
-  '</linearGradient></defs>' +
-  '<circle cx="32" cy="8" r="4.8" fill="none" stroke="#E9B949" stroke-width="3.2"/>' +
-  '<rect x="28.9" y="11.6" width="6.2" height="4.4" rx="1.7" fill="#E4B449"/>' +
-  '<path d="M32 14.6 C44.5 14.6 53 23.6 53 35.6 C53 50 43.8 57.2 32 57.2 C20.2 57.2 11 50 11 35.6 C11 23.6 19.5 14.6 32 14.6 Z" fill="url(#krFaceG)" stroke="#F6CF83" stroke-width="1"/>' +
-  '<ellipse cx="24.2" cy="34.4" rx="3.3" ry="3.6" fill="#33241A"/><circle cx="23.1" cy="33.1" r="1.25" fill="#fff"/>' +
-  '<ellipse cx="39.8" cy="34.4" rx="3.3" ry="3.6" fill="#33241A"/><circle cx="38.7" cy="33.1" r="1.25" fill="#fff"/>' +
-  '<ellipse cx="17.6" cy="41.8" rx="4.8" ry="3" fill="#FF8FA8" opacity=".6"/><ellipse cx="46.4" cy="41.8" rx="4.8" ry="3" fill="#FF8FA8" opacity=".6"/>' +
-  '<path d="M28.2 41.8 q3.8 4.3 7.6 0" fill="none" stroke="#4A3323" stroke-width="2" stroke-linecap="round"/></svg>';
+  '<path d="M13.5 22 C10.5 13.5 12 6 14.5 4 C18.5 6.5 23 11 25 16.5 Z" fill="#FFFDF8" stroke="#E6D9C2" stroke-width="1.3" stroke-linejoin="round"/>' +
+  '<path d="M50.5 22 C53.5 13.5 52 6 49.5 4 C45.5 6.5 41 11 39 16.5 Z" fill="#FFFDF8" stroke="#E6D9C2" stroke-width="1.3" stroke-linejoin="round"/>' +
+  '<path d="M16.7 16.4 C15.1 11.6 15.7 8.5 16.6 7.3 C18.8 9.1 20.9 11.5 21.8 14.2 Z" fill="#F8C4CD" opacity=".85"/>' +
+  '<path d="M47.3 16.4 C48.9 11.6 48.3 8.5 47.4 7.3 C45.2 9.1 43.1 11.5 42.2 14.2 Z" fill="#F8C4CD" opacity=".85"/>' +
+  '<path d="M32 13 C46.5 13 55.5 22.5 55.5 35 C55.5 48.5 45.5 56 32 56 C18.5 56 8.5 48.5 8.5 35 C8.5 22.5 17.5 13 32 13 Z" fill="#FFFEFA" stroke="#E6D9C2" stroke-width="1.3"/>' +
+  '<path d="M18.2 33.6 q4.1 -5.1 8.2 0" fill="none" stroke="#4B3A29" stroke-width="2.5" stroke-linecap="round"/>' +
+  '<path d="M37.6 33.6 q4.1 -5.1 8.2 0" fill="none" stroke="#4B3A29" stroke-width="2.5" stroke-linecap="round"/>' +
+  '<ellipse cx="16.8" cy="41.6" rx="5" ry="3.1" fill="#FFA9BE" opacity=".58"/>' +
+  '<ellipse cx="47.2" cy="41.6" rx="5" ry="3.1" fill="#FFA9BE" opacity=".58"/>' +
+  '<path d="M32 37.8 l-2 2.7 h4 Z" fill="#E895A9"/>' +
+  '<path d="M32 40.5 q-2.8 3.4 -5.4 1.3 M32 40.5 q2.8 3.4 5.4 1.3" fill="none" stroke="#4B3A29" stroke-width="1.5" stroke-linecap="round"/>' +
+'</svg>';
 
 /* ---------- 키링 협업 상태 (office/keyring-data.json) ---------- */
 let KEYRING = null;
@@ -620,7 +600,7 @@ function keyringMember() {
   const own = Array.isArray(src.completed) ? src.completed : [];
   return {
     id: String(src.id), name: src.name || "키링", short: src.short || src.name || "키링",
-    role: src.role || "키링 AI · 협업 담당", emoji: src.emoji || "🔑",
+    role: src.role || "팀원 · AI 비서", emoji: src.emoji || "🔑",
     color: src.color || "#E9B949", colorDark: src.colorDark || "#A97C10",
     mood: src.mood || src.statusLabel || (typeof cur === "string" ? cur : "") || "첫 업무 대기 중",
     status: src.status || "waiting", statusLabel: src.statusLabel || "",
@@ -685,7 +665,7 @@ function renderScene() {
   hot.setAttribute("aria-label", m.name + " 선택");
   hot.setAttribute("aria-pressed", String(S.sel === m.id));
   hot.dataset.m = m.id;
-  placeTag(tag, m, h, m.name);
+  placeTag(tag, m, h, m.name + " · 비서");
 
   const km = (members[1] && members[1].id !== m.id) ? members[1] : null;
   let kh = null;
@@ -698,7 +678,7 @@ function renderScene() {
     hotk.setAttribute("aria-pressed", String(S.sel === km.id));
     hotk.dataset.m = km.id;
     hotk.classList.toggle("wait", ["working", "run"].indexOf(String(km.status)) < 0);
-    placeTag(ktag, km, kh, km.short || km.name);
+    placeTag(ktag, km, kh, (km.short || km.name) + " · AI 비서");
     ktag.classList.toggle("on", S.sel === km.id);
   } else {
     if (hotk) hotk.hidden = true;
@@ -755,7 +735,7 @@ function keyringCardHTML(m) {
   const meta = m.meta || {};
   return '<div class="mcard" style="--c:' + esc(m.color) + ";--cd:" + esc(m.colorDark) + '">' +
     '<div class="mc-top"><div class="av kav" aria-hidden="true">' + KR_FACE_SVG + "</div>" +
-      '<div class="mc-id"><h2>' + esc(m.name) + " <span class=\"kst working\" style=\"vertical-align:2px\">키링 AI</span></h2><p>" + esc(m.role) + "</p></div>" +
+      '<div class="mc-id"><h2>' + esc(m.name) + " <span class=\"kst working\" style=\"vertical-align:2px\">팀원</span></h2><p>" + esc(m.role) + "</p></div>" +
       '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button></div>' +
     '<div class="mstat"><b>지금 상태</b><span>' + esc(m.statusLabel || m.mood || "-") + "</span></div>" +
     '<div class="mc-body">' +
@@ -792,7 +772,7 @@ function renderMemberCard() {
   box.innerHTML =
     '<div class="mcard" style="--c:' + esc(m.color || "#8fcbe0") + ";--cd:" + esc(m.colorDark || "#4e9dbd") + '">' +
       '<div class="mc-top"><div class="av" aria-hidden="true">' + esc(m.emoji || "ㅎ") + "</div>" +
-        '<div class="mc-id"><h2>' + esc(m.name) + "</h2><p>" + esc(m.role || "") + "</p></div>" +
+        '<div class="mc-id"><h2>' + esc(m.name) + (m.id === "haru" ? ' <span class="kst working" style="vertical-align:2px">팀장</span>' : "") + "</h2><p>" + esc(m.role || "") + "</p></div>" +
         '<button class="mc-x" type="button" data-close aria-label="상세 닫기">✕</button></div>' +
       '<div class="mc-body">' +
         '<div><div class="mc-h">맡은 일</div><div class="areas">' +
@@ -859,7 +839,90 @@ function rowHTML(o) {
   "</div>";
 }
 
-function panelRev() {
+/* ---------- 수익 탭 서브탭 · 설문조사 ---------- */
+const SV_STATUS = { pending: "정산 전", settled: "정산 완료", settleable: "정산 가능", ready: "정산 가능", paid: "지급 완료", confirmed: "지급 확정" };
+function svStatus(v) {
+  const k = String(v || "").toLowerCase();
+  return SV_STATUS[k] || (String(v || "").trim() || "정산 전");
+}
+function svMonthNow() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0");
+}
+function svMonthLabel(m) { return String(m || "").replace("-", "."); }
+function surveyOf() {
+  const raw = (KEYRING && KEYRING.survey && typeof KEYRING.survey === "object") ? KEYRING.survey : {};
+  const n = (v) => { const x = Number(v); return Number.isFinite(x) && x > 0 ? Math.round(x) : 0; };
+  const pending = n(raw.pendingWon), settled = n(raw.settledWon);
+  const months = (Array.isArray(raw.months) ? raw.months : []).filter((m) => m && m.month)
+    .map((m) => ({
+      month: String(m.month), participated: n(m.participated),
+      pendingWon: n(m.pendingWon), settledWon: n(m.settledWon),
+      totalWon: m.totalWon != null ? n(m.totalWon) : n(m.pendingWon) + n(m.settledWon)
+    })).sort((a, b) => (a.month < b.month ? -1 : 1));
+  const items = (Array.isArray(raw.items) ? raw.items : []).filter((x) => x && (x.title || x.date))
+    .map((x) => ({
+      date: String(x.date || ""), platform: String(x.platform || x.channel || ""),
+      title: String(x.title || ""), rewardWon: n(x.rewardWon != null ? x.rewardWon : x.reward),
+      status: svStatus(x.status)
+    })).sort((a, b) => (a.date < b.date ? 1 : (a.date > b.date ? -1 : 0)));
+  const channels = (Array.isArray(raw.channels) ? raw.channels : []).filter((c) => c && c.name)
+    .map((c) => ({ name: String(c.name), participated: n(c.participated), rewardWon: n(c.rewardWon) }));
+  return {
+    asOf: raw.asOf || "", participated: n(raw.participated),
+    totalRewardWon: raw.totalRewardWon != null ? n(raw.totalRewardWon) : pending + settled,
+    pendingWon: pending, settledWon: settled, settleableWon: n(raw.settleableWon),
+    monthWon: n(raw.monthWon), months: months, items: items, channels: channels,
+    note: raw.note || ""
+  };
+}
+function revSubbarHTML() {
+  const on = S.revView === "survey";
+  return '<div class="subbar" role="tablist" aria-label="수익 보기">' +
+    '<button type="button" role="tab" data-revview="all" aria-selected="' + (!on) + '">전체 · 블로그/제휴</button>' +
+    '<button type="button" role="tab" data-revview="survey" aria-selected="' + on + '">📝 설문조사</button></div>';
+}
+function panelSurvey() {
+  const sv = surveyOf();
+  const cur = svMonthNow();
+  const head = '<div class="phead"><h2>📝 설문조사 수익</h2>' +
+    "<p>리워드 지급이 확정된 설문만 참여하고, 정산 전과 정산 받은 금액을 섞지 않고 적습니다.</p></div>";
+  const months = sv.months.length ? sv.months : [{ month: cur, participated: 0, pendingWon: 0, settledWon: 0, totalWon: 0 }];
+  const sum = months.reduce((a, m) => ({
+    participated: a.participated + m.participated, pendingWon: a.pendingWon + m.pendingWon,
+    settledWon: a.settledWon + m.settledWon, totalWon: a.totalWon + m.totalWon
+  }), { participated: 0, pendingWon: 0, settledWon: 0, totalWon: 0 });
+  const tile = (lb, v, sub) => '<div class="svtile"><span>' + lb + "</span><b>" + v + "</b><small>" + sub + "</small></div>";
+  const tiles = '<div class="svtiles">' +
+    tile("참여한 개수", num(sv.participated) + "<i>건</i>", "리워드 확정 설문만") +
+    tile("총 리워드", num(sv.totalRewardWon) + "<i>원</i>", "정산 전 " + num(sv.pendingWon) + " · 완료 " + num(sv.settledWon)) +
+    tile("정산 가능 리워드", num(sv.settleableWon) + "<i>원</i>", "정산 신청 전 금액") +
+    tile("이번 달 수익금", num(sv.monthWon) + "<i>원</i>", svMonthLabel(cur) + " · 매월 정산") + "</div>";
+  const tableRows = months.map((m) =>
+    "<tr><td>" + esc(svMonthLabel(m.month)) + "</td><td>" + num(m.participated) + "</td><td>" + num(m.pendingWon) +
+    "</td><td>" + num(m.settledWon) + "</td><td>" + num(m.totalWon) + "</td></tr>").join("");
+  const table = '<div class="ghead">매월 수익금 <span class="cnt">' + months.length + "개월</span></div>" +
+    '<div class="svtablewrap"><table class="svtable"><thead><tr><th>월</th><th>참여</th><th>정산 전</th><th>정산 완료</th><th>합계</th></tr></thead><tbody>' +
+    tableRows + '<tr class="sum"><td>합계</td><td>' + num(sum.participated) + "</td><td>" + num(sum.pendingWon) + "</td><td>" +
+    num(sum.settledWon) + "</td><td>" + num(sum.totalWon) + "</td></tr></tbody></table></div>";
+  const itemRows = sv.items.slice(0, 20).map((x) => {
+    const d = x.date ? x.date.slice(5).replace("-", ".") : "-";
+    const pill = x.status === "정산 완료" || x.status === "지급 완료" ? "ok" : (x.status === "정산 가능" ? "run" : "wait");
+    return '<li class="svitem"><span class="d">' + esc(d) + '</span><span class="t">' + esc(x.title || "설문 참여") +
+      '</span><span class="r"><b>' + num(x.rewardWon) + '원</b><span class="pill ' + pill + '">' + esc(x.status) + "</span></span>" +
+      '<span class="p">' + esc([x.platform, x.status === "정산 전" ? "정산 대기" : ""].filter(Boolean).join(" · ")) + "</span></li>";
+  }).join("");
+  const list = '<div class="ghead">참여 내역 <span class="cnt">' + sv.items.length + "건</span></div>" +
+    (itemRows ? '<ul class="svlist">' + itemRows + "</ul>" + (sv.items.length > 20 ? '<p class="row-note">최근 20건만 표시합니다.</p>' : "")
+      : '<p class="empty">아직 참여한 설문이 없습니다. 리워드 지급이 확정된 설문만 참여합니다.</p>');
+  const chans = sv.channels.length ? '<p class="row-note">채널 · ' + sv.channels.map((c) =>
+    esc(c.name) + " " + num(c.participated) + "건 " + num(c.rewardWon) + "원").join(" · ") + "</p>" : "";
+  const note = '<div class="svnote"><b>참여 원칙</b> · 리워드 지급이 확정된 설문만 참여합니다. 예상·미당첨은 수익에 넣지 않고, 정산 전과 정산 완료를 나눠 기록합니다.' +
+    (sv.note ? "<br>" + esc(sv.note) : "") + (sv.asOf ? "<br>기준 " + esc(stamp(sv.asOf)) : "") + "</div>";
+  return head + tiles + table + list + chans + note;
+}
+
+function panelRevMain() {
   const rb = (DATA && DATA.revenueBoard) || {};
   const sums = Array.isArray(rb.summary) ? rb.summary : [];
   const chans = (Array.isArray(rb.channels) ? rb.channels : []).slice();
@@ -885,6 +948,10 @@ function panelRev() {
   return head + tiles + '<div style="height:4px"></div>' +
     (chans.length ? chans.map(card).join("") : '<p class="empty">등록된 채널이 없습니다.</p>') +
     '<p class="row-note" style="margin-top:12px">기준 ' + esc(stamp(rb.asOf)) + (rb.note ? " · " + esc(rb.note) : "") + "</p>";
+}
+
+function panelRev() {
+  return revSubbarHTML() + (S.revView === "survey" ? panelSurvey() : panelRevMain());
 }
 
 /* ---------- 차트 (실제 날짜 간격) ---------- */
@@ -1169,7 +1236,9 @@ document.addEventListener("click", (e) => {
   const tn = e.target.closest("#tonebar button[data-tone]");
   if (tn) { setTone(tn.dataset.tone); return; }
   const jump = e.target.closest("[data-tab-jump]");
-  if (jump) { openTab(jump.dataset.tabJump, true); return; }
+  if (jump) { S.revView = "all"; openTab(jump.dataset.tabJump, true); return; }
+  const rv = e.target.closest("[data-revview]");
+  if (rv) { S.revView = rv.dataset.revview === "survey" ? "survey" : "all"; renderTabs(); return; }
   const tab = e.target.closest("[data-tab]");
   if (tab) { openTab(tab.dataset.tab, false); return; }
   const setb = e.target.closest("[data-setbg]");
