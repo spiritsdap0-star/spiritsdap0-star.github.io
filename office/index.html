@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261207140252">
+<meta name="build" content="20261207140712">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -533,7 +533,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261207140252";
+const BUILD = "20261207140712";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -1507,6 +1507,15 @@ async function pollVersion() {
 restoreBg();
 renderTabs();
 loadData(false);
+// 창 크기·글꼴이 바뀌면 말풍선 위치를 다시 잰다(줌·회전에서 잘리지 않게).
+let redrawTimer = 0;
+function redrawScene() {
+  if (!DATA) return;
+  clearTimeout(redrawTimer);
+  redrawTimer = setTimeout(() => { try { renderScene(); } catch (e) {} }, 120);
+}
+window.addEventListener("resize", redrawScene);
+window.addEventListener("load", redrawScene);
 setInterval(pollVersion, 180000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollVersion(); });
 </script>
