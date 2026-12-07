@@ -7,7 +7,7 @@
    - meta / backgrounds / members / revenueBoard / blog / routines / links
    - 배경 파일 존재·가로세로 비율, 캐릭터 클릭 영역(hotspot) 0~100%
 2) 수치 정합성: 화면이 서로 다른 숫자를 말하지 않는지
-   - 62,307 = 애드포스트 49,472 + OGQ 12,835 (totals·summary·channels 가 모두 같은가)
+   - 받을 돈 = 애드포스트 + OGQ (totals·summary·channels 가 모두 같은가, 값은 파일에서 계산)
    - 11월 합계 = 7,386 + 4,500
    - 12월 확정 = 애드포스트 + 쿠팡 (예상은 합계에 들어가지 않았는가)
    - history 마지막 날 = blog.day.date, delta = day − prev
@@ -161,6 +161,10 @@ def check_data() -> dict:
         errors.append("data.json: meta.updatedBy 가 비었습니다")
     if not str(meta.get("build", "")).strip():
         errors.append("data.json: meta.build 가 비었습니다 (scripts/sync_pickle_office.py 가 채웁니다)")
+    if meta.get("asOf") and not iso(meta.get("asOf")):
+        errors.append("data.json: meta.asOf 를 ISO 시각으로 적어 주세요 (통계 기준)")
+    if meta.get("asOf") and not str(meta.get("asOfLabel", "")).strip():
+        errors.append("data.json: meta.asOfLabel (통계 기준 설명)이 필요합니다")
     chips = meta.get("highlights")
     if not isinstance(chips, list) or len(chips) < 3:
         errors.append("data.json: meta.highlights 는 3개 이상이어야 합니다")
@@ -273,8 +277,6 @@ def check_data() -> dict:
                 errors.append(f"data.json: revenueBoard.totals.{k} 숫자가 필요합니다")
         if totals.get("total") != totals.get("adpost", 0) + totals.get("ogq", 0):
             errors.append(f"data.json: 받을 돈 합계가 채널 합과 다릅니다 ({totals.get('total')} ≠ {totals.get('adpost')} + {totals.get('ogq')})")
-        if totals.get("total") != 62307:
-            warnings.append(f"data.json: 받을 돈 합계가 {totals.get('total')}원입니다 (이번 기준 62,307원)")
         if totals.get("novTotal") != totals.get("novAdpost", 0) + totals.get("novOgq", 0):
             errors.append("data.json: 11월 합계가 채널 합과 다릅니다")
         if totals.get("decConfirmed") != totals.get("decAdpost", 0) + totals.get("decCoupang", 0):
@@ -328,6 +330,21 @@ def check_data() -> dict:
         v = won(c.get("value"))
         if v is not None:
             chan_won[cid] = v
+        if cid == "ogq":
+            for kv in (metrics or []):
+                if not isinstance(kv, dict) or kv.get("k") != "정산 가능":
+                    continue
+                text = str(kv.get("v") or "")
+                total_v = won(text)
+                parts = [int(x.replace(",", "")) for x in re.findall(r"\d+월\s*([\d,]+)", text)]
+                if parts and total_v is not None:
+                    part_sum = sum(parts)
+                    if part_sum != total_v:
+                        diff = abs(part_sum - total_v)
+                        if "반올림" not in text:
+                            errors.append(f"data.json: OGQ 내역 합({part_sum:,})과 표시 총액({total_v:,})이 {diff}원 다른데 사유가 없습니다")
+                        else:
+                            warnings.append(f"data.json: OGQ 내역 합 {part_sum:,}원 · 표시 총액 {total_v:,}원 — {diff}원 반올림 차이를 화면에 적었습니다")
     if chan_won.get("adpost") is not None and chan_won.get("adpost") != totals.get("adpost"):
         errors.append("data.json: 애드포스트 카드 값과 totals.adpost 가 다릅니다")
     if chan_won.get("ogq") is not None and chan_won.get("ogq") != totals.get("ogq"):
@@ -371,10 +388,17 @@ def check_data() -> dict:
                 if delta[k] != day[a] - prev[b]:
                     errors.append(f"data.json: blog.day.delta.{k} 가 day−prev 와 다릅니다")
     for key in ("neighbors", "neighborDelta"):
-        if not num(day.get(key)):
-            errors.append(f"data.json: blog.day.{key} 숫자가 필요합니다")
+        if day.get(key) is not None and not num(day[key]):
+            errors.append(f"data.json: blog.day.{key} 은 숫자 또는 null 이어야 합니다")
     if day.get("neighborDelta") and not str(day.get("neighborNote", "")).strip():
         errors.append("data.json: 이웃 증감이 있는데 산식 설명(neighborNote)이 없습니다")
+    if day.get("neighbors") is None and not str(day.get("neighborNote", "")).strip():
+        errors.append("data.json: 이웃 수를 미확인(null)으로 두었으면 설명(neighborNote)이 필요합니다")
+    for key in ("likes", "comments"):
+        if day.get(key) is not None and not num(day[key]):
+            errors.append(f"data.json: blog.day.{key} 은 숫자 또는 null 이어야 합니다")
+        if day.get(key) is None and key not in (day.get("missing") or []):
+            errors.append(f"data.json: blog.day.{key} 가 null 이면 missing 목록에 '{key}' 를 적어 미확인 표시를 남겨야 합니다")
     month = blog.get("month") or {}
     if not str(month.get("range", "")).strip():
         errors.append("data.json: blog.month.range (월간 총계 기간)이 필요합니다")
@@ -548,6 +572,41 @@ def check_keyring(bg_ids: set[str], extra_owners: set[str] | None = None) -> dic
                 errors.append(f"keyring-data.json: tasks[{i}]({tid}): {key} 를 ISO 시각으로 적어 주세요")
         if owners and str(t.get("owner")) not in owners:
             warnings.append(f"keyring-data.json: tasks[{i}]({tid}): owner '{t.get('owner')}' 가 members 이름과 다릅니다")
+
+    sv = kr.get("survey")
+    if sv is not None:
+        if not isinstance(sv, dict):
+            errors.append("keyring-data.json: survey 는 객체여야 합니다")
+        else:
+            for key in ("participated", "totalRewardWon", "pendingWon", "settledWon", "settleableWon", "monthWon"):
+                if sv.get(key) is not None and not num(sv.get(key)):
+                    errors.append(f"keyring-data.json: survey.{key} 는 숫자여야 합니다")
+            if sv.get("asOf") is not None and not iso(sv.get("asOf")):
+                errors.append("keyring-data.json: survey.asOf 는 ISO 시각이어야 합니다")
+            svm = sv.get("months")
+            if svm is not None:
+                if not isinstance(svm, list):
+                    errors.append("keyring-data.json: survey.months 는 배열이어야 합니다")
+                else:
+                    for i, m in enumerate(svm):
+                        if not isinstance(m, dict):
+                            errors.append(f"keyring-data.json: survey.months[{i}] 는 객체여야 합니다")
+                            continue
+                        if not re.fullmatch(r"\d{4}-\d{2}", str(m.get("month") or "")):
+                            errors.append(f"keyring-data.json: survey.months[{i}].month 는 'YYYY-MM' 형식이어야 합니다")
+                        for key in ("participated", "pendingWon", "settledWon", "totalWon"):
+                            if m.get(key) is not None and not num(m.get(key)):
+                                errors.append(f"keyring-data.json: survey.months[{i}].{key} 는 숫자여야 합니다")
+            svi = sv.get("items")
+            if svi is not None:
+                if not isinstance(svi, list):
+                    errors.append("keyring-data.json: survey.items 는 배열이어야 합니다")
+                else:
+                    for i, x in enumerate(svi):
+                        if not isinstance(x, dict) or not str(x.get("title") or x.get("date") or "").strip():
+                            errors.append(f"keyring-data.json: survey.items[{i}] 에 title 또는 date 가 필요합니다")
+                        elif x.get("rewardWon") is not None and not num(x.get("rewardWon")):
+                            errors.append(f"keyring-data.json: survey.items[{i}].rewardWon 은 숫자여야 합니다")
 
     log = kr.get("log")
     if not isinstance(log, list):
