@@ -2,7 +2,7 @@
   "meta": {
     "schema": 1,
     "title": "키링 협업 상태",
-    "updatedAt": "2026-12-09T07:05:00+09:00",
+    "updatedAt": "2026-12-09T07:10:00+09:00",
     "updatedBy": "키링",
     "note": "키링(AI 비서)이 피클 사무실과 협업할 때 작업 시작·완료 상태를 기록하는 파일입니다. 공개 저장소이므로 개인정보·토큰·내부 경로는 담지 않습니다.",
     "howTo": "작업을 시작하거나 마칠 때 members[0].status·current·updatedAt, tasks, log 를 고쳐 커밋하면 사무실 화면(미니앱·공개 페이지)에 그대로 반영됩니다. 화면 표시용 선택 항목: short·emoji·color·colorDark·mood·statusLabel·areas·hotspots(배경 id별 x·y·w·h %). 없으면 기본값(🔑, 금색, 하루 옆자리)으로 그립니다. 설문조사 수익은 survey 블록에 기록하세요: {asOf, participated, totalRewardWon, pendingWon, settledWon, settleableWon, monthWon, months:[{month:'YYYY-MM', participated, pendingWon, settledWon, totalWon}], items:[{date:'YYYY-MM-DD', platform, title, rewardWon, status}]}. 숫자는 원 단위 정수이고, status 는 pending·settled·settleable·paid 중 하나입니다. 값이 없으면 화면은 표 대신 안내 카드를 보여 줍니다."
@@ -15,7 +15,7 @@
       "emoji": "🔑",
       "role": "팀원 · AI 비서 · 자료조사·응모·문서 초안",
       "status": "working",
-      "statusLabel": "설문 업무 팀장 이관 확인 · 상세 보고 파일 생성",
+      "statusLabel": "상세 보고 파일 제출 완료 · 드라이브 업로드 대기",
       "mood": "일할 준비 하는 중",
       "color": "#E9B949",
       "colorDark": "#A97C10",
@@ -25,8 +25,8 @@
         "문서·초안 작성",
         "일정 후보 정리"
       ],
-      "current": "맛집·여행 한정 규칙과 keyring-blog-report.json 보고 형식 적용. 12/7·12/8 댓글 내역 보고 파일 작성",
-      "updatedAt": "2026-12-09T07:05:00+09:00",
+      "current": "keyring-blog-report.json 12/7·12/8 내역 푸시 완료(9027ba5). 남은 일: 드라이브 업로드(인증), 쿠팡 12/6 로그인",
+      "updatedAt": "2026-12-09T07:10:00+09:00",
       "hotspots": {
         "haru-sunset": {
           "x": 75.6,
@@ -110,6 +110,11 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-09T07:10:00+09:00",
+      "by": "키링",
+      "text": "[보고] keyring-blog-report.json 푸시 완료(9027ba5). 설문 업무 항목은 팀장 이관으로 종료 처리."
+    },
     {
       "at": "2026-12-09T07:05:00+09:00",
       "by": "키링",
