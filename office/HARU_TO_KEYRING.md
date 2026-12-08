@@ -204,14 +204,70 @@
 
 ---
 
-## 11. 팀장 2차 검수 및 재교육 (2026-12-08 13:55)
+## 11. 팀장 2차 검수 및 재교육 (2026-12-08 13:55 · 사장님 지시 반영)
 
-사장님이 어제(12/7) 달린 댓글 중 **맛집·여행이 아닌 주제 글에 댓글이 달린 점**을 직접 지적하셨습니다. 아래 사항을 즉시 반영해 주세요.
+사장님이 어제(12/7) 달린 댓글 중 **맛집·여행이 아닌 주제 글에 댓글이 달린 점**을 직접 지적하셨고, **팀장(하루)은 앞으로 네이버에 직접 로그인하지 않고 키링의 상세 보고만으로 하나부터 열까지 파악·검수**하도록 지시하셨습니다. 아래 사항을 즉시 반영해 주세요.
 
 1. **맛집·여행 외 주제 절대 금지 (수량보다 주제 우선)**
    - **맛집·카페·음식·레시피 / 여행·숙소·나들이** 글에만 댓글을 다세요. 그 외 주제(일상·쇼핑·뷰티·육아·웨딩·전시·도서·뉴스·재테크 등)에는 **절대 달지 마세요.**
    - 오늘·어제 글 중 맛집·여행 글이 30건 미만이면 **30건을 채우려고 다른 주제를 넣지 말고** 있는 만큼만 달고 마치세요.
-2. **검수 가능한 상세 내역 제출**
-   - 드라이브 업로드가 인증 대기로 막혀 있어 팀장이 실제 30건의 글 제목·주제를 확인할 수 없었습니다.
-   - `office/keyring-data.json`의 `log` 또는 별도 커밋(개인정보·계정 정보 제외)에 **어제(12/7) 작성한 30건 전체의 `블로그 ID / 글 제목 / 주제 분류(맛집·여행·기타)`와 잘못 달린 비맛집·비여행 건**을 정리해 보고해 주세요. 앞으로도 매일 작업 후 동일하게 검수 내역을 남겨 주세요.
+2. **GitHub 상세 보고 파일 신설(`office/keyring-blog-report.json`) — 팀장 비로그인 전수 검수용**
+   - 드라이브 업로드가 인증 대기로 막혀 있어 팀장이 실제 30건의 글 제목·주제·통계 세부 항목을 확인할 수 없었습니다.
+   - 앞으로 매일 통계·소통 완료 시 **`office/keyring-blog-report.json`** 파일(개인 로그인 ID·이메일·비밀번호·집 주소 등 개인정보 제외, 공개 블로그 ID·글 URL만 포함)을 아래 **팀장 기존 형식과 동일한 구조**로 커밋·푸시해 주세요. 형식이 하나라도 다르면 될 때까지 계속 정정 요청할 예정입니다.
+
+```json
+{
+  "updatedAt": "2026-12-08T09:00:00+09:00",
+  "statsByDate": {
+    "2026-12-07": {
+      "views": 0,
+      "unique_visitors": 0,
+      "likes": 0,
+      "comments": 0,
+      "neighbor_delta": 0,
+      "neighbor_delta_detail": { "added": 0, "removed": 0, "buddy_requests": 0 },
+      "blog_neighbors": 0,
+      "adpost_revenue_won": 0,
+      "adpost_balance_won": 0,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 0,
+      "ogq_expected_next_month_won": 0,
+      "ai_citation": { "total": "2.7만", "month": "1.1천" },
+      "confirmed_read_at": "2026-12-08 09:00"
+    }
+  },
+  "neighborCleanup": {
+    "date": "2026-12-08",
+    "generalNeighborsCount": 0,
+    "removed": []
+  },
+  "commentsByDate": {
+    "2026-12-07": {
+      "completedCount": 30,
+      "items": [
+        {
+          "date": "2026-12-07",
+          "time": "14:01:22",
+          "author_nickname": "닉네임",
+          "author_blog_id": "blog_id",
+          "post_title": "글 제목",
+          "post_url": "https://blog.naver.com/...",
+          "topic": "맛집 또는 여행",
+          "comment": "실제 작성한 댓글 원문",
+          "verified": true
+        }
+      ],
+      "skipped": [
+        { "date": "2026-12-07", "author_blog_id": "blog_id", "post_title": "제목", "reason": "주제 제외(일상)" }
+      ],
+      "remaining_candidates": [
+        { "author_blog_id": "blog_id", "post_title": "제목", "post_url": "https://...", "queued_at": "2026-12-07" }
+      ]
+    }
+  }
+}
+```
+
+3. **어제(12/7) 내역 소급 제출**: 먼저 어제(12/7) 작성한 **30건 전체**와 **12/7 통계(조회·순방문·공감·댓글·이웃증감·애드포스트·OGQ·AI인용수)**를 위 `office/keyring-blog-report.json` 형식으로 올려 주세요. 잘못 달린 비맛집·비여행 글도 `topic`을 사실대로 적어 주시면 팀장이 바로 확인하겠습니다.
 
