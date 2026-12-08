@@ -1,0 +1,869 @@
+{
+  "updatedAt": "2026-12-09T06:52:00+09:00",
+  "statsByDate": {
+    "2026-12-03": {
+      "views": 204,
+      "unique_visitors": 183,
+      "likes": 32,
+      "comments": 7,
+      "neighbor_delta": -2,
+      "neighbor_delta_detail": {
+        "added": null,
+        "removed": null,
+        "buddy_requests": null
+      },
+      "blog_neighbors": null,
+      "adpost_revenue_won": 0,
+      "adpost_balance_won": 51481,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
+      "ai_citation": {
+        "total": "2.7만",
+        "month": "1.1천"
+      },
+      "confirmed_read_at": "2026-12-07 13:15"
+    },
+    "2026-12-04": {
+      "views": 220,
+      "unique_visitors": 193,
+      "likes": 16,
+      "comments": 13,
+      "neighbor_delta": 0,
+      "neighbor_delta_detail": {
+        "added": null,
+        "removed": null,
+        "buddy_requests": null
+      },
+      "blog_neighbors": null,
+      "adpost_revenue_won": 681,
+      "adpost_balance_won": 51481,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
+      "ai_citation": {
+        "total": "2.7만",
+        "month": "1.1천"
+      },
+      "confirmed_read_at": "2026-12-07 13:20"
+    },
+    "2026-12-05": {
+      "views": 231,
+      "unique_visitors": 193,
+      "likes": 15,
+      "comments": 7,
+      "neighbor_delta": 0,
+      "neighbor_delta_detail": {
+        "added": null,
+        "removed": null,
+        "buddy_requests": null
+      },
+      "blog_neighbors": null,
+      "adpost_revenue_won": 805,
+      "adpost_balance_won": 51481,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
+      "ai_citation": {
+        "total": "2.7만",
+        "month": "1.1천"
+      },
+      "confirmed_read_at": "2026-12-07 13:22"
+    },
+    "2026-12-06": {
+      "views": 210,
+      "unique_visitors": 186,
+      "likes": 2,
+      "comments": 6,
+      "neighbor_delta": 0,
+      "neighbor_delta_detail": {
+        "added": null,
+        "removed": null,
+        "buddy_requests": null
+      },
+      "blog_neighbors": 269,
+      "adpost_revenue_won": 523,
+      "adpost_balance_won": 51481,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
+      "ai_citation": {
+        "total": "2.7만",
+        "month": "1.1천"
+      },
+      "confirmed_read_at": "2026-12-07 13:25"
+    },
+    "2026-12-07": {
+      "views": null,
+      "unique_visitors": null,
+      "likes": null,
+      "comments": null,
+      "neighbor_delta": null,
+      "neighbor_delta_detail": {
+        "added": null,
+        "removed": null,
+        "buddy_requests": null
+      },
+      "blog_neighbors": null,
+      "adpost_revenue_won": null,
+      "adpost_balance_won": null,
+      "ogq_sales_count": null,
+      "ogq_sales_won": null,
+      "ogq_settleable_won": null,
+      "ogq_expected_next_month_won": null,
+      "ai_citation": {
+        "total": "2.7만",
+        "month": "1.1천"
+      },
+      "confirmed_read_at": null,
+      "note": "12-07 당일 통계는 아직 확인되지 않음(12-08 09시 통계 루틴 결과 미확인). 값을 추정하지 않음."
+    }
+  },
+  "neighborCleanup": {
+    "date": "2026-12-08",
+    "generalNeighborsCount": 1,
+    "removed": [
+      {
+        "author_blog_id": null,
+        "blog_name": "맛집 보균자",
+        "buddy_blog_no": 25628810,
+        "removed_at": "2026-12-08",
+        "method": "이웃 취소(차단 아님)"
+      }
+    ],
+    "note": "삭제 후 서로이웃 217명·일반이웃 0명 확인. 12-07에는 일반이웃 0명으로 정리 대상 없음."
+  },
+  "commentsByDate": {
+    "2026-12-07": {
+      "completedCount": 30,
+      "items": [
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "yhs2968",
+          "post_title": "광주 시민의숲 야영장",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "폭우 속 소곱창에 통마늘까지 드셨다니 대단하시네요. 친구분께도 좋은 추억 되셨겠어요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "mingminging-",
+          "post_title": "성심당 말차딸기크레페",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "전날 전화해서 10시 판매 시간을 딱 맞추셨다니 정말 준비성이 대단하시네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "tfg5907",
+          "post_title": "순천 보배반점",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "미니 탕수육과 짬뽕 1인 세트라 혼밥이 참 든든하겠어요. 공기밥 말아 먹는 마무리도 해보고 싶어요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "haehaedays",
+          "post_title": "분당 서킷스토리",
+          "post_url": null,
+          "topic": "일상(실내 레저)",
+          "comment": "엄마가 첫 판에 이기고 두 번째 판부터 첫찌가 이긴 전개가 재밌었어요. 눈길 코스까지 달린 것도 인상적이었어요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "wonkook777",
+          "post_title": "성남 감자탕",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "등뼈에 등갈비까지 들어간 구성이 정말 푸짐해 보이네요. 볶음밥으로 마무리한 것도 못 먹어 아쉬운 생각이 들어요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "wonkook777",
+          "post_title": "수지 짚불 삼겹살",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "치즈가득 폭탄계란찜이랑 수제소세지까지 고깃집 사이드가 이렇게 알차다니 대단하네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "soslth",
+          "post_title": "미모메모 칫솔",
+          "post_url": null,
+          "topic": "쇼핑(생활용품)",
+          "comment": "욕실 걸이에 색별로 구분해두신 거 실용적이에요. 사랑니 쪽도 헛돌지 않는 칫솔 좋네요~",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "lj4512",
+          "post_title": "장사 해수욕장 차박",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "고양이가 낙지꾸운을 가져갔다는 얘기 재밌어요^^ 비가 와서 잠 못 잔 것도 공감되네요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "lineofsun",
+          "post_title": "한티역 고기집",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "치즈 폭포 계란말이가 고기집 메뉴답네요. 고등학교 3학년 얘기도 재밌었어요^^",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "rufdl3",
+          "post_title": "익선동 익선애뜻",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "우대소 양념갈비랑 파채 조합이 맛있겠어요~ 바 테이블도 혼밥하기 좋을 것 같네요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "rh9ak9dnj",
+          "post_title": "오사카 도톤보리",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "비 오는 도톤보리 사진 덕분인지 꼭 가 보고 싶은 마음이 드네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "jj-blog-",
+          "post_title": "명동 크리스탈제이드",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "싱가포르 칠리새우 소스 맛이 궁금해지는 후기네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "ddxngxk",
+          "post_title": "화명동 돈꿈",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "직원분이 직접 구워주신다고 하니 회식 장소로 딱이겠네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "resonatewithu",
+          "post_title": "사호스시",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "초밥 모양 시계가 일본 느낌을 살려주네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "goodsensetrip",
+          "post_title": "인천공항 주차 예약",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "오후 2시는 14:00으로 적어야 한다는 점 꼭 기억할게요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "jean_0333",
+          "post_title": "청주 카페 포이",
+          "post_url": null,
+          "topic": "맛집(카페)",
+          "comment": "하늘색 바닥과 트리가 있는 포이, 뽀또갸또 단짠맛 궁금해요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "love_u0409",
+          "post_title": "춘천 카페 몽프레슈",
+          "post_url": null,
+          "topic": "맛집(카페)",
+          "comment": "마지막 머랭롤 겟으신 몽프레슈, 2층 트리도 궁금해요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "riri156",
+          "post_title": "오사카 쿠시카츠 잇토쿠",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "QR 주문이라 편한 잇토쿠, 돈페야키 맛 궁금해요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "rjsrkdfosem2022",
+          "post_title": "루체메디 MSM 후기",
+          "post_url": null,
+          "topic": "건강(영양제)",
+          "comment": "500mg 정제 크기가 편해 보이네요, 120정 구성도 좋네요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "go2hee",
+          "post_title": "철팬과 무쇠솥의 세척방법",
+          "post_url": null,
+          "topic": "일상(살림)",
+          "comment": "뜨거운 물이랑 철수세미로 뽀드득해지네요, 무쇠솥 관리 팁 고마워요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "ddeajji",
+          "post_title": "홍대 반지공방",
+          "post_url": null,
+          "topic": "여가(체험)",
+          "comment": "탄생석 박는 의미가 참 남다르게 느껴지네요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "sanji365",
+          "post_title": "겨울 전복 고르는 법",
+          "post_url": null,
+          "topic": "맛집(식재료)",
+          "comment": "껍데기 포함 여부까지 따져보라는 내용이 유용했어요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "yogi_otte",
+          "post_title": "서울광장 스케이트장",
+          "post_url": null,
+          "topic": "여행(나들이)",
+          "comment": "주출입구 위치까지 정리해주셔서 도움 됐어요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "mukbangjoong",
+          "post_title": "광주 상무지구 왁싱",
+          "post_url": null,
+          "topic": "뷰티",
+          "comment": "쿨링 관리까지 포함된 구성이 마음에 들어요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "sarycom24",
+          "post_title": "영덕 과메기",
+          "post_url": null,
+          "topic": "맛집(식재료)",
+          "comment": "쪽파와 마늘 초장 조합이 먼저 떠올랐어요",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "hyuny_yam",
+          "post_title": "휴대용 치실 후기",
+          "post_url": null,
+          "topic": "쇼핑(생활용품)",
+          "comment": "휴대용 2줄형 치실 뒤 끝 이쑤시개 기능이 실용적이네요. 라임민트 향도 식사 후 쓰기 좋겠어요.",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "shj05021",
+          "post_title": "인천 신시모도 코스",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "하라보라 카페 사진이 동화 같아서 힐링되네요 😊",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "velune2",
+          "post_title": "겨울철 난방비 절약",
+          "post_url": null,
+          "topic": "일상(살림)",
+          "comment": "외출모드 보다 커튼이 중요하다는 점 공감해요 ☺️",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "kcy2736",
+          "post_title": "남산 촛불1978",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "남산뷰 경양식 식사 조합이 눈길이 가네요 😃",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        },
+        {
+          "date": "2026-12-07",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "odlzlv",
+          "post_title": "구의동 오리덕애",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "생오리 제대로 구워먹고 싶어지는 곳이네요 😊",
+          "verified": true,
+          "note": "글 주소 미확인(당시 기록에 주소 미보존)"
+        }
+      ],
+      "skipped": [],
+      "remaining_candidates": [],
+      "note": "주제 기준(맛집·여행 한정)은 12-08 팀장 지시 이후 적용된 규칙이라 12-07 건은 topic을 사실대로만 기록함. 맛집·여행이 아닌 주제 표시된 건은 지시 위반 건으로 팀장 확인 대상."
+    },
+    "2026-12-08": {
+      "completedCount": 30,
+      "items": [
+        {
+          "date": "2026-12-08",
+          "time": "12:36",
+          "author_nickname": "혜담",
+          "author_blog_id": "yhs2968",
+          "post_title": "버거킹 신메뉴 해장와퍼",
+          "post_url": "https://blog.naver.com/yhs2968/224507956584",
+          "topic": "맛집",
+          "comment": "반숙 계란 들어간 해장와퍼라니 궁금해요. 소스 아쉬우셨다는 부분 저도 공감돼요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "12:41",
+          "author_nickname": "혜담",
+          "author_blog_id": "mingminging-",
+          "post_title": "상록수족발 보약족발",
+          "post_url": "https://blog.naver.com/mingminging-/224508322670",
+          "topic": "맛집",
+          "comment": "대왕꽃문어족발 비주얼이 정말 압도적이네요. 아이들과 함께 간 보약족발이라니 가족 외식으로도 좋아 보이네요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "12:45",
+          "author_nickname": "혜담",
+          "author_blog_id": "haehaedays",
+          "post_title": "퇴촌 털보네셀프바베큐",
+          "post_url": "https://blog.naver.com/haehaedays/224508277772",
+          "topic": "맛집",
+          "comment": "첫찌가 간 맞춘 잔치국수랑 군고구마까지 챙겨준 주말 저녁이라니 남다르네요. 셀프바 옆자리 잡은 남편이랑 두 형제 모습이 보기 좋아요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "12:49",
+          "author_nickname": "혜담",
+          "author_blog_id": "love_u0409",
+          "post_title": "강릉 동일장칼국수",
+          "post_url": "https://blog.naver.com/love_u0409/224508169950",
+          "topic": "맛집",
+          "comment": "장칼국수보다 맑은칼국수가 더 맛있었다니 반전이네요~ 멸치 육수에 어묵 꼬치까지 들어간 국물 시원해 보이네요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "12:51",
+          "author_nickname": "혜담",
+          "author_blog_id": "rh9ak9dnj",
+          "post_title": "사가정역 메가약국 영업시간·주차",
+          "post_url": "https://blog.naver.com/rh9ak9dnj/224507898327",
+          "topic": "일상(생활정보)",
+          "comment": "지하까지 있는 약국이라니 규모가 꽤 크네요. 매대 번호표 덕분에 찾는 약 고르기 쉬울 것 같아요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "lineofsun",
+          "post_title": "한티역 고기집(정확한 제목 미보존)",
+          "post_url": null,
+          "topic": "미확인",
+          "comment": null,
+          "verified": true,
+          "note": "12-08 실행 기록에 글 제목·댓글 원문이 남지 않음. 등록·새로고침 확인은 됨(댓글 12개, 12:55)."
+        },
+        {
+          "date": "2026-12-08",
+          "time": "12:58",
+          "author_nickname": "혜담",
+          "author_blog_id": "ddxngxk",
+          "post_title": "부산문현동 더타코부스",
+          "post_url": "https://blog.naver.com/ddxngxk/224508072788",
+          "topic": "맛집",
+          "comment": "맥주 셀프라운지까지 있는 타코집이라니 안에서 먹는 재미가 있네요. 세상에서 제일 큰 부리또 사본 요청하셨다는 부분이 딱 공감돼요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:07",
+          "author_nickname": "혜담",
+          "author_blog_id": "goodsensetrip",
+          "post_title": "ESTA 신청 비용 40.62달러",
+          "post_url": "https://blog.naver.com/goodsensetrip/224507448166",
+          "topic": "여행",
+          "comment": "검색 맨 위 화면인데 카드번호까지 넣을 법하죠. 결제 전에 cbp.dhs.gov 주소랑 40.62달러 금액 바로 붙여 놓는 게 왜 중요한지 잘 알겠어요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:10",
+          "author_nickname": "혜담",
+          "author_blog_id": "rufdl3",
+          "post_title": "레인리포트 크리스마스 신메뉴",
+          "post_url": "https://blog.naver.com/rufdl3/224508138348",
+          "topic": "맛집",
+          "comment": "크레이프 케이크를 초록 초록하게 만든 포레스트랑 말차 아이스라떼 조합이 딱 겨울 느낌이네요. 구름 모양 간판 저녁에 반짝이는 게 예뻐서 연말에 익선동 들르면 꼭 가 볼래요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:15",
+          "author_nickname": "혜담",
+          "author_blog_id": "sanji365",
+          "post_title": "문어 요리",
+          "post_url": "https://blog.naver.com/sanji365/224505392427",
+          "topic": "맛집",
+          "comment": "문어랑 오이무침 조합 이번에 집에서 해볼 생각이에요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:20",
+          "author_nickname": "혜담",
+          "author_blog_id": "yolobin_0627",
+          "post_title": "수완지구 보름달",
+          "post_url": "https://blog.naver.com/yolobin_0627/224508363788",
+          "topic": "맛집",
+          "comment": "깻잎에 닭고기 싸서 먹는 거 사진만 봐도 침 나와요. 배추된장국도 두 번 리필할 맛이라던데 광주 가면 꼭 들러볼게요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:34",
+          "author_nickname": "혜담",
+          "author_blog_id": "episodei05",
+          "post_title": "이천 금식당 갈비",
+          "post_url": "https://blog.naver.com/episodei05/224508037467",
+          "topic": "맛집",
+          "comment": "김에 싸 먹는 갈비 조합이 신기하네요. 아이랑 가면 계란찜이랑 번갈아 먹기 좋을 것 같아요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:39",
+          "author_nickname": "혜담",
+          "author_blog_id": "gywls3873",
+          "post_title": "대학로 연극 오! 나의 귀신님",
+          "post_url": "https://blog.naver.com/gywls3873/224507899557",
+          "topic": "문화(공연)",
+          "comment": "좌석이 선착순이라 일찍 가면 좋은 자리 고를 수 있네요. 다음에 가면 여유 있게 도착해 봐야겠어요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:42",
+          "author_nickname": "혜담",
+          "author_blog_id": "mizzang-1003",
+          "post_title": "이수역 쭈꾸미도사",
+          "post_url": "https://m.blog.naver.com/mizzang-1003/224507978784",
+          "topic": "맛집",
+          "comment": "날치알 볶음밥에 치즈를 뿌려주는 건 처음 보네요. 쭈꾸미랑 매운맛 잡아주기에 딱 좋을 것 같아요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:50",
+          "author_nickname": "혜담",
+          "author_blog_id": "nurse930303",
+          "post_title": "천안 할리스 신부점 카페",
+          "post_url": null,
+          "topic": "맛집(카페)",
+          "comment": "유자캐모마일 향긋하다니 겨울에 마시기 딱 좋겠어요 핫초코 휘핑도 탐나네요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:48",
+          "author_nickname": "혜담",
+          "author_blog_id": "sky634",
+          "post_title": "여수 유월드·라테라스 겨울 코스",
+          "post_url": null,
+          "topic": "여행",
+          "comment": "루지 1.3km 트랙 직접 조종한다니 아이들한테 딱이겠어요 스카이 트랙도 궁금하네요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:51",
+          "author_nickname": "혜담",
+          "author_blog_id": "sullane",
+          "post_title": "경산 해밍턴 부대찌개 밀키트",
+          "post_url": null,
+          "topic": "맛집",
+          "comment": "모듬 부대찌개 15900원에 3인분이라 햄도 넉넉하겠어요 일회용 냄비랑 같이 사면 캠핑에 딱이네요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:53",
+          "author_nickname": "혜담",
+          "author_blog_id": "oh_family-",
+          "post_title": "청도소싸움미디어체험관",
+          "post_url": null,
+          "topic": "여행(나들이)",
+          "comment": "바닥까지 이어지는 미디어아트 영상 속에 들어온 느낌이라 사진 찍기 좋겠어요 펀칭 체험도 아이들한테 인기겠네요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "lsch3205",
+          "post_title": "(제목 미보존)",
+          "post_url": null,
+          "topic": "미확인",
+          "comment": null,
+          "verified": null,
+          "note": "12-08 대상 명단에는 있으나 댓글 원문·확인 기록이 남지 않음. 실제 등록 여부 재확인 필요."
+        },
+        {
+          "date": "2026-12-08",
+          "time": "13:58",
+          "author_nickname": "혜담",
+          "author_blog_id": "jsy117_",
+          "post_title": "위례 타이무드 팟타이",
+          "post_url": "https://m.blog.naver.com/jsy117_/224507892100",
+          "topic": "맛집",
+          "comment": "볶음 우삼겹 쌀국수랑 치킨치즈팟타이 같이 드셨다니 조합이 너무 궁금하네요. 사진 보니까 양도 진짜 푸짐하더라고요",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "r101001",
+          "post_title": "남산동곳간 남산곰탕",
+          "post_url": "https://blog.naver.com/r101001/224507902364",
+          "topic": "맛집",
+          "comment": "곰탕 안에 밥이랑 면이 같이 들어있는 거 좋네요. 통창 보면서 먹는 분위기도 편해 보이더라고요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "havanahavana",
+          "post_title": "코엑스 아쿠아리움",
+          "post_url": "https://blog.naver.com/havanahavana/224506581475",
+          "topic": "여행(나들이)",
+          "comment": "인어 수중 공연 시간표 맞춰 가면 훨씬 알차겠네요. 해저터널에서 상어 떼 보는 것도 기대돼요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:24",
+          "author_nickname": "혜담",
+          "author_blog_id": "son018",
+          "post_title": "푸꾸옥 쉐라톤 리조트",
+          "post_url": "https://blog.naver.com/son018/224508269840",
+          "topic": "여행",
+          "comment": "바이자이 해변 바로 앞 메인 풀이랑 테라스에서 노을 보며 맥주 한 잔 하는 대목이 딱 겨울 휴가 느낌이에요. 공항이랑 50분 거리라 픽업 미리 잡아두는 팁도 챙겼어요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:29",
+          "author_nickname": "혜담",
+          "author_blog_id": "yepi1201",
+          "post_title": "여의도 소울한우 정식",
+          "post_url": "https://blog.naver.com/yepi1201/224507918739",
+          "topic": "맛집",
+          "comment": "스포이트에 들기름 담아주는 거 포인트인 거 같아요. 간장게장 6토막이랑 미역국 잔뜩 들은 거 보고 세 번째로 또 가신 이유가 이해돼요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:32",
+          "author_nickname": "혜담",
+          "author_blog_id": "geukaseyo",
+          "post_title": "루이비통 비저너리 저니 서울",
+          "post_url": "https://blog.naver.com/geukaseyo/224507496331",
+          "topic": "전시",
+          "comment": "가방 내구성 테스트하느 기계가 열었다 닫았다 하는 거 신기하네요. 피크닉 트렁크부터 캠핑 의자까지 루이비통으로 꾸몄다니 캠핑러로서는 안 지나칠 만했겠어요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:34",
+          "author_nickname": "혜담",
+          "author_blog_id": "guswjd2266",
+          "post_title": "송도 플로우서울 마사지",
+          "post_url": "https://blog.naver.com/guswjd2266/224507306060",
+          "topic": "뷰티(웰니스)",
+          "comment": "마사지 전에 족욕이랑 티타임까지 있더라구요. 아로마 오일 시향도 골라가며 받으셨다니 다음엔 아로마로 받아보고 싶어지네요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:38",
+          "author_nickname": "혜담",
+          "author_blog_id": "dugkdukk",
+          "post_title": "미사역 어린양양꼬치",
+          "post_url": "https://blog.naver.com/dugkdukk/224508261590",
+          "topic": "맛집",
+          "comment": "껍질째 구운 통마늘 포슬포슬한 식감이 감자 같다니 꼭 따라 해봐야겠네요. 안 매운맛 시치미도 처음 봐요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:42",
+          "author_nickname": "혜담",
+          "author_blog_id": "2011v3",
+          "post_title": "노량진 땅끝마을 횟집",
+          "post_url": "https://blog.naver.com/2011v3/224508182864",
+          "topic": "맛집",
+          "comment": "소 사이즈인데 두 겹으로 쌓였다니 양이 진짜 혜자네요. 단새우 서비스까지 챙겨주시다니 이 구성으로 꼭 가보고 싶어요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": null,
+          "author_nickname": "혜담",
+          "author_blog_id": "kbr6052",
+          "post_title": "초등 남아 원서추천 dragon tales",
+          "post_url": null,
+          "topic": "도서",
+          "comment": "눈물까지 흘리며 웃으면서 읽었다는 게 진짜 재밌는 책인가 봐요. 하루 한권씩 5일 만에 다 읽은 거 완전 대단해요.",
+          "verified": true
+        },
+        {
+          "date": "2026-12-08",
+          "time": "14:52(수정)",
+          "author_nickname": "혜담",
+          "author_blog_id": "mollang124",
+          "post_title": "퍼펙트 리딩 신간리뷰",
+          "post_url": "https://blog.naver.com/mollang124/224508509128",
+          "topic": "도서",
+          "comment": "책을 덮고 자기 말로 설명해보는 검증 단계는 진짜 당장 해보고 싶은 연습법이에요. 사설 읽고 핵심을 한 문장으로 정리하는 거 따라 해볼래요.",
+          "verified": true
+        }
+      ],
+      "skipped": [
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "youna-youna-youna",
+          "post_title": "(댓글 비허용)",
+          "reason": "댓글 모듈이 DOM에 없어 등록 불가"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "heeji0077",
+          "post_title": null,
+          "reason": "등록 후 댓글 목록 미반영(재등록 금지)"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "moonmina91",
+          "post_title": "광안리 벤베커",
+          "reason": "등록 후 댓글 목록 미반영(재등록 금지)"
+        }
+      ],
+      "remaining_candidates": [],
+      "note": "12-08 30건 중 6건이 맛집·여행 외 주제(약국·연극·전시·마사지·도서 2건). 12-08 20:31 팀장 지시로 앞으로 이 주제는 제외. lineofsun·lsch3205 2건은 제목·문구 기록 미보존."
+    }
+  }
+}
