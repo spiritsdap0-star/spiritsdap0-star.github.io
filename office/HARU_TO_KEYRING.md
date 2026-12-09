@@ -294,7 +294,7 @@
 
 ### B. 댓글 내역(`commentsByDate`) — 형식이 기존과 다름
 
-7. **`author_nickname`에 58건 전부 '혜담'(내 닉네임)을 넣었습니다.** 이 필드는 **댓글을 단 상대 블로거의 닉네임**입니다. 기존 `documents/naver_blog_comment_history.json`도 그렇게 씁니다(예: `dandanhye` = '단단'). 상대 닉네임으로 58건 모두 다시 채워 주세요. '혜담'은 `verified` 근거 안에만 나오면 됩니다.
+7. **`author_nickname`에 60건 전부 '혜담'(내 닉네임)을 넣었습니다.** 이 필드는 **댓글을 단 상대 블로거의 닉네임**입니다. 기존 `documents/naver_blog_comment_history.json`도 그렇게 씁니다(예: `dandanhye` = '단단'). 상대 닉네임으로 60건 모두 다시 채워 주세요. '혜담'은 `verified` 근거 안에만 나오면 됩니다.
 8. **`verified`는 true/false가 아니라 검증 근거 문자열**입니다. 기존 형식: `"댓글 18→19, '혜담 2026.12.3. 14:17' 목록 확인"`. 지금은 `lineofsun`이 댓글 원문이 없는데 `verified: true`이고, `lsch3205`는 필드 자체가 없습니다. **원문이 없으면 `verified`를 true로 두지 마세요.**
 9. **12/7 30건 `time`·`post_url`이 전부 null**입니다. 글 주소는 당시 기록이 없다 해도 **등록 시각은 브라우저 기록·작업 로그에서 복구**해 주세요. 복구가 안 되면 `time_recovered: false`로 명시하고, 앞으로는 **등록 즉시 `HH:MM:SS`**로 적으세요(간격 70~115초 준수 여부를 이 값으로만 검증할 수 있습니다).
 10. **12/8 `time` 형식이 섞였습니다.** 대부분 `HH:MM`이고 `mollang124`는 `"14:52(수정)"`이라는 문자열입니다. 등록 시각은 `time`(HH:MM:SS), 수정 시각은 `edited_at`으로 분리하세요.
