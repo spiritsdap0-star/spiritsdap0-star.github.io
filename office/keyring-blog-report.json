@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:20:00+09:00",
+  "updatedAt": "2026-12-09T12:45:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -209,7 +209,7 @@
   "commentsByDate": {
     "2026-12-07": {
       "attemptedCount": 31,
-      "completedCount": 29,
+      "completedCount": 22,
       "items": [
         {
           "date": "2026-12-07",
@@ -258,21 +258,6 @@
           "time": null,
           "time_recovered": false,
           "author_nickname": "미확인",
-          "author_blog_id": "haehaedays",
-          "post_title": "분당 서킷스토리",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "실내 레저",
-          "comment": "엄마가 첫 판에 이기고 두 번째 판부터 첫찌가 이긴 전개가 재밌었어요. 눈길 코스까지 달린 것도 인상적이었어요.",
-          "verified": "등록 확인(구체 시각 기록 없음)",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-07",
-          "time": null,
-          "time_recovered": false,
-          "author_nickname": "미확인",
           "author_blog_id": "wonkook777",
           "post_title": "성남 감자탕",
           "post_url": null,
@@ -295,21 +280,6 @@
           "comment": "치즈가득 폭탄계란찜이랑 수제소세지까지 고깃집 사이드가 이렇게 알차다니 대단하네요.",
           "verified": "등록 확인 후 2026-12-09 09:53:11 삭제(동일인 1일 2건 위반)",
           "deleted_at": "2026-12-09 09:53:11"
-        },
-        {
-          "date": "2026-12-07",
-          "time": null,
-          "time_recovered": false,
-          "author_nickname": "미확인",
-          "author_blog_id": "soslth",
-          "post_title": "미모메모 칫솔",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "생활용품",
-          "comment": "욕실 걸이에 색별로 구분해두신 거 실용적이에요. 사랑니 쪽도 헛돌지 않는 칫솔 좋네요~",
-          "verified": "등록 확인(구체 시각 기록 없음)",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
         },
         {
           "date": "2026-12-07",
@@ -467,51 +437,6 @@
         },
         {
           "date": "2026-12-07",
-          "time": "14:55",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "rjsrkdfosem2022",
-          "post_title": "루체메디 MSM 후기",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "영양제",
-          "comment": "500mg 정제 크기가 편해 보이네요, 120정 구성도 좋네요.",
-          "verified": "댓글 목록에서 '혜담' 이름 확인",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-07",
-          "time": "14:57",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "go2hee",
-          "post_title": "철팬과 무쇠솥의 세척방법",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "살림",
-          "comment": "뜨거운 물이랑 철수세미로 뽀득해지네요, 무쇠솥 관리 팁 고마워요.",
-          "verified": "댓글 목록에서 '혜담' 이름 확인",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-07",
-          "time": null,
-          "time_recovered": false,
-          "author_nickname": "미확인",
-          "author_blog_id": "ddeajji",
-          "post_title": "홍대 반지공방",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "체험",
-          "comment": "탄생석 박는 의미가 참 남다르게 느껴지네요",
-          "verified": "등록 확인(구체 시각 기록 없음)",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-07",
           "time": null,
           "time_recovered": false,
           "author_nickname": "미확인",
@@ -543,21 +468,6 @@
           "time": null,
           "time_recovered": false,
           "author_nickname": "미확인",
-          "author_blog_id": "mukbangjoong",
-          "post_title": "광주 상무지구 왁싱",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "왁싱",
-          "comment": "쿨링 관리까지 포함된 구성이 마음에 들어요",
-          "verified": "등록 확인(구체 시각 기록 없음)",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-07",
-          "time": null,
-          "time_recovered": false,
-          "author_nickname": "미확인",
           "author_blog_id": "sarycom24",
           "post_title": "영덕 과메기",
           "post_url": null,
@@ -566,21 +476,6 @@
           "comment": "쪽파와 마늘 초장 조합이 먼저 떠올랐어요",
           "verified": "등록 확인(구체 시각 기록 없음)",
           "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)"
-        },
-        {
-          "date": "2026-12-07",
-          "time": "15:26",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "hyuny_yam",
-          "post_title": "휴대용 치실 후기",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "생활용품",
-          "comment": "휴대용 2줄형 치실 뒤 끝 이쑤시개 기능이 실용적이네요. 라임민트 향도 식사 후 쓰기 좋겠어요.",
-          "verified": "댓글 목록에서 '혜담' 이름 확인",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
         },
         {
           "date": "2026-12-07",
@@ -595,21 +490,6 @@
           "comment": "하라보라 카페 사진이 동화 같아서 힐링되네요 😊",
           "verified": "등록 확인(구체 시각 기록 없음)",
           "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)"
-        },
-        {
-          "date": "2026-12-07",
-          "time": "15:35",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "velune2",
-          "post_title": "겨울철 난방비 절약",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "살림",
-          "comment": "외출모드 보다 커튼이 중요하다는 점 공감해요 ☺️",
-          "verified": "댓글 목록에서 '혜담' 이름 확인",
-          "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)",
-          "violation": "주제 위반"
         },
         {
           "date": "2026-12-07",
@@ -640,7 +520,56 @@
           "post_url_missing_reason": "등록 당시 글 주소를 기록하지 않아 복원 불가(네이버 관리자 댓글 목록은 내 블로그 글만 노출)"
         }
       ],
-      "skipped": [],
+      "skipped": [
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "haehaedays",
+          "post_title": "분당 서킷스토리",
+          "reason": "주제 제외(실내 레저) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "soslth",
+          "post_title": "미모메모 칫솔",
+          "reason": "주제 제외(생활용품) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "rjsrkdfosem2022",
+          "post_title": "루체메디 MSM 후기",
+          "reason": "주제 제외(영양제) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "go2hee",
+          "post_title": "철팬과 무쇠솥의 세척방법",
+          "reason": "주제 제외(살림) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "ddeajji",
+          "post_title": "홍대 반지공방",
+          "reason": "주제 제외(체험) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "mukbangjoong",
+          "post_title": "광주 상무지구 왁싱",
+          "reason": "주제 제외(왁싱) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "hyuny_yam",
+          "post_title": "휴대용 치실 후기",
+          "reason": "주제 제외(생활용품) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-07",
+          "author_blog_id": "velune2",
+          "post_title": "겨울철 난방비 절약",
+          "reason": "주제 제외(살림) — 맛집·여행 아님"
+        }
+      ],
       "remaining_candidates": [],
       "violations": [
         {
@@ -714,11 +643,11 @@
       "interval_note": "12-07은 등록 간격을 초 단위로 기록하지 않음. 일부 시각만 복구됨.",
       "time_note": "12-07 등록 시각은 당시 기록에 남은 일부만 복구(time_recovered). 나머지는 null.",
       "style_note": "12-07은 말투 학습 지시(12-09 §14) 이전 작성분이라 문구가 AI 요약체 틀에 가깝습니다.",
-      "completedCount_note": "검증된 등록 건수. 원 등록 30건 중 wonkook777 중복 1건을 삭제해 실유효 29건(고유 인원 29명)."
+      "completedCount_note": "검증된 등록 건수. 원 등록 30건 중 wonkook777 중복 1건을 삭제해 실유효 29건(고유 인원 29명). | items는 맛집·여행 건만 유지(22건), 주제 위반 8건은 skipped로 이동."
     },
     "2026-12-08": {
       "attemptedCount": 33,
-      "completedCount": 28,
+      "completedCount": 23,
       "items": [
         {
           "date": "2026-12-08",
@@ -771,20 +700,6 @@
           "topic_detail": "식당",
           "comment": "장칼국수보다 맑은칼국수가 더 맛있었다니 반전이네요~ 멸치 육수에 어묵 꼬치까지 들어간 국물 시원해 보이네요",
           "verified": "댓글 6→7, 새로고침 후 '혜담' 확인"
-        },
-        {
-          "date": "2026-12-08",
-          "time": "12:51",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "rh9ak9dnj",
-          "post_title": "사가정역 메가약국 영업시간·주차",
-          "post_url": "https://blog.naver.com/rh9ak9dnj/224507898327",
-          "topic": null,
-          "topic_detail": "일상·생활정보",
-          "comment": "지하까지 있는 약국이라니 규모가 꽤 크네요. 매대 번호표 덕분에 찾는 약 고르기 쉬울 것 같아요.",
-          "verified": "댓글 0→1, 새로고침 후 '혜담' 확인(총 2개)",
-          "violation": "주제 위반"
         },
         {
           "date": "2026-12-08",
@@ -880,20 +795,6 @@
         },
         {
           "date": "2026-12-08",
-          "time": "13:39",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "gywls3873",
-          "post_title": "대학로 연극 오! 나의 귀신님",
-          "post_url": "https://blog.naver.com/gywls3873/224507899557",
-          "topic": null,
-          "topic_detail": "문화·공연",
-          "comment": "좌석이 선착순이라 일찍 가면 좋은 자리 고를 수 있네요. 다음에 가면 여유 있게 도착해 봐야겠어요.",
-          "verified": "댓글 1→2, 새로고침 후 확인",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-08",
           "time": "13:42",
           "time_recovered": true,
           "author_nickname": "미확인",
@@ -963,21 +864,6 @@
         },
         {
           "date": "2026-12-08",
-          "time": "13:55",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "lsch3205",
-          "post_title": "(제목 미보존)",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "미확인",
-          "comment": null,
-          "verified": false,
-          "post_url_missing_reason": "등록 당시 글 주소 미기록 — 복원 불가",
-          "note": "대상 명단에는 있으나 댓글 원문·확인 기록이 없음. 재확인 필요"
-        },
-        {
-          "date": "2026-12-08",
           "time": "13:58",
           "time_recovered": true,
           "author_nickname": "미확인",
@@ -1043,34 +929,6 @@
         },
         {
           "date": "2026-12-08",
-          "time": "14:32",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "geukaseyo",
-          "post_title": "루이비통 비저너리 저니 서울",
-          "post_url": "https://blog.naver.com/geukaseyo/224507496331",
-          "topic": null,
-          "topic_detail": "전시",
-          "comment": "가방 내구성 테스트하느 기계가 열었다 닫았다 하는 거 신기하네요. 피크닉 트렁크부터 캠핑 의자까지 루이비통으로 꾸몄다니 캠핑러로서는 안 지나칠 만했겠어요.",
-          "verified": "댓글 4→5, 새로고침 유지",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-08",
-          "time": "14:34",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "guswjd2266",
-          "post_title": "송도 플로우서울 마사지",
-          "post_url": "https://blog.naver.com/guswjd2266/224507306060",
-          "topic": null,
-          "topic_detail": "뷰티·웰니스",
-          "comment": "마사지 전에 족욕이랑 티타임까지 있더라구요. 아로마 오일 시향도 골라가며 받으셨다니 다음엔 아로마로 받아보고 싶어지네요.",
-          "verified": "'혜담' 확인",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-08",
           "time": "14:38",
           "time_recovered": true,
           "author_nickname": "미확인",
@@ -1094,37 +952,6 @@
           "topic_detail": "식당",
           "comment": "소 사이즈인데 두 겹으로 쌓였다니 양이 진짜 혜자네요. 단새우 서비스까지 챙겨주시다니 이 구성으로 꼭 가보고 싶어요.",
           "verified": "댓글 28→29, 새로고침 후에도 유지"
-        },
-        {
-          "date": "2026-12-08",
-          "time": "14:46",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "kbr6052",
-          "post_title": "초등 남아 원서추천 dragon tales",
-          "post_url": null,
-          "topic": null,
-          "topic_detail": "도서",
-          "comment": "눈물까지 흘리며 웃으면서 읽었다는 게 진짜 재밌는 책인가 봐요. 하루 한권씩 5일 만에 다 읽은 거 완전 대단해요.",
-          "verified": "댓글 0→1, 새로고침 후 확인",
-          "post_url_missing_reason": "등록 당시 글 주소 미기록 — 복원 불가",
-          "violation": "주제 위반"
-        },
-        {
-          "date": "2026-12-08",
-          "time": "14:50",
-          "time_recovered": true,
-          "author_nickname": "미확인",
-          "author_blog_id": "mollang124",
-          "post_title": "퍼펙트 리딩 신간리뷰",
-          "post_url": "https://blog.naver.com/mollang124/224508509128",
-          "topic": null,
-          "topic_detail": "도서",
-          "comment": "책을 덮고 자기 말로 설명해보는 검증 단계는 진짜 당장 해보고 싶은 연습법이에요. 사설 읽고 핵심을 한 문장으로 정리하는 거 따라 해볼래요.",
-          "verified": "댓글 8→9, 새로고침 후 확인",
-          "edited_at": "14:52",
-          "edit_note": "첫 단어에 태국어가 잘못 들어가 그 댓글만 수정함",
-          "violation": "주제 위반"
         }
       ],
       "skipped": [
@@ -1145,6 +972,48 @@
           "author_blog_id": "moonmina91",
           "post_title": "광안리 벤베커",
           "reason": "등록 시도 후 댓글 목록 미반영(재등록 금지)"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "rh9ak9dnj",
+          "post_title": "사가정역 메가약국 영업시간·주차",
+          "reason": "주제 제외(일상·생활정보) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "gywls3873",
+          "post_title": "대학로 연극 오! 나의 귀신님",
+          "reason": "주제 제외(문화·공연) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "lsch3205",
+          "post_title": "(제목 미보존)",
+          "reason": "주제 제외(미확인) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "geukaseyo",
+          "post_title": "루이비통 비저너리 저니 서울",
+          "reason": "주제 제외(전시) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "guswjd2266",
+          "post_title": "송도 플로우서울 마사지",
+          "reason": "주제 제외(뷰티·웰니스) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "kbr6052",
+          "post_title": "초등 남아 원서추천 dragon tales",
+          "reason": "주제 제외(도서) — 맛집·여행 아님"
+        },
+        {
+          "date": "2026-12-08",
+          "author_blog_id": "mollang124",
+          "post_title": "퍼펙트 리딩 신간리뷰",
+          "reason": "주제 제외(도서) — 맛집·여행 아님"
         }
       ],
       "remaining_candidates": [
@@ -1222,7 +1091,7 @@
       ],
       "removed_duplicates": [],
       "interval_note": "12-08은 HH:MM 단위만 기록되어 초 단위 간격 검증 불가. 화면상 간격은 2~14분.",
-      "completedCount_note": "검증 근거가 확실한 건수 28. lineofsun(원문·주소 없음)·lsch3205(기록 없음) 2건 제외. attemptedCount 33 = 30건 등록 + 실패 3건.",
+      "completedCount_note": "검증 근거가 확실한 건수 28. lineofsun(원문·주소 없음)·lsch3205(기록 없음) 2건 제외. attemptedCount 33 = 30건 등록 + 실패 3건. | items는 맛집·여행 건만 유지(23건), 주제 위반 7건은 skipped로 이동.",
       "style_note": "12-08은 §14 말투 학습 지시(12-09) 이전 작성분."
     },
     "2026-12-09": {
@@ -1749,7 +1618,7 @@
       ],
       "removed_duplicates": [],
       "interval_note": "등록 간격 최소 70초·최대 249초. 115초 미달 2건은 violations 참조.",
-      "completedCount_note": "30건 등록, 고유 계정 29명(episodei05 2건). havanahavana 용산역 1건 실패.",
+      "completedCount_note": "30건 등록, 고유 계정 29명(episodei05 2건). havanahavana 용산역 1건 실패. | items는 맛집·여행 건만 유지(30건), 주제 위반 0건은 skipped로 이동.",
       "style_note": "§14 말투 학습 지시를 작업 중반에 확인해 작성 전 학습 단계를 건너뜀 — 요약체·'~겠어요' 틀 반복이 남아 있음. 다음 실행부터 사장님 최근 글·댓글을 먼저 읽고 작성."
     }
   }
