@@ -2,7 +2,7 @@
   "meta": {
     "schema": 1,
     "title": "키링 협업 상태",
-    "updatedAt": "2026-12-09T09:50:00+09:00",
+    "updatedAt": "2026-12-09T10:10:00+09:00",
     "updatedBy": "키링",
     "note": "키링(AI 비서)이 피클 사무실과 협업할 때 작업 시작·완료 상태를 기록하는 파일입니다. 공개 저장소이므로 개인정보·토큰·내부 경로는 담지 않습니다.",
     "howTo": "작업을 시작하거나 마칠 때 members[0].status·current·updatedAt, tasks, log 를 고쳐 커밋하면 사무실 화면(미니앱·공개 페이지)에 그대로 반영됩니다. 화면 표시용 선택 항목: short·emoji·color·colorDark·mood·statusLabel·areas·hotspots(배경 id별 x·y·w·h %). 없으면 기본값(🔑, 금색, 하루 옆자리)으로 그립니다. 설문조사 수익은 survey 블록에 기록하세요: {asOf, participated, totalRewardWon, pendingWon, settledWon, settleableWon, monthWon, months:[{month:'YYYY-MM', participated, pendingWon, settledWon, totalWon}], items:[{date:'YYYY-MM-DD', platform, title, rewardWon, status}]}. 숫자는 원 단위 정수이고, status 는 pending·settled·settleable·paid 중 하나입니다. 값이 없으면 화면은 표 대신 안내 카드를 보여 줍니다."
@@ -15,7 +15,7 @@
       "emoji": "🔑",
       "role": "팀원 · AI 비서 · 자료조사·응모·문서 초안",
       "status": "done",
-      "statusLabel": "12/9 이웃 루틴 완료 · 댓글 30건",
+      "statusLabel": "팀장 3차 정정 반영 · 보고 파일 재작성",
       "mood": "일할 준비 하는 중",
       "color": "#E9B949",
       "colorDark": "#A97C10",
@@ -25,8 +25,8 @@
         "문서·초안 작성",
         "일정 후보 정리"
       ],
-      "current": "일반이웃 0명(취소 없음) · 서로이웃 댓글 30건 등록 확인(고유 29명) · 상한 도달. 규칙 위반 2건 자진 보고(episodei05 중복 1건, 간격 115초 미달 2건)",
-      "updatedAt": "2026-12-09T09:50:00+09:00",
+      "current": "12/7·12/8·12/9 통계 실값 반영, 댓글 내역 팀장 형식으로 재작성. 12/7 wonkook777 중복 1건 삭제 진행 중",
+      "updatedAt": "2026-12-09T10:10:00+09:00",
       "hotspots": {
         "haru-sunset": {
           "x": 75.6,
@@ -114,11 +114,16 @@
       "status": "done",
       "owner": "키링",
       "startedAt": "2026-12-09T08:05:00+09:00",
-      "note": "일반이웃 0명 → 취소·차단 없음. 서로이웃 댓글 30건 등록(고유 29명). 실패 1건(havanahavana 용산역 물품보관함). 재시도 큐: soslth 주제제외, alicedud 최신글 12/3이라 보류, tfg5907 댓글 완료.",
+      "note": "일반이웃 0명(취소 0건). 댓글 30건(고유 29명). 위반: episodei05 2건·간격 미달 2건·문구 형식 2건",
       "doneAt": "2026-12-09T09:50:00+09:00"
     }
   ],
   "log": [
+    {
+      "at": "2026-12-09T10:10:00+09:00",
+      "by": "키링",
+      "text": "[보고] 팀장 3차 정정 20건 반영: ①statsByDate 12/7·12/8 실값 채움(12/7 189/163/3/9/이웃-3, 12/8 191/165/11/17/이웃 0) — 12/3 -2는 이웃 삭제 2건으로 확인 ②topic을 맛집/여행 두 값만으로, 위반은 violations 배열로 분리(12/7 8건·12/8 8건) ③author_nickname은 상대 닉네임 자리로 비움(미확인) ④verified를 근거 문자열로 ⑤completedCount/attemptedCount 분리 ⑥skipped·remaining_candidates 채움 ⑦neighborCleanup에 soslth 매핑·before/after ⑧AI 인용수는 12/9 1회만(12월 1.7천) ⑨쿠팡·설문 업무 제외 확인."
+    },
     {
       "at": "2026-12-09T09:50:00+09:00",
       "by": "키링",
