@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261210180717">
+<meta name="build" content="20261210183229">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -459,6 +459,8 @@
 
   /* ---------- 반응형 ---------- */
   @media (max-width:760px){
+    /* 탭 바를 화면 위에 붙박이로 두어, 긴 목록을 보다가도 언제든 바로 탭을 바꿀 수 있게 한다(12/10) */
+    .tabbar{position:sticky;top:0;z-index:40}
     .top-right .upd{display:inline;font-size:10.5px}
     .mc-body{grid-template-columns:minmax(0,1fr)}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -581,7 +583,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261210180717";
+const BUILD = "20261210183229";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -919,7 +921,15 @@ function renderMemberCard() {
 }
 
 /* ---------- 탭 ---------- */
-const TABS = [["rev", "💰", "수익"], ["plan", "🕘", "운영 시간표"], ["blog", "📈", "블로그"], ["routine", "🗓️", "루틴"], ["bg", "🎨", "배경"]];
+// 2026-12-10: `받은 자료`를 탭 맨앞으로 올리고, `운영 시간표`와 `루틴`은 같은 목록이라 한 탭으로 합쳤다.
+const TABS = [["rev", "💰", "수익"], ["dock", "🤝", "받은 자료"], ["plan", "🕘", "시간표·루틴"], ["blog", "📈", "블로그"], ["bg", "🎨", "배경"]];
+const TAB_TIP = {
+  rev: "수익 · 애드포스트/OGQ/쿠팡",
+  dock: "받은 자료 · 누르면 이 자리에서 바로 열립니다",
+  plan: "운영 시간표 · 루틴 (한 목록으로 통합)",
+  blog: "블로그 · 통계와 서로이웃 소통",
+  bg: "배경 · 사무실 꾸미기"
+};
 
 function captureAccordions() {
   $$("[data-acc][aria-expanded=\"true\"]").forEach((b) => openAcc.add(b.getAttribute("aria-controls")));
@@ -929,7 +939,7 @@ function buildTabs() {
   if (bar.dataset.built === "1") return;
   bar.innerHTML = TABS.map((t) =>
     '<button type="button" role="tab" id="tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="false"' +
-      ' aria-controls="panel" tabindex="-1">' +
+      ' aria-controls="panel" tabindex="-1" title="' + esc(TAB_TIP[t[0]] || t[2]) + '">' +
       '<span class="em" aria-hidden="true">' + t[1] + "</span>" + t[2] + "</button>"
   ).join("");
   bar.dataset.built = "1";
@@ -1263,13 +1273,13 @@ function panelPlan() {
   const dEnd = Math.max(0, daysInMonth - k.getUTCDate());
   const next = daily.find((d) => d.mins > nowMin);
   const nextTxt = next ? "오늘 " + next.label : (daily.length ? "내일 " + daily[0].label : "-");
-  const head = '<div class="phead"><h2>🕘 운영 시간표</h2>' +
-    "<p>사무실이 도는 시간표입니다. 날짜가 있는 개인 일정은 공개 페이지에 담지 않고, 매일 도는 작업과 이번 달 마감만 시간순으로 봅니다.</p></div>";
+  const head = '<div class="phead"><h2>🕘 운영 시간표 · 루틴</h2>' +
+    "<p>매일 도는 작업과 루틴을 한 목록으로 합쳤습니다. 같은 항목을 두 탭에서 두 번 보지 않고, 시간순으로 한 번만 봅니다.</p></div>";
   const stats = '<div class="stats">' +
     '<div class="stat"><span>매일 운영</span><b>' + daily.length + "개</b></div>" +
     '<div class="stat"><span>다음 자동 실행</span><b style="font-size:14.5px">' + esc(nextTxt) + "</b></div>" +
     '<div class="stat"><span>월말 결산</span><b>D-' + dEnd + "</b></div>" +
-    '<div class="stat"><span>새 화면 확인</span><b>3분</b></div></div>';
+    '<div class="stat"><span>등록 루틴</span><b>' + routines.length + "개</b></div></div>";
   const rowsDaily = daily.map((d, i) => {
     const done = nowMin >= d.mins;
     return rowHTML({
@@ -1292,16 +1302,70 @@ function panelPlan() {
     '<div class="ghead">오늘 운영 일정 <span class="cnt">' + daily.length + "개</span></div>" +
     (rowsDaily || '<p class="empty">등록된 일정이 없습니다.</p>') +
     (other.length ? '<div class="ghead">그 밖의 루틴 <span class="cnt">' + other.length + "</span></div>" + rowsOther : "") +
-    '<p class="row-note" style="margin-top:12px">시간은 한국 시간 기준입니다. 개인 일정과 받은 자료는 공개 페이지에 담지 않습니다. 수익·블로그 숫자는 💰 수익 탭에만 모았습니다.</p>';
+    '<p class="row-note" style="margin-top:12px">운영 시간표와 루틴은 12월 10일에 한 탭으로 합쳤습니다. 시간은 한국 시간 기준이고, 날짜가 있는 개인 일정과 받은 자료 원문은 공개 페이지에 담지 않습니다. 수익·블로그 숫자는 💰 수익 탭에만 모았습니다.</p>';
+}
+
+/* ---------- 받은 자료 (누르면 이 자리에서 바로) ---------- */
+function dayLabel(d) {
+  const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(d || "");
+  const wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  return m[2] + "." + m[3] + " (" + wd + ")";
+}
+function panelDock() {
+  const d = (DATA && DATA.dock) || {};
+  const hl = (((DATA || {}).meta || {}).highlights || []).filter((h) => h && h.tab === "dock")[0] || {};
+  const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+  const items = d.items != null ? n(d.items) : n(String(hl.value || "").replace(/[^\d]/g, ""));
+  const days = n(d.days);
+  const files = n(d.files);
+  const latest = String(d.latest || "");
+  const earliest = String(d.earliest || "");
+  const kinds = Array.isArray(d.kinds) ? d.kinds : [];
+  const recent = Array.isArray(d.recent) ? d.recent : [];
+  const mini = String(d.miniApp || "pickle://mini-app?id=eb6a4f1b-c9ac-4c83-b1f2-a0b5bb0f8dc9&tab=dock");
+  const span = (earliest && latest && earliest !== latest)
+    ? dayLabel(earliest) + " ~ " + dayLabel(latest)
+    : (latest ? dayLabel(latest) : "-");
+  const head = '<div class="phead"><h2>🤝 받은 자료</h2>' +
+    "<p>매일 보내온 청약·축제·주거 자료를 받은 날짜별로 모았습니다. 아래 날짜를 누르면 이 자리에서 바로 펼쳐지고, 다른 페이지로 넘어가지 않습니다.</p></div>";
+  const stats = '<div class="stats">' +
+    '<div class="stat"><span>받은 자료</span><b>' + num(items) + "</b></div>" +
+    '<div class="stat"><span>받은 날</span><b>' + num(days) + "일</b></div>" +
+    '<div class="stat"><span>최근 수신</span><b style="font-size:13.5px">' + esc(latest ? dayLabel(latest) : "-") + "</b></div>" +
+    '<div class="stat"><span>첨부 파일</span><b>' + num(files) + "</b></div></div>";
+  const chips = kinds.length
+    ? '<div class="legend">' + kinds.map((k) => "<span>" + esc(k.k || "자료") + ' <b>' + num(k.n) + "</b></span>").join("") + "</div>"
+    : "";
+  const rows = recent.map((r, i) => {
+    const ks = Array.isArray(r.k) ? r.k : [];
+    const cls = ks.join(" ").indexOf("청약") >= 0 ? "#7cc4de" : "#d9b06a";
+    return rowHTML({
+      id: "dk-" + i, color: cls,
+      title: esc(dayLabel(r.d)),
+      meta: '<span class="pill run">' + esc(ks.join(" · ") || "자료") + '</span><b class="val">' + num(r.n) + "건</b>",
+      body: '<p class="row-d">이 날 받은 자료 ' + num(r.n) + "건" + (n(r.f) ? " · 첨부 " + num(r.f) + "개" : "") + "</p>" +
+        '<p class="row-note">본문과 첨부 원문은 사무실 앱의 🤝 받은 자료 탭에서 봅니다.</p>'
+    });
+  }).join("");
+  const more = (days > recent.length)
+    ? '<p class="row-note">최근 ' + recent.length + "일만 펼쳐 둡니다. 그 이전 " + (days - recent.length) + "일은 사무실 앱에서 볼 수 있어요.</p>"
+    : "";
+  return head + stats + chips +
+    '<div class="ghead">받은 날짜 <span class="cnt">' + num(items) + "건 · " + esc(span) + "</span></div>" +
+    (rows || '<p class="empty">아직 받은 자료가 없습니다.</p>') + more +
+    '<p style="margin-top:12px"><a class="doc" href="' + esc(mini) + '">🤝 사무실 앱에서 받은 자료 열기</a></p>' +
+    '<p class="row-note" style="margin-top:12px">' + esc(d.note || "받은 자료 원문은 공개 페이지에 올리지 않고 사무실 앱에서만 봅니다.") + "</p>";
 }
 
 function panelHTML() {
   if (!DATA) return '<p class="empty">자료를 불러오는 중입니다.</p>';
   if (S.tab === "rev") return panelRev();
+  if (S.tab === "dock") return panelDock();
   if (S.tab === "plan") return panelPlan();
   if (S.tab === "blog") return panelBlog();
-  if (S.tab === "routine") return panelRoutine();
-  return panelBg();
+  if (S.tab === "bg") return panelBg();
+  return panelRev();
 }
 
 /* ---------- 기준 · 푸터 ---------- */
@@ -1337,8 +1401,8 @@ function footerHTML() {
   const L = (DATA && DATA.links) || {};
   const docs = Object.keys(L).map((k) => '<a class="doc" href="' + esc(L[k].url) + '" target="_blank" rel="noopener">🔗' + esc(L[k].label || k) + "</a>").join("");
   const meta = (DATA && DATA.meta) || {};
-  // 받은 자료(청약 리포트)는 공개 페이지에 담지 않는다 — 미니앱에서 열도록 바로가기만 둔다.
-  const mini = '<a class="doc" href="pickle://mini-app?id=eb6a4f1b-c9ac-4c83-b1f2-a0b5bb0f8dc9">🤝 받은 자료 · 미니앱 열기</a>';
+  // 받은 자료 원문은 공개 페이지에 담지 않는다 — 사무실 앱(미니앱)의 🤝 받은 자료 탭으로 바로 열리게 한다.
+  const mini = '<a class="doc" href="pickle://mini-app?id=eb6a4f1b-c9ac-4c83-b1f2-a0b5bb0f8dc9&tab=dock">🤝 받은 자료 · 사무실 앱에서 열기</a>';
   return '<div class="docs">' + docs + mini + "</div>" +
     "<div><b>" + esc(meta.officeTitle || "혜담의 피클 사무실") + "</b> · " + esc(meta.officeSubtitle || "") + "</div>" +
     "<div>공개 GitHub Pages · 검색에는 노출되지 않게 설정(noindex) · 개인정보 없이 수치와 닉네임만 담았습니다.</div>";
@@ -1371,15 +1435,24 @@ function renderAll() {
 }
 
 /* ---------- 이벤트 ---------- */
+function alignTabs(force) {
+  // 탭 바와 그 아래 화면이 한눈에 들어오게 맞춘다. 애니메이션 없이 그 자리에서(jump) 움직인다 —
+  // 부드러운 스크롤은 화면이 멀리서 날아오는 것처럼 보여 '다른 페이지로 넘어간 것' 같다는 지적이 있었다(12/10).
+  const sec = $(".tabsbar");
+  if (!sec) return;
+  const y = Math.max(0, window.scrollY + sec.getBoundingClientRect().top - 6);
+  // 섹션 머리(탭 바 자리)가 화면 위로 지나갔을 때만 되돌아온다 — 목록을 읽던 중에도 탭을 바꾸면 맨 위부터 보인다.
+  if (!force && y >= window.scrollY - 2) return;
+  if (Math.abs(y - window.scrollY) < 3) return;
+  window.scrollTo({ top: y, behavior: "auto" });
+}
 function openTab(name, scroll) {
+  if (name === "routine") name = "plan"; // 12/10 운영 시간표와 합치기 전 이름
   const ok = TABS.some((t) => t[0] === name);
   S.tab = ok ? name : "rev";
   renderTabs();
-  if (!ok) toast("이 화면에는 그 탭이 없어 수익으로 이동했어요 — 받은 자료는 미니앱에만 있어요");
-  if (scroll) {
-    const bar = $(".tabsbar");
-    if (bar) window.scrollTo({ top: Math.max(0, window.scrollY + bar.getBoundingClientRect().top - 8), behavior: "smooth" });
-  }
+  if (!ok) toast("이 화면에는 그 탭이 없어 수익으로 이동했어요");
+  alignTabs(!!scroll);
 }
 function setBg(id) {
   if (!bgById(id)) return;
