@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261210183229">
+<meta name="build" content="20261210183351">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -583,7 +583,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261210183229";
+const BUILD = "20261210183351";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -1444,7 +1444,8 @@ function alignTabs(force) {
   // 섹션 머리(탭 바 자리)가 화면 위로 지나갔을 때만 되돌아온다 — 목록을 읽던 중에도 탭을 바꾸면 맨 위부터 보인다.
   if (!force && y >= window.scrollY - 2) return;
   if (Math.abs(y - window.scrollY) < 3) return;
-  window.scrollTo({ top: y, behavior: "auto" });
+  // 'instant' 여야 한다: 이 페이지는 html{scroll-behavior:smooth} 라서 auto 는 부드러운 스크롤이 된다.
+  window.scrollTo({ top: y, behavior: "instant" });
 }
 function openTab(name, scroll) {
   if (name === "routine") name = "plan"; // 12/10 운영 시간표와 합치기 전 이름
