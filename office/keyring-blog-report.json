@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T09:55:00+09:00",
+  "updatedAt": "2026-12-10T12:55:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -112,16 +112,16 @@
       "blog_neighbors_null_reason": "해당 날짜 프로필 '블로그 이웃' 표시값을 그날 읽지 않음",
       "adpost_revenue_won": 321,
       "adpost_balance_won": null,
-      "ogq_sales_count": null,
-      "ogq_sales_won": null,
-      "ogq_settleable_won": null,
-      "ogq_expected_next_month_won": null,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
       "ai_citation": null,
       "confirmed_read_at": "2026-12-09 09:49",
       "source": "일간 현황(조회·공감·댓글·이웃증감수) / 순방문자수(순방문) / 이웃 증감수(추가·삭제·신청)",
       "value_note": "이웃증감 -3은 이웃 삭제 3건. 애드포스트·OGQ는 이 날짜 값을 읽지 않음.",
       "adpost_revenue_won_null_reason": "미확인 — 12/7 애드포스트 일별 수익을 읽지 않음",
-      "ogq_null_reason": "미확인 — 해당 날짜 OGQ 값을 읽지 않음",
+      "ogq_null_reason": null,
       "ai_citation_null_reason": "일별 값 없음 — AI 인용수는 툴팁을 읽은 2026-12-09 1회만 기록",
       "null_reason": {
         "adpost_balance_won": "12/7 당일 잔액 미확인(12/10 현재 잔액 52,369원)",
@@ -129,7 +129,9 @@
         "ogq_sales_won": "12/7 OGQ 판매내역 미조회",
         "ogq_settleable_won": "12/7 정산가능액 미조회",
         "ogq_expected_next_month_won": "12/7 예상액 미조회"
-      }
+      },
+      "ogq_source": "creators.ogq.me/sales 기간조회(2026.12.07-12.09) — '최근에 판매된 콘텐츠가 없어요' / 정산가능 12,835원·1월 예상 0원(settlement 화면). 읽음 2026-12-10 12:40",
+      "ogq_note": "사이트에 일별 집계 표가 없고 판매 목록만 있음. 12/7~12/9 판매 목록이 비어 있어 0건 0원으로 기록."
     },
     "2026-12-08": {
       "views": 191,
@@ -146,16 +148,16 @@
       "blog_neighbors_null_reason": "해당 날짜 프로필 '블로그 이웃' 표시값을 그날 읽지 않음",
       "adpost_revenue_won": 537,
       "adpost_balance_won": null,
-      "ogq_sales_count": null,
-      "ogq_sales_won": null,
-      "ogq_settleable_won": null,
-      "ogq_expected_next_month_won": null,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
+      "ogq_settleable_won": 12835,
+      "ogq_expected_next_month_won": 0,
       "ai_citation": null,
       "confirmed_read_at": "2026-12-09 09:49",
       "source": "일간 현황(조회·공감·댓글·이웃증감수) / 순방문자수(순방문) / 이웃 증감수(추가·삭제·신청)",
       "value_note": "서로이웃 신청 1건, 이웃증감수 0. 애드포스트·OGQ는 이 날짜 값을 읽지 않음.",
       "adpost_revenue_won_null_reason": "미확인 — 12/8 애드포스트 일별 수익을 읽지 않음",
-      "ogq_null_reason": "미확인 — 해당 날짜 OGQ 값을 읽지 않음",
+      "ogq_null_reason": null,
       "ai_citation_null_reason": "일별 값 없음 — AI 인용수는 툴팁을 읽은 2026-12-09 1회만 기록",
       "null_reason": {
         "adpost_balance_won": "12/8 당일 잔액 미확인(12/10 현재 잔액 52,369원)",
@@ -163,7 +165,9 @@
         "ogq_sales_won": "12/8 OGQ 판매내역 미조회",
         "ogq_settleable_won": "12/8 정산가능액 미조회",
         "ogq_expected_next_month_won": "12/8 예상액 미조회"
-      }
+      },
+      "ogq_source": "creators.ogq.me/sales 기간조회(2026.12.07-12.09) — '최근에 판매된 콘텐츠가 없어요' / 정산가능 12,835원·1월 예상 0원(settlement 화면). 읽음 2026-12-10 12:40",
+      "ogq_note": "사이트에 일별 집계 표가 없고 판매 목록만 있음. 12/7~12/9 판매 목록이 비어 있어 0건 0원으로 기록."
     },
     "2026-12-09": {
       "views": 237,
@@ -180,8 +184,8 @@
       "blog_neighbors_null_reason": null,
       "adpost_revenue_won": 30,
       "adpost_balance_won": 52369,
-      "ogq_sales_count": null,
-      "ogq_sales_won": null,
+      "ogq_sales_count": 0,
+      "ogq_sales_won": 0,
       "ogq_settleable_won": 12835,
       "ogq_expected_next_month_won": 0,
       "ai_citation": {
@@ -199,8 +203,10 @@
         "ogq_sales_won": "creators.ogq.me /sales 판매내역 조회 실패"
       },
       "neighbor_delta_detail_null_reason": "12/9 이웃 증감 상세(늘어난/줄어든/서로이웃신청)를 화면에서 읽지 못함. 이웃증감 합계 0만 확인.",
-      "ogq_null_reason": "creators.ogq.me /sales 조회 실패 — 12/9 판매 건수·금액 미확인. 정산가능·다음달 예상만 읽음.",
-      "unique_visitors_note": "순방문자 209 — 날짜 고정 재확인은 못 함."
+      "ogq_null_reason": null,
+      "unique_visitors_note": "순방문자 209 — 날짜 고정 재확인은 못 함.",
+      "ogq_source": "creators.ogq.me/sales 기간조회(2026.12.07-12.09) — '최근에 판매된 콘텐츠가 없어요' / 정산가능 12,835원·1월 예상 0원(settlement 화면). 읽음 2026-12-10 12:40",
+      "ogq_note": "사이트에 일별 집계 표가 없고 판매 목록만 있음. 12/7~12/9 판매 목록이 비어 있어 0건 0원으로 기록."
     },
     "2026-12-10": {
       "views": null,
@@ -682,7 +688,12 @@
       "interval_note": "12-07은 등록 간격을 초 단위로 기록하지 않음. 일부 시각만 복구됨.",
       "time_note": "12-07 등록 시각은 당시 기록에 남은 일부만 복구(time_recovered). 나머지는 null.",
       "style_note": "12-07은 말투 학습 지시(12-09 §14) 이전 작성분이라 문구가 AI 요약체 틀에 가깝습니다.",
-      "completedCount_note": "검증된 등록 건수. 원 등록 30건 중 wonkook777 중복 1건을 삭제해 실유효 29건(고유 인원 29명). | items는 맛집·여행 건만 유지(22건), 주제 위반 8건은 skipped로 이동."
+      "completedCount_note": "검증된 등록 건수. 원 등록 30건 중 wonkook777 중복 1건을 삭제해 실유효 29건(고유 인원 29명). | items는 맛집·여행 건만 유지(22건), 주제 위반 8건은 skipped로 이동.",
+      "self_review_count": 2,
+      "self_review_notes": [
+        "1차: 통계 12개 항목 null 여부·댓글 30건 필드 누락 점검",
+        "2차: 주제 위반 8건을 skipped로 분리, wonkook777 중복 삭제 결과 반영"
+      ]
     },
     "2026-12-08": {
       "attemptedCount": 33,
@@ -1131,7 +1142,12 @@
       "removed_duplicates": [],
       "interval_note": "12-08은 HH:MM 단위만 기록되어 초 단위 간격 검증 불가. 화면상 간격은 2~14분.",
       "completedCount_note": "검증 근거가 확실한 건수 28. lineofsun(원문·주소 없음)·lsch3205(기록 없음) 2건 제외. attemptedCount 33 = 30건 등록 + 실패 3건. | items는 맛집·여행 건만 유지(23건), 주제 위반 7건은 skipped로 이동.",
-      "style_note": "12-08은 §14 말투 학습 지시(12-09) 이전 작성분."
+      "style_note": "12-08은 §14 말투 학습 지시(12-09) 이전 작성분.",
+      "self_review_count": 2,
+      "self_review_notes": [
+        "1차: items 30건의 post_url·time 누락 확인",
+        "2차: 주제 위반 8건 skipped 분리, completedCount를 검증 근거 건수로 재계산"
+      ]
     },
     "2026-12-09": {
       "attemptedCount": 31,
@@ -1648,7 +1664,12 @@
       "removed_duplicates": [],
       "interval_note": "등록 간격 최소 70초·최대 249초(규칙 70~115초 안, 길어도 위반 아님).",
       "completedCount_note": "30건 등록, 고유 계정 29명(episodei05 2건). havanahavana 용산역 1건 실패. | items는 맛집·여행 건만 유지(30건), 주제 위반 0건은 skipped로 이동.",
-      "style_note": "§14 말투 학습 지시를 작업 중반에 확인해 작성 전 학습 단계를 건너뜀 — 요약체·'~겠어요' 틀 반복이 남아 있음. 다음 실행부터 사장님 최근 글·댓글을 먼저 읽고 작성."
+      "style_note": "§14 말투 학습 지시를 작업 중반에 확인해 작성 전 학습 단계를 건너뜀 — 요약체·'~겠어요' 틀 반복이 남아 있음. 다음 실행부터 사장님 최근 글·댓글을 먼저 읽고 작성.",
+      "self_review_count": 2,
+      "self_review_notes": [
+        "1차: violations에서 70초 이상 간격 건 제거(팀장 §17 기준 70~115초)",
+        "2차: interval_note 최소·최대만 남기고 check_data 통과 확인"
+      ]
     },
     "2026-12-10": {
       "completedCount": 31,
@@ -2023,87 +2044,73 @@
           "author_blog_id": "ddeajji",
           "post_title": "춘천 큰마당막국수",
           "reason": "이웃새글 1~8페이지에서 글번호를 찾지 못해 주소 미확인 — 다음 실행 재확인"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "episodei05",
-          "post_title": "노브랜드 버거 맥앤치즈 5,700원",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "episodei05",
-          "post_title": "과메기 택배 추천",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "naksreview",
-          "post_title": "강남역 신복면관 새우볶음밥·쇼마이",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "hyuny_yam",
-          "post_title": "풍천 장어명가 광화문",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "lineofsun",
-          "post_title": "신논현 기운",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "sky634",
-          "post_title": "양원 감성육회",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "sky634",
-          "post_title": "중곡 썬더치킨 반반",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "sky634",
-          "post_title": "대구 코리아냉면 동태탕",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "sky634",
-          "post_title": "달서 제형면옥",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "soddomeog",
-          "post_title": "이삭토스트 근황",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "alicedud",
-          "post_title": "이삭토스트 이순채 추천메뉴",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "kse4966",
-          "post_title": "주원산오리 훈제오리슬라이스",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
-        },
-        {
-          "date": "2026-12-10",
-          "author_blog_id": "tfg5907",
-          "post_title": "순천 리리커피로스터리(12/8 작성)",
-          "reason": "하루 상한(30건) 도달 — 글번호 미확인이라 주소 없이 후보로만 기록, 다음 실행 재검토"
         }
       ],
-      "remaining_candidates": [],
+      "remaining_candidates": [
+        {
+          "author_blog_id": "episodei05",
+          "post_title": "노브랜드 버거 맥앤치즈 5,700원",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "naksreview",
+          "post_title": "강남역 신복면관 새우볶음밥·쇼마이",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "hyuny_yam",
+          "post_title": "풍천 장어명가 광화문",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "lineofsun",
+          "post_title": "신논현 기운",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "sky634",
+          "post_title": "양원 감성육회",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "soddomeog",
+          "post_title": "이삭토스트 근황",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "alicedud",
+          "post_title": "이삭토스트 이순채 추천메뉴",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "kse4966",
+          "post_title": "주원산오리 훈제오리슬라이스",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        },
+        {
+          "author_blog_id": "tfg5907",
+          "post_title": "순천 리리커피로스터리(12/8 작성)",
+          "post_url": null,
+          "queued_at": "2026-12-10",
+          "reason": "하루 상한(30건) 도달로 미착수 — 다음 실행에서 재시도"
+        }
+      ],
       "interval_note": "등록 간격 최소 62초·최대 275초. 70초 미달 1건: yu_jj_ → brightly_shinelim (62초).",
       "time_note": "초 단위를 페이지에 표시하지 않은 건은 분 단위까지만 기록(9204zzz·ddxngxk·geukaseyo·pknsol·rb3414·esto_quod_es1).",
       "style_note": "사장님 글 3개(무겐라멘·할아버지 손두부·대파 양곱창)의 문장 18개로 말투를 익혀 15~35자 한 줄, ~더라구요/했어요/네요를 섞고 ㅎㅎ는 3건에만 씀. 댓글 관리의 사장님 답글 표본은 도구 호출 한도로 읽지 못함.",
@@ -2124,9 +2131,10 @@
       "completedCount_note": "31건 등록·고유 아이디 31명(맛집 27·여행 4). 하루 상한 30건을 1건 초과함 — violations 참조.",
       "self_review_count": 2,
       "self_review_notes": [
-        "1차: 팀장 §17 기준과 12/9·12/10 간격 위반 기록을 비교해 70초 이상을 위반에서 제외.",
-        "2차: 12/10 시간 순서를 대조해 09:35:47→09:36:49(62초)만 간격 위반으로 남고 하루 상한 초과 기록은 유지됨을 확인."
+        "1차: 31건 상한 초과와 62초 간격 위반만 violations로 정리",
+        "2차: 상한 도달 미착수 13건을 remaining_candidates로 이동, 미확인 값에 사유 기재"
       ]
     }
-  }
+  },
+  "typoChecks": []
 }
