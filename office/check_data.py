@@ -62,6 +62,10 @@ FORBIDDEN = [
 ]
 
 PRIVATE = ROOT / "check_private.json"
+WORKSPACE = ROOT.parent.parent
+STATS = WORKSPACE / "scheduled-actions/📊-혜담-블로그-통계-보고/state/daily_stats.json"
+CMT = WORKSPACE / "documents/naver_blog_comment_history.json"
+REPORT = ROOT / "keyring-blog-report.json"
 errors: list[str] = []
 warnings: list[str] = []
 
@@ -117,6 +121,124 @@ def md5(path: Path) -> str:
         for chunk in iter(lambda: fp.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _int_or_none(v):
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _load(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _profile_latest():
+    """daily_stats.profile_checks 에서 가장 최근 비로그인 프로필 관측(이웃 수)."""
+    stats = _load(STATS)
+    if not isinstance(stats, dict):
+        return None
+    last = None
+    for c in stats.get("profile_checks") or []:
+        if not isinstance(c, dict):
+            continue
+        n = _int_or_none(c.get("blog_neighbors"))
+        at = str(c.get("checked_at") or "")
+        if n is None or not re.search(r"\d{4}-\d{2}-\d{2}", at):
+            continue
+        last = {"neighbors": n, "checked_at": at}
+    return last
+
+
+def _ai_latest():
+    """keyring-blog-report.statsByDate 에서 가장 최근 AI 인용수 관측."""
+    rep = _load(REPORT)
+    if not isinstance(rep, dict):
+        return None
+    obs = []
+    for d, v in (rep.get("statsByDate") or {}).items():
+        a = v.get("ai_citation") if isinstance(v, dict) else None
+        if isinstance(a, dict) and (a.get("month") or a.get("total")):
+            obs.append((str(a.get("observed_at") or d), a))
+    if not obs:
+        return None
+    obs.sort(key=lambda x: x[0])
+    return obs[-1][1]
+
+
+def _comment_total():
+    """댓글 이력 + 키링 보고 commentsByDate 를 글 주소 기준으로 합친 건수."""
+    cmt = _load(CMT)
+    if not isinstance(cmt, dict):
+        return None
+    items = [x for x in (cmt.get("items") or []) if isinstance(x, dict)]
+    urls = {str(x.get("post_url")) for x in items if x.get("post_url")}
+    keys = {(str(x.get("date"))[:10], str(x.get("author_blog_id") or ""), str(x.get("post_title") or ""))
+            for x in items}
+    rep = _load(REPORT) or {}
+    for d, block in (rep.get("commentsByDate") or {}).items():
+        rows = block.get("items") if isinstance(block, dict) else block
+        for x in rows or []:
+            if not isinstance(x, dict) or not str(x.get("comment") or "").strip():
+                continue
+            u = str(x.get("post_url") or "").strip()
+            if u and u in urls:
+                continue
+            key = (str(x.get("date") or d)[:10], str(x.get("author_blog_id") or ""), str(x.get("post_title") or ""))
+            if key in keys:
+                continue
+            items.append(x)
+            keys.add(key)
+            if u:
+                urls.add(u)
+    return len(items)
+
+
+def check_cross(data: dict) -> None:
+    """파일 간 교차검증 — 화면 수치가 원본 관측(프로필·AI 인용수·댓글 이력)과 같은지.
+
+    3차 검수에서 1-1~1-4 같은 불일치가 '검사 통과'로 배포된 뒤 추가했습니다.
+    워크스페이스 원본이 없는 곳(키링 쪽 office-site 만 받은 경우)에서는 조용히 건너뜁니다.
+    """
+    blog = data.get("blog") or {}
+    day = blog.get("day") or {}
+    ai = blog.get("ai") or {}
+    meta = data.get("meta") or {}
+    if not STATS.exists() and not REPORT.exists() and not CMT.exists():
+        return
+
+    prof = _profile_latest()
+    if prof:
+        if day.get("neighbors") != prof["neighbors"]:
+            errors.append(
+                f"data.json: 블로그 이웃({day.get('neighbors')})이 최신 공개 프로필 관측({prof['neighbors']}명 · {prof['checked_at']})과 다릅니다"
+                " — sync 를 다시 돌려 주세요")
+        at = day.get("neighborCheckedAt")
+        if not at:
+            errors.append("data.json: blog.day.neighborCheckedAt (이웃 수를 확인한 시각)이 비었습니다")
+
+    obs = _ai_latest()
+    if obs:
+        if str(ai.get("month")) != str(obs.get("month")):
+            errors.append(f"data.json: AI 인용수 월({ai.get('month')})이 최신 관측({obs.get('month')} · {obs.get('observed_at')})과 다릅니다")
+        if str(ai.get("cumulative")) != str(obs.get("total")):
+            errors.append(f"data.json: AI 인용수 누적({ai.get('cumulative')})이 최신 관측({obs.get('total')})과 다릅니다")
+        if not str(ai.get("observedAt", "")).strip():
+            errors.append("data.json: blog.ai.observedAt (관측 시각)이 비었습니다")
+
+    total = _comment_total()
+    if total is not None and meta.get("commentTotal") != total:
+        errors.append(
+            f"data.json: 서로이웃 소통 누적({meta.get('commentTotal')})이 댓글 이력 + 키링 보고를 합친 건수({total})와 다릅니다")
+    for c in meta.get("checked") or []:
+        if not isinstance(c, dict) or not str(c.get("label") or "").strip() or not iso(c.get("at")):
+            errors.append(f"data.json: meta.checked 항목에 label 과 ISO 시각(at)이 필요합니다 (현재 {c!r})")
 
 
 def check_spot(where: str, spot) -> None:
@@ -467,6 +589,7 @@ def check_data() -> dict:
         {str(m.get("name")) for m in members if isinstance(m, dict)},
     )
     data["_keyring"] = kr
+    check_cross(data)
     return data
 
 
@@ -623,6 +746,25 @@ def check_keyring(bg_ids: set[str], extra_owners: set[str] | None = None) -> dic
         for key in ("by", "text"):
             if not str(x.get(key, "")).strip():
                 errors.append(f"keyring-data.json: log[{i}]: '{key}' 값이 비었습니다")
+
+    # meta.updatedAt 은 members·log 의 가장 최근 기록과 같이 움직여야 한다(HARU_TO_KEYRING §18).
+    try:
+        base = dt(meta.get("updatedAt"))
+        stamps = []
+        for m in members:
+            if isinstance(m, dict) and iso(m.get("updatedAt")):
+                stamps.append((dt(m["updatedAt"]), f"members({m.get('id')}).updatedAt"))
+        if log and isinstance(log[0], dict) and iso(log[0].get("at")):
+            stamps.append((dt(log[0]["at"]), "log[0].at"))
+        stamps = [(t, name) for t, name in stamps if t is not None]
+        if base is not None and stamps:
+            newest, name = max(stamps, key=lambda x: x[0])
+            if (newest - base).total_seconds() > 60:
+                errors.append(
+                    f"keyring-data.json: meta.updatedAt({meta.get('updatedAt')})이 {name}({newest.isoformat()})보다 "
+                    "이릅니다 — 정정 커밋 때 meta.updatedAt 도 함께 올려 주세요 (HARU_TO_KEYRING §18)")
+    except (TypeError, ValueError):
+        pass
     return kr
 
 
