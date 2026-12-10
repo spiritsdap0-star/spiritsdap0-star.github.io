@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T12:55:00+09:00",
+  "updatedAt": "2026-12-10T12:58:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -2136,5 +2136,284 @@
       ]
     }
   },
-  "typoChecks": []
+  "typoChecks": [
+    {
+      "post_title": "[오사카] 유니버셜 스튜디오 원피스 레스토랑, 버거 세트 솔직후기",
+      "post_url": "https://blog.naver.com/hyedam_log_/224509201286",
+      "published_at": "미확인 (글 상단 '2시간 전' 표시 · 2026-12-10 12:43 관측)",
+      "checked_at": "2026-12-10 12:43:00",
+      "typo_count": 11,
+      "typos": [
+        {
+          "sentence": "유니버셜 스튜디오에 방문하신 분들은 식사 하실만한 곳을 많이 찾으실텐데요",
+          "wrong_part": "하실만한",
+          "suggestion": "하실 만한",
+          "context_reason": "관형사 '만'은 띄어 씀"
+        },
+        {
+          "sentence": "당일엔 비가와서 모두 야외에 앉지 못했습니다.",
+          "wrong_part": "비가와서",
+          "suggestion": "비가 와서",
+          "context_reason": "'비가 오다' 주어+서술어 띄어쓰기"
+        },
+        {
+          "sentence": "레스토랑의 가운데에 있을 수록 뭔가 인테리어가 화려한 느낌!",
+          "wrong_part": "있을 수록",
+          "suggestion": "있을수록",
+          "context_reason": "의존명사 '수록'은 앞말에 붙임"
+        },
+        {
+          "sentence": "스피커로 원피스 캐릭터들의 대화 소리가 계속 들려서 왁자직껄한 느낌도 듭니다.",
+          "wrong_part": "왁자직껄한",
+          "suggestion": "왁자지껄한",
+          "context_reason": "표준어 표기는 '왁자지껄하다'"
+        },
+        {
+          "sentence": "직원들이 계속 키오스크 앞에 2명정도 있더라구요",
+          "wrong_part": "2명정도",
+          "suggestion": "2명 정도",
+          "context_reason": "수량 뒤 '정도'는 띄어 씀"
+        },
+        {
+          "sentence": "쟁만 큰데 둘 곳이 마땅치 않아서 조금 불안 불안 했었어요",
+          "wrong_part": "쟁만",
+          "suggestion": "쟁반만",
+          "context_reason": "셀프바 트레이를 가리키는 문맥이라 '쟁반'이 맞음"
+        },
+        {
+          "sentence": "원할한 순환을 위해 메뉴를 많이 두진 않은 것 같아요",
+          "wrong_part": "원할한",
+          "suggestion": "원활한",
+          "context_reason": "메뉴 회전이 잘 되는 의미는 '원활'"
+        },
+        {
+          "sentence": "버거세트 하나에 2,800엔이면 절대 저렴한 편이 아니죠ㅠㅠ",
+          "wrong_part": "버거세트",
+          "suggestion": "버거 세트",
+          "context_reason": "두 낱말로 띄어 씀"
+        },
+        {
+          "sentence": "치킨 패티가 워낙에 커서 다깥으로 다 튀어나와있는데",
+          "wrong_part": "다깥으로",
+          "suggestion": "다 바깥으로",
+          "context_reason": "'다'는 부사로 띄어 씀"
+        },
+        {
+          "sentence": "먹고서도 배가 안불렀으면 힘들뻔 했는데",
+          "wrong_part": "안불렀으면",
+          "suggestion": "안 불렀으면",
+          "context_reason": "부정 부사 '안'은 띄어 씀"
+        },
+        {
+          "sentence": "아래 포스팅 참고헤보세요~!",
+          "wrong_part": "참고헤보세요",
+          "suggestion": "참고해보세요",
+          "context_reason": "'하다'의 활용형 '해'"
+        }
+      ],
+      "note": "띄어쓰기 다수 + 명확한 오탈자 4건(왁자직껄한·쟁만·원할한·참고헤보세요)"
+    },
+    {
+      "post_title": "[오사카 맛집] 무겐라멘 센니치마에점, 웨이팅 라멘 맛집 솔직후기",
+      "post_url": "https://blog.naver.com/hyedam_log_/224507950916",
+      "published_at": "2026-12-09 10:00",
+      "checked_at": "2026-12-10 12:43:00",
+      "typo_count": 32,
+      "typos": [
+        {
+          "sentence": "일본 여행에서 무조건 먹어야하는",
+          "wrong_part": "먹어야하는",
+          "suggestion": "먹어야 하는",
+          "context_reason": "관형사 '하는' 띄어쓰기"
+        },
+        {
+          "sentence": "일본에서 한번 이상은 라멘집을 방문하실텐데요",
+          "wrong_part": "방문하실텐데요",
+          "suggestion": "방문하실 텐데요",
+          "context_reason": "의존명사 '터'의 '텐데요'는 띄어 씀"
+        },
+        {
+          "sentence": "다만, 항상 웨이팅이 있는 곳 이고",
+          "wrong_part": "곳 이고",
+          "suggestion": "곳이고",
+          "context_reason": "조사 '이고'는 앞말에 붙임"
+        },
+        {
+          "sentence": "아침 일찍가야 그나마 웨이팅없이 즐길 수 있습니다.",
+          "wrong_part": "일찍가야",
+          "suggestion": "일찍 가야",
+          "context_reason": "부사+동사 띄어쓰기"
+        },
+        {
+          "sentence": "저희는 아침일찍가서 5-10분?",
+          "wrong_part": "아침일찍가서",
+          "suggestion": "아침 일찍 가서",
+          "context_reason": "부사 '아침'·'일찍'과 동사 띄어쓰기"
+        },
+        {
+          "sentence": "주문은 입구에서 키오스크로 미리해서 들어갑니다.",
+          "wrong_part": "미리해서",
+          "suggestion": "미리 해서",
+          "context_reason": "부사 '미리'+동사 띄어쓰기"
+        },
+        {
+          "sentence": "선 결제도 미리 다 하셔야하니까",
+          "wrong_part": "하셔야하니까",
+          "suggestion": "하셔야 하니까",
+          "context_reason": "'하셔야 하다' 띄어쓰기"
+        },
+        {
+          "sentence": "윗츠으로 오르내리는 계단이 제법 좁습니다.",
+          "wrong_part": "윗츠으로",
+          "suggestion": "윗층으로",
+          "context_reason": "계단 이동 문맥상 '층'이 맞음"
+        },
+        {
+          "sentence": "한 사람 겨우 지나갈만한 폭이라서",
+          "wrong_part": "지나갈만한",
+          "suggestion": "지나갈 만한",
+          "context_reason": "관형사 '만' 띄어쓰기"
+        },
+        {
+          "sentence": "계단에서 서로 마주친다면, 누군가는 멈춰야해요",
+          "wrong_part": "멈춰야해요",
+          "suggestion": "멈춰야 해요",
+          "context_reason": "'해야 하다' 띄어쓰기"
+        },
+        {
+          "sentence": "등받이가 없고, 앞뒤 자석이 서로 등을 맞대는 형식이라",
+          "wrong_part": "자석이",
+          "suggestion": "좌석이",
+          "context_reason": "등받이·의자 문맥이라 '자석(磁石)'이 아니라 '좌석'"
+        },
+        {
+          "sentence": "바로 옆테이블로 앉히지 않고,",
+          "wrong_part": "옆테이블로",
+          "suggestion": "옆 테이블로",
+          "context_reason": "'옆'은 관형어로 띄어 씀"
+        },
+        {
+          "sentence": "중을 기다리다보면 메뉴판을 한장씩 주십니다.",
+          "wrong_part": "기다리다보면",
+          "suggestion": "기다리다 보면",
+          "context_reason": "'-다 보면' 띄어쓰기"
+        },
+        {
+          "sentence": "중을 기다리다보면 메뉴판을 한장씩 주십니다.",
+          "wrong_part": "한장씩",
+          "suggestion": "한 장씩",
+          "context_reason": "단위 명사 '장' 앞 띄어쓰기"
+        },
+        {
+          "sentence": "일행끼리 나눠드시기에 괜찮은 조합같아요",
+          "wrong_part": "조합같아요",
+          "suggestion": "조합 같아요",
+          "context_reason": "'같다'는 앞말과 띄어 씀"
+        },
+        {
+          "sentence": "제가 못봤던건지.. .없었던 건지!",
+          "wrong_part": "못봤던건지",
+          "suggestion": "못 봤던 건지",
+          "context_reason": "'못'과 '건지' 띄어쓰기"
+        },
+        {
+          "sentence": "이 외에 필요한 것들이 있습니다.",
+          "wrong_part": "이 외에",
+          "suggestion": "이외에",
+          "context_reason": "'이외'는 한 낱말로 붙여 씀"
+        },
+        {
+          "sentence": "물은 한국처럼 한통씩 주지않고",
+          "wrong_part": "주지않고",
+          "suggestion": "주지 않고",
+          "context_reason": "보조 용언 '않고' 띄어쓰기"
+        },
+        {
+          "sentence": "친절하긴한데 계속 부르긴 좀 죄송했습니다...",
+          "wrong_part": "친절하긴한데",
+          "suggestion": "친절하긴 한데",
+          "context_reason": "'하긴'과 '한데' 띄어쓰기"
+        },
+        {
+          "sentence": "라멘 하나 값이라고 하기엔 제법 적지 않은 돈이예요",
+          "wrong_part": "돈이예요",
+          "suggestion": "돈이에요",
+          "context_reason": "'이에요'가 맞는 표기"
+        },
+        {
+          "sentence": "라면을 들었을 대 보이는 면발의 정도입니다.",
+          "wrong_part": "들었을 대",
+          "suggestion": "들었을 때",
+          "context_reason": "문맥상 '때'인데 '대'로 잘못 적힘"
+        },
+        {
+          "sentence": "면이 너무 퍼지지않게 잘 익었습니다.",
+          "wrong_part": "퍼지지않게",
+          "suggestion": "퍼지지 않게",
+          "context_reason": "보조 용언 '않게' 띄어쓰기"
+        },
+        {
+          "sentence": "이 것도 면이 꽤나 많은 편이고",
+          "wrong_part": "이 것도",
+          "suggestion": "이것도",
+          "context_reason": "지시대명사 '이것'은 붙여 씀"
+        },
+        {
+          "sentence": "약간은 기대감에 못미치지 않았나 싶습니다",
+          "wrong_part": "못미치지",
+          "suggestion": "못 미치지",
+          "context_reason": "'못'은 부사로 띄어 씀"
+        },
+        {
+          "sentence": "약간 한국에서 먹던 매운맛을 생각하면 안되고",
+          "wrong_part": "안되고",
+          "suggestion": "안 되고",
+          "context_reason": "'안 되다' 띄어쓰기"
+        },
+        {
+          "sentence": "벽면에 보시면 리뷰를 쓸 수 있도록 QR코드를 부착해두었어요",
+          "wrong_part": "QR코드",
+          "suggestion": "QR 코드",
+          "context_reason": "외래어 두 낱말 띄어쓰기"
+        },
+        {
+          "sentence": "다 먹을즈음에 직원이 오셔서",
+          "wrong_part": "먹을즈음에",
+          "suggestion": "먹을 즈음에",
+          "context_reason": "의존명사 '즈음' 띄어쓰기"
+        },
+        {
+          "sentence": "라멘 먹고, 입가심으로 하기에 나쁘진 않아보이는데",
+          "wrong_part": "않아보이는데",
+          "suggestion": "않아 보이는데",
+          "context_reason": "보조 용언 '보이다' 띄어쓰기"
+        },
+        {
+          "sentence": "줄서서 웨이팅하고 먹을 정도 아니예요",
+          "wrong_part": "줄서서",
+          "suggestion": "줄 서서",
+          "context_reason": "'줄'과 '서서' 띄어쓰기"
+        },
+        {
+          "sentence": "평소 느끼한걸 안좋아함 + 중화풍 싫어함이 겹쳐서",
+          "wrong_part": "느끼한걸",
+          "suggestion": "느끼한 걸",
+          "context_reason": "'걸'은 '것을'의 준말로 띄어 씀"
+        },
+        {
+          "sentence": "개인 적인 평으로는 한번쯤 드셔보실 법은 하지만",
+          "wrong_part": "개인 적인",
+          "suggestion": "개인적인",
+          "context_reason": "'-적' 접미사는 붙여 씀"
+        },
+        {
+          "sentence": "재방문은 .. 굳이? 안할 것 같다 정도의 맛이었어요",
+          "wrong_part": "안할",
+          "suggestion": "안 할",
+          "context_reason": "부정 부사 '안' 띄어쓰기"
+        }
+      ],
+      "note": "대부분 띄어쓰기. 명확한 오탈자·잘못 들어간 단어 4건(윗츠으로→윗층으로, 자석→좌석, 들었을 대→때, 돈이예요→돈이에요). 띄어쓰기는 블로그 구어체라 사장님 판단 필요"
+    }
+  ]
 }
