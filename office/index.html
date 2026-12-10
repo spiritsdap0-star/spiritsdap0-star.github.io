@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261210183742">
+<meta name="build" content="20261210183914">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -462,7 +462,7 @@
   @supports (overflow:clip){ html,body{overflow-x:clip} }
   @media (max-width:760px){
     /* 탭 바를 화면 위에 붙박이로 두어, 긴 목록을 보다가도 언제든 바로 탭을 바꿀 수 있게 한다(12/10) */
-    .tabbar{position:sticky;top:0;z-index:40;box-shadow:0 10px 16px -13px rgba(92,72,46,.55)}
+    .tabbar{position:sticky;top:var(--topH,0px);z-index:20;box-shadow:0 10px 16px -13px rgba(92,72,46,.55)}
     .top-right .upd{display:inline;font-size:10.5px}
     .mc-body{grid-template-columns:minmax(0,1fr)}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -585,7 +585,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261210183742";
+const BUILD = "20261210183914";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -1411,6 +1411,12 @@ function footerHTML() {
 }
 
 /* ---------- 렌더 ---------- */
+function syncTopH() {
+  // 위 헤더(.top)도 붙박이라, 탭 바가 그 아래에 붙도록 헤더 높이를 CSS 변수로 넘긴다.
+  const t = $(".top");
+  if (!t) return;
+  document.documentElement.style.setProperty("--topH", Math.round(t.getBoundingClientRect().height) + "px");
+}
 function renderAll() {
   const meta = (DATA && DATA.meta) || {};
   document.title = meta.officeTitle || "혜담의 피클 사무실";
@@ -1431,6 +1437,7 @@ function renderAll() {
   applyTone();
   renderScene();
   renderTabs();
+  syncTopH();
   $("#databar").innerHTML = databarHTML();
   $("#foot").innerHTML = footerHTML();
   checkBuild();
@@ -1440,9 +1447,11 @@ function renderAll() {
 function alignTabs(force) {
   // 탭 바와 그 아래 화면이 한눈에 들어오게 맞춘다. 애니메이션 없이 그 자리에서(jump) 움직인다 —
   // 부드러운 스크롤은 화면이 멀리서 날아오는 것처럼 보여 '다른 페이지로 넘어간 것' 같다는 지적이 있었다(12/10).
-  const sec = $(".tabsbar");
+  const sec = $(".tabsbar"), top = $(".top");
   if (!sec) return;
-  const y = Math.max(0, window.scrollY + sec.getBoundingClientRect().top - 6);
+  // 헤더(.top)도 붙박이라 그 높이만큼 비켜 세운다 — 탭 바가 헤더 밑에서 바로 붙는다.
+  const head = top ? top.getBoundingClientRect().height : 0;
+  const y = Math.max(0, window.scrollY + sec.getBoundingClientRect().top - head);
   // 섹션 머리(탭 바 자리)가 화면 위로 지나갔을 때만 되돌아온다 — 목록을 읽던 중에도 탭을 바꾸면 맨 위부터 보인다.
   if (!force && y >= window.scrollY - 2) return;
   if (Math.abs(y - window.scrollY) < 3) return;
@@ -1681,7 +1690,7 @@ function redrawScene() {
   clearTimeout(redrawTimer);
   redrawTimer = setTimeout(() => { try { renderScene(); } catch (e) {} }, 120);
 }
-window.addEventListener("resize", redrawScene);
+window.addEventListener("resize", () => { redrawScene(); syncTopH(); });
 window.addEventListener("load", redrawScene);
 setInterval(pollVersion, 180000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollVersion(); });
