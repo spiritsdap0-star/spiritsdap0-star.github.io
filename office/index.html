@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261210183615">
+<meta name="build" content="20261210183742">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -462,7 +462,7 @@
   @supports (overflow:clip){ html,body{overflow-x:clip} }
   @media (max-width:760px){
     /* 탭 바를 화면 위에 붙박이로 두어, 긴 목록을 보다가도 언제든 바로 탭을 바꿀 수 있게 한다(12/10) */
-    .tabbar{position:sticky;top:0;z-index:40}
+    .tabbar{position:sticky;top:0;z-index:40;box-shadow:0 10px 16px -13px rgba(92,72,46,.55)}
     .top-right .upd{display:inline;font-size:10.5px}
     .mc-body{grid-template-columns:minmax(0,1fr)}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -585,7 +585,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261210183615";
+const BUILD = "20261210183742";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
