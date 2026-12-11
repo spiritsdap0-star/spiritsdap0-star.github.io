@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261211085646">
+<meta name="build" content="20261211101550">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -585,7 +585,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261211085646";
+const BUILD = "20261211101550";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -1158,7 +1158,12 @@ function chartHTML(hist) {
     seg.push([i, map[d]]);
   });
   if (seg.length) segs.push(seg);
-  const line = (key) => segs.map((s) => s.map(([i, d], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(Number(d[key]) || 0).toFixed(1)).join(" ")).join(" ");
+  const line = (key) => segs.map((s) => {
+    const parts = []; let cur = [];
+    s.forEach(([i, d]) => { if (d[key] == null || !Number.isFinite(Number(d[key]))) { if (cur.length) { parts.push(cur); cur = []; } return; } cur.push([i, d]); });
+    if (cur.length) parts.push(cur);
+    return parts.filter((c) => c.length > 1).map((c) => c.map(([i, d], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(Number(d[key])).toFixed(1)).join(" ")).join(" ");
+  }).join(" ");
   const area = segs.map((s) => "M" + X(s[0][0]).toFixed(1) + " " + Y(Number(s[0][1].v) || 0).toFixed(1) +
     s.slice(1).map(([i, d]) => "L" + X(i).toFixed(1) + " " + Y(Number(d.v) || 0).toFixed(1)).join("") +
     "L" + X(s[s.length - 1][0]).toFixed(1) + " " + base.toFixed(1) +
@@ -1167,7 +1172,7 @@ function chartHTML(hist) {
     const i = days.indexOf(d.d), x = X(i);
     return '<circle class="dothit" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="9" tabindex="0" role="button" data-k="' + i + '" aria-label="' + md(d.d) + ' 조회 ' + d.v + '회"></circle>' +
       '<circle class="dotv" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="2.3" aria-hidden="true"></circle>' +
-      '<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + Y(d.u).toFixed(1) + '" r="1.8" aria-hidden="true"></circle>';
+      (d.u == null ? "" : '<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + Y(Number(d.u) || 0).toFixed(1) + '" r="1.8" aria-hidden="true"></circle>');
   }).join("");
   const grid = [0, top / 2, top].map((t) => {
     const y = Y(t);
@@ -1200,7 +1205,7 @@ function panelBlog() {
   const dTile = '<div class="ghead">' + esc(d.label || "최근 하루") + " <span class=\"cnt\">" + esc(d.date || "") + "</span></div>" +
     '<div class="stats">' +
       '<div class="stat"><span>조회수</span><b>' + num(d.views) + "</b>" + delta(dt.views || 0) + "</div>" +
-      '<div class="stat"><span>순방문자</span><b>' + num(d.visitors) + "</b>" + delta(dt.visitors || 0) + "</div>" +
+      '<div class="stat"><span>순방문자</span><b>' + nump(d.visitors) + "</b>" + delta(dt.visitors) + "</div>" +
       '<div class="stat"><span>공감</span><b>' + nump(d.likes) + "</b>" + delta(dt.likes) + "</div>" +
       '<div class="stat"><span>댓글</span><b>' + nump(d.comments) + "</b>" + delta(dt.comments) + "</div></div>" +
     '<div class="legend"><span>전날(' + esc(p.date || "-") + ") 대비</span>" +

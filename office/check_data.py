@@ -489,6 +489,8 @@ def check_data() -> dict:
         blk = blog.get(part) or {}
         for key in ("views", "visitors"):
             v = blk.get(key)
+            if v is None and key == "visitors" and part == "day" and str(blk.get("visitorsNullReason") or "").strip():
+                continue  # 순방문자는 화면에 없을 수 있다 — 사유가 있으면 미확인(null)을 허용한다
             if not isinstance(v, int) or isinstance(v, bool) or v < 0:
                 errors.append(f"data.json: blog.{part}.{key} 는 0 이상의 정수여야 합니다 (현재 {v!r})")
     hist = blog.get("history")
