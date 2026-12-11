@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:42:00+09:00",
+  "updatedAt": "2026-12-12T08:47:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -1991,13 +1991,14 @@
         {
           "date": "2026-12-10",
           "time": "09:24:08",
-          "author_nickname": "미확인",
+          "author_nickname": "안전하자용",
           "author_blog_id": "119jayong",
           "post_title": "동탄호수공원 돼지야채곱창볶음/곱창전골 맛집 '순삭곱창' 내돈내산 후기",
           "post_url": "https://blog.naver.com/119jayong/224510404051",
           "topic": "맛집",
           "comment": "돼지야채곱창볶음에 곱창전골까지 같이 나오면 술 한잔 생각나겠더라구요",
-          "verified": "댓글 2→3, '혜담' 이름·문구 확인"
+          "verified": "댓글 2→3, '혜담' 이름·문구 확인",
+          "author_nickname_note": "2026-12-12 08:36 글 상단 표시 이름으로 확인"
         },
         {
           "date": "2026-12-10",
@@ -2201,7 +2202,8 @@
       "self_review_notes": [
         "1차: 31건 상한 초과와 62초 간격 위반만 violations로 정리",
         "2차: 상한 도달 미착수 13건을 remaining_candidates로 이동, 미확인 값에 사유 기재"
-      ]
+      ],
+      "nickname_backfill_note": "12/12 08:36에 12/10 미확인 9건 중 119jayong만 글 상단 닉네임 '안전하자용'으로 채웠다. 나머지 8건(yepi1201·hello_today__·tlstlstl·kirby_2000·yu_jj_·brightly_shinelim·swswna18·mihee112979)은 조회가 출력 잘림·시간 상한으로 끊겨 이번 회차에 확정하지 못했다 — '미확인' 유지, 다음 실행에서 건별로 재확인."
     },
     "2026-12-11": {
       "completedCount": 20,
