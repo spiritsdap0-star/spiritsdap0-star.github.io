@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T06:58:00+09:00",
+  "updatedAt": "2026-12-13T06:48:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -2995,83 +2995,6 @@
   },
   "typoChecks": [
     {
-      "post_title": "[오사카] 유니버셜 스튜디오 원피스 레스토랑, 버거 세트 솔직후기",
-      "post_url": "https://blog.naver.com/hyedam_log_/224509201286",
-      "published_at": "2026-12-10 10:00",
-      "checked_at": "2026-12-10 12:43:00",
-      "typo_count": 11,
-      "typos": [
-        {
-          "sentence": "유니버셜 스튜디오에 방문하신 분들은 식사 하실만한 곳을 많이 찾으실텐데요",
-          "wrong_part": "하실만한",
-          "suggestion": "하실 만한",
-          "context_reason": "관형사 '만'은 띄어 씀"
-        },
-        {
-          "sentence": "당일엔 비가와서 모두 야외에 앉지 못했습니다.",
-          "wrong_part": "비가와서",
-          "suggestion": "비가 와서",
-          "context_reason": "'비가 오다' 주어+서술어 띄어쓰기"
-        },
-        {
-          "sentence": "레스토랑의 가운데에 있을 수록 뭔가 인테리어가 화려한 느낌!",
-          "wrong_part": "있을 수록",
-          "suggestion": "있을수록",
-          "context_reason": "의존명사 '수록'은 앞말에 붙임"
-        },
-        {
-          "sentence": "스피커로 원피스 캐릭터들의 대화 소리가 계속 들려서 왁자직껄한 느낌도 듭니다.",
-          "wrong_part": "왁자직껄한",
-          "suggestion": "왁자지껄한",
-          "context_reason": "표준어 표기는 '왁자지껄하다'"
-        },
-        {
-          "sentence": "직원들이 계속 키오스크 앞에 2명정도 있더라구요",
-          "wrong_part": "2명정도",
-          "suggestion": "2명 정도",
-          "context_reason": "수량 뒤 '정도'는 띄어 씀"
-        },
-        {
-          "sentence": "쟁만 큰데 둘 곳이 마땅치 않아서 조금 불안 불안 했었어요",
-          "wrong_part": "쟁만",
-          "suggestion": "쟁반만",
-          "context_reason": "셀프바 트레이를 가리키는 문맥이라 '쟁반'이 맞음"
-        },
-        {
-          "sentence": "원할한 순환을 위해 메뉴를 많이 두진 않은 것 같아요",
-          "wrong_part": "원할한",
-          "suggestion": "원활한",
-          "context_reason": "메뉴 회전이 잘 되는 의미는 '원활'"
-        },
-        {
-          "sentence": "버거세트 하나에 2,800엔이면 절대 저렴한 편이 아니죠ㅠㅠ",
-          "wrong_part": "버거세트",
-          "suggestion": "버거 세트",
-          "context_reason": "두 낱말로 띄어 씀"
-        },
-        {
-          "sentence": "치킨 패티가 워낙에 커서 다깥으로 다 튀어나와있는데",
-          "wrong_part": "다깥으로",
-          "suggestion": "다 바깥으로",
-          "context_reason": "'다'는 부사로 띄어 씀"
-        },
-        {
-          "sentence": "먹고서도 배가 안불렀으면 힘들뻔 했는데",
-          "wrong_part": "안불렀으면",
-          "suggestion": "안 불렀으면",
-          "context_reason": "부정 부사 '안'은 띄어 씀"
-        },
-        {
-          "sentence": "아래 포스팅 참고헤보세요~!",
-          "wrong_part": "참고헤보세요",
-          "suggestion": "참고해보세요",
-          "context_reason": "'하다'의 활용형 '해'"
-        }
-      ],
-      "note": "띄어쓰기 다수 + 명확한 오탈자 4건(왁자직껄한·쟁만·원할한·참고헤보세요)",
-      "published_at_source": "블로그 공개 RSS pubDate(Thu, 10 Dec 2026 10:00:00 +0900) — 2026-12-12 06:55 확인. 이전엔 본문 '2시간 전' 상대 표기만 있어 미확인이었음"
-    },
-    {
       "post_title": "[오사카 맛집] 무겐라멘 센니치마에점, 웨이팅 라멘 맛집 솔직후기",
       "post_url": "https://blog.naver.com/hyedam_log_/224507950916",
       "published_at": "2026-12-09 10:00",
@@ -3274,6 +3197,83 @@
       "note": "대부분 띄어쓰기. 명확한 오탈자·잘못 들어간 단어 4건(윗츠으로→윗층으로, 자석→좌석, 들었을 대→때, 돈이예요→돈이에요). 띄어쓰기는 블로그 구어체라 사장님 판단 필요"
     },
     {
+      "post_title": "[오사카] 유니버셜 스튜디오 원피스 레스토랑, 버거 세트 솔직후기",
+      "post_url": "https://blog.naver.com/hyedam_log_/224509201286",
+      "published_at": "2026-12-10 10:00",
+      "checked_at": "2026-12-10 12:43:00",
+      "typo_count": 11,
+      "typos": [
+        {
+          "sentence": "유니버셜 스튜디오에 방문하신 분들은 식사 하실만한 곳을 많이 찾으실텐데요",
+          "wrong_part": "하실만한",
+          "suggestion": "하실 만한",
+          "context_reason": "관형사 '만'은 띄어 씀"
+        },
+        {
+          "sentence": "당일엔 비가와서 모두 야외에 앉지 못했습니다.",
+          "wrong_part": "비가와서",
+          "suggestion": "비가 와서",
+          "context_reason": "'비가 오다' 주어+서술어 띄어쓰기"
+        },
+        {
+          "sentence": "레스토랑의 가운데에 있을 수록 뭔가 인테리어가 화려한 느낌!",
+          "wrong_part": "있을 수록",
+          "suggestion": "있을수록",
+          "context_reason": "의존명사 '수록'은 앞말에 붙임"
+        },
+        {
+          "sentence": "스피커로 원피스 캐릭터들의 대화 소리가 계속 들려서 왁자직껄한 느낌도 듭니다.",
+          "wrong_part": "왁자직껄한",
+          "suggestion": "왁자지껄한",
+          "context_reason": "표준어 표기는 '왁자지껄하다'"
+        },
+        {
+          "sentence": "직원들이 계속 키오스크 앞에 2명정도 있더라구요",
+          "wrong_part": "2명정도",
+          "suggestion": "2명 정도",
+          "context_reason": "수량 뒤 '정도'는 띄어 씀"
+        },
+        {
+          "sentence": "쟁만 큰데 둘 곳이 마땅치 않아서 조금 불안 불안 했었어요",
+          "wrong_part": "쟁만",
+          "suggestion": "쟁반만",
+          "context_reason": "셀프바 트레이를 가리키는 문맥이라 '쟁반'이 맞음"
+        },
+        {
+          "sentence": "원할한 순환을 위해 메뉴를 많이 두진 않은 것 같아요",
+          "wrong_part": "원할한",
+          "suggestion": "원활한",
+          "context_reason": "메뉴 회전이 잘 되는 의미는 '원활'"
+        },
+        {
+          "sentence": "버거세트 하나에 2,800엔이면 절대 저렴한 편이 아니죠ㅠㅠ",
+          "wrong_part": "버거세트",
+          "suggestion": "버거 세트",
+          "context_reason": "두 낱말로 띄어 씀"
+        },
+        {
+          "sentence": "치킨 패티가 워낙에 커서 다깥으로 다 튀어나와있는데",
+          "wrong_part": "다깥으로",
+          "suggestion": "다 바깥으로",
+          "context_reason": "'다'는 부사로 띄어 씀"
+        },
+        {
+          "sentence": "먹고서도 배가 안불렀으면 힘들뻔 했는데",
+          "wrong_part": "안불렀으면",
+          "suggestion": "안 불렀으면",
+          "context_reason": "부정 부사 '안'은 띄어 씀"
+        },
+        {
+          "sentence": "아래 포스팅 참고헤보세요~!",
+          "wrong_part": "참고헤보세요",
+          "suggestion": "참고해보세요",
+          "context_reason": "'하다'의 활용형 '해'"
+        }
+      ],
+      "note": "띄어쓰기 다수 + 명확한 오탈자 4건(왁자직껄한·쟁만·원할한·참고헤보세요)",
+      "published_at_source": "블로그 공개 RSS pubDate(Thu, 10 Dec 2026 10:00:00 +0900) — 2026-12-12 06:55 확인. 이전엔 본문 '2시간 전' 상대 표기만 있어 미확인이었음"
+    },
+    {
       "post_title": "오사카 유니버설 스튜디오, 직접 탑승한 11개 놀이기구 특징, 난이도 총정리!",
       "post_url": "https://blog.naver.com/hyedam_log_/224510543550",
       "published_at": "2026-12-11 10:00",
@@ -3335,12 +3335,83 @@
           "note": "오탈자는 아니고 '연기 배우들의 … 쇼입니다'가 문장 구조에 맞다는 참고"
         }
       ]
+    },
+    {
+      "post_title": "오사카 유니버설 스튜디오, 비오는 날 저렴하게 우비 구매하는 법",
+      "post_url": "https://blog.naver.com/hyedam_log_/224513404051",
+      "published_at": "2026-12-12 12:34",
+      "published_at_source": "RSS pubDate(Sat, 12 Dec 2026 12:34:55 +0900) — 본문 상단 '18시간 전'",
+      "checked_at": "2026-12-13 06:45:05",
+      "typo_count": 10,
+      "typos": [
+        {
+          "sentence": "오사카 유니버셜 스튜디오, 비오는 날 저렴하게 우비 구매하는 법",
+          "wrong_part": "비오는",
+          "suggestion": "비 오는",
+          "context_reason": "'비가 오는 날'이므로 띄어 씀 — 제목에도 있어 특히 눈에 띔"
+        },
+        {
+          "sentence": "저 처럼 우비가 필요한데, 도저히 굿즈샵 우비는 비싸서 못사겠다 하시는 분들!!",
+          "wrong_part": "저 처럼",
+          "suggestion": "저처럼",
+          "context_reason": "'저'에 조사 '처럼'이 붙은 말은 붙여 씀"
+        },
+        {
+          "sentence": "저 처럼 우비가 필요한데, 도저히 굿즈샵 우비는 비싸서 못사겠다 하시는 분들!!",
+          "wrong_part": "못사겠다",
+          "suggestion": "못 사겠다",
+          "context_reason": "'사다'를 할 수 없다는 부정 부사 '못'은 띄어 씀"
+        },
+        {
+          "sentence": "스토어에서 파는 우비들은 재질은 좋아서 다회용으로 좋은데",
+          "wrong_part": "재질은",
+          "suggestion": "재질이",
+          "context_reason": "'재질이 좋다'가 자연스러운 주격 조사 구성(문맥상 취향 차이 여지 있음)"
+        },
+        {
+          "sentence": "그런데 이게 진짜 였습니다!",
+          "wrong_part": "진짜 였습니다",
+          "suggestion": "진짜였습니다",
+          "context_reason": "서술격 조사 '이다'가 붙은 말은 앞말에 붙여 씀"
+        },
+        {
+          "sentence": "워터슬라이드가 있는 곳 에 판매하고 있어요!",
+          "wrong_part": "곳 에 판매하고",
+          "suggestion": "곳에서 판매하고",
+          "context_reason": "판매가 이루어지는 장소를 나타내려면 '곳에서'가 맞음"
+        },
+        {
+          "sentence": "우비는 이렇게 아주 작은 포켓사이즈로 나와요",
+          "wrong_part": "포켓사이즈",
+          "suggestion": "포켓 사이즈",
+          "context_reason": "'포켓'과 '사이즈'는 각각의 말이라 띄어 씀"
+        },
+        {
+          "sentence": "그 뒤로10년을 쓰지 못했습니다 ... ㅎㅎㅎ",
+          "wrong_part": "뒤로10년",
+          "suggestion": "뒤로 10년을",
+          "context_reason": "수량 '10년'은 앞말과 띄어 씀"
+        },
+        {
+          "sentence": "다만, 우비가 1회용이다보니 재질이 얇고 조금 약해요",
+          "wrong_part": "이다보니",
+          "suggestion": "이다 보니",
+          "context_reason": "'-다 보니' 구성은 띄어 씀"
+        },
+        {
+          "sentence": "저는 겨우 찾은 덕분에 하루종일 너무 잘 썼어요!",
+          "wrong_part": "하루종일",
+          "suggestion": "하루 종일",
+          "context_reason": "'하루 종일'은 띄어 씀"
+        }
+      ],
+      "note": "띄어쓰기 위주. 제목의 '비오는'이 가장 눈에 띄고, '진짜 였습니다'·'못사겠다'·'이다보니'는 붙여쓰기 오류. 본문 수정 없음."
     }
   ],
   "typoChecksSummary": {
-    "checked_at": "2026-12-12 08:34:55",
-    "post_count": 3,
-    "typo_total": 50,
-    "note": "2026-12-12 08:34 확인 결과 hyedam_log_ 최신 글이 12/11 10:00 발행 유니버설 스튜디오 글('22시간 전' 표시)로 오늘 새 글 없음. 12/09 이후 발행 글 3건 검수 유지(오타 50건, 본문 수정 없음)."
+    "checked_at": "2026-12-13 06:45:05",
+    "post_count": 4,
+    "typo_total": 60,
+    "note": "4건 검수 누적. 이번 회차 추가: 12/12 12:34 발행 우비 구매법 글 10건(제목 '비오는' 띄어쓰기 포함). 수정은 하지 않았고 팀장 보고용."
   }
 }
