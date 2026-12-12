@@ -3003,7 +3003,7 @@
           "before": 2,
           "after": 1,
           "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 9→8)",
-          "instruction_source": "사용자(김지혜) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
+          "instruction_source": "사용자(사장님) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
         },
         {
           "date": "2026-12-12",
@@ -3016,7 +3016,7 @@
           "before": 2,
           "after": 1,
           "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 7→6)",
-          "instruction_source": "사용자(김지혜) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
+          "instruction_source": "사용자(사장님) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
         }
       ],
       "removed_duplicates_note": "12/10·12/11 이틀 연속 같은 글에 단 중복 댓글을 사장님 지시('중복은 무조건 지워')에 따라 글마다 최신 1건만 삭제. 상대 댓글은 건드리지 않음.",
