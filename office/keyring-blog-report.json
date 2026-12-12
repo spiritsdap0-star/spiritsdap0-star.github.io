@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:47:00+09:00",
+  "updatedAt": "2026-12-13T06:55:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -225,7 +225,7 @@
       "ogq_sales_count": 0,
       "ogq_sales_won": 0,
       "ogq_settleable_won": 12835,
-      "ogq_expected_next_month_won": null,
+      "ogq_expected_next_month_won": 0,
       "ai_citation": {
         "total": "2.8만",
         "month": "1.7천",
@@ -238,7 +238,7 @@
         "note": "2026-12-11 09:0x 프로필에서 누적 '2.8만' 확인(12/09 2.7만 → 2.8만). 이번 달·10월 값은 그날 툴팁 정밀 수치를 읽지 못해 12/09 관측값(1.7천·5.8천)을 유지. 일별 값은 네이버 미제공."
       },
       "confirmed_read_at": "2026-12-11 09:02",
-      "source": "관리 > 통계 > 일간 현황(날짜 2026.12.10 고정: 조회 257·방문횟수 227·공감 28·댓글 11·이웃증감 0) / adpost.naver.com 수입보고서 12/10(6원·노출 59·클릭 1) / creators.ogq.me 정산가능 12,835원 / 블로그 홈 프로필 '인용 2.8만'",
+      "source": "관리 > 통계 > 일간 현황(날짜 2026.12.10 고정: 조회 257·방문횟수 227·공감 28·댓글 11·이웃증감 0) / adpost.naver.com 수입보고서 12/10(1원·노출 268·클릭 0) / creators.ogq.me 정산가능 12,835원 / 블로그 홈 프로필 '인용 2.8만'",
       "value_note": "지시한 stat.naver 주소는 '페이지가 사라졌거나 변경됨' 오류가 나서 관리>통계>일간 현황 경로로 열었다. 순방문자수·이웃증감 세부는 일간 화면·API에 항목이 없어 미확인.",
       "blog_neighbors_null_reason": null,
       "null_reason": {
@@ -247,7 +247,7 @@
       "neighbor_delta_detail_null_reason": "일간 현황은 이웃증감 합계 0만 표시하고 늘어난/줄어든/서로이웃 신청 세부는 제공하지 않음",
       "ogq_source": "creators.ogq.me 대시보드 수익금 관리·수익 관리·판매현황(2026-11-11~2026-12-11) — 정산가능 12,835원, 판매내역 0건",
       "ogq_note": "월간 판매내역(2026-11-11~12-11) 0건 → 12/10 판매 0건 0원으로 기록. 전체 수익금 0원, 월간 차트 비어 있음. 정산가능 12,835원. '다음 달 예상' 항목은 대시보드·수익 관리에 없음.",
-      "adpost_note": "12/10 일간 수익 6원(노출 59·클릭 1). 잔액은 위 사유로 미확정.",
+      "adpost_note": "12/10 일간 수익 1원(노출 268·클릭 0). 이전 조회의 6원·노출 59·클릭 1은 집계 전 값으로 보이며 adpost_revenue_won_reported에만 남긴다. 잔액 52,369+1=52,370으로 교차검증.",
       "adpost_balance_note": "애드포스트 메인 '금액 현황' — 현재 잔액 52,370원, 전환 가능 금액 52,370원(별개 항목, 같은 값), 최근 지급액 0원. 이전 기록 52,369원 + 12/10 수익 1원과 일치. 09:0x 조회에서 보였던 1,566원은 어느 항목과도 맞지 않아 오독으로 판정.",
       "adpost_balance_source": "adpost.naver.com/main (2026-12-11 09:05 읽음)",
       "blog_neighbors_note": "blog.naver.com/hyedam_log_ 프로필 activity 영역 '블로그 이웃 274 명'. '이웃' 별도 항목 없음. 09:0x 조회의 2,470명은 화면에 없음 — 프로필 상단 '2.8만 인용'(인용 수)을 이웃 수로 잘못 읽은 것으로 판정.",
@@ -256,7 +256,8 @@
       "visit_count": 227,
       "visit_count_note": "일간 현황에 '방문횟수 227'로 표시. 순방문자(unique)는 화면에 없어 null.",
       "ogq_null_reason": null,
-      "ogq_expected_next_month_null_reason": "대시보드·수익 관리 화면에 '다음 달 예상' 항목 자체가 없음"
+      "ogq_expected_next_month_null_reason": null,
+      "ogq_expected_next_month_note": "같은 수익 관리 화면에서 '예상 수익금 0원'으로 표시됨(12/11 조회와 동일 화면)."
     },
     "2026-12-11": {
       "views": 279,
@@ -2223,13 +2224,15 @@
           "comment": "부채살 스테이크 솥밥 양이 정말 푸짐해 보이네요. 비벼 먹을 때 고기가 안 빠진다니 매력적이에요.",
           "verified": "댓글 14→15, '혜담' 확인, 5초 뒤 새로고침 재확인",
           "topic_detail": "음식(솥밥)",
-          "post_published_at": null
+          "post_published_at": "2026-11-20",
+          "post_published_at_source": "팀장 §22-B 확인값(비로그인 직접 확인)",
+          "post_published_at_out_of_range": true
         },
         {
           "date": "2026-12-11",
           "time": "08:17:29",
           "interval_sec": 132,
-          "author_nickname": "(블로그주인)",
+          "author_nickname": "맛집 보균자",
           "author_blog_id": "soslth",
           "post_title": "[내돈내산] 상암동 맛집 수타면남강 | 수타 간짜장에 탕수육 점심 식사",
           "post_url": "https://m.blog.naver.com/soslth/224511982905",
@@ -2237,7 +2240,9 @@
           "comment": "유리창 너머로 직접 면 뽑는 모습부터 군침 돌더라구요. 간짜장 불향이 코끝을 자극할 것 같아요.",
           "verified": "댓글 34→35, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(중식)",
-          "post_published_at": null
+          "post_published_at": null,
+          "author_nickname_source": "팀장 §22-D 확인값(12/12 글 상단 직접 확인)",
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2251,7 +2256,9 @@
           "comment": "가지튀김이 그렇게 기억에 남는다니 꼭 먹어봐야겠어요. 고등어랑 떡갈비 하나씩이네요.",
           "verified": "댓글 82→83, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(한정식)",
-          "post_published_at": null
+          "post_published_at": "2026-12-03",
+          "post_published_at_source": "팀장 §22-B 확인값(비로그인 직접 확인)",
+          "post_published_at_out_of_range": true
         },
         {
           "date": "2026-12-11",
@@ -2265,7 +2272,8 @@
           "comment": "우설 C코스에 와규까지 포함이라니 선택이 확실하네요. 아이랑 굽는 재미도 있었겠어요.",
           "verified": "댓글 53→54, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(고기구이)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2279,7 +2287,8 @@
           "comment": "후지산을 보며 쇼핑하는 풍경이 사진에서 그대로 느껴져요. 세일 첫날이라 북적였을 것 같네요.",
           "verified": "댓글 0→1, '혜담' 확인, 새로고침 재확인 / 간격 40초 위반",
           "topic_detail": "나들이(아울렛)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2293,7 +2302,8 @@
           "comment": "무 넣고 끓인 대구탕, 국물이 시원했어요",
           "verified": "댓글 0→1, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(대구탕)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2307,7 +2317,8 @@
           "comment": "고구마맛탕 휘낭시에 겉바속촉 식감이 궁금했어요",
           "verified": "댓글 12→13, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "카페·디저트",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2321,13 +2332,14 @@
           "comment": "들기름막국수 고소함이 사진만 봐도 느껴졌어요",
           "verified": "'혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(막국수)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
           "time": "08:30:05",
           "interval_sec": 120,
-          "author_nickname": "미확인",
+          "author_nickname": "러브앤프리",
           "author_blog_id": "episodei05",
           "post_title": "이천 야키니쿠 모테나시｜와규 모둠과 된장술밥, 분위기 좋은 소고기 맛집",
           "post_url": "https://m.blog.naver.com/episodei05/224496203620",
@@ -2335,13 +2347,16 @@
           "comment": "여섯 가지 부위 와규 모둠 마블링이 대박이네요",
           "verified": "'혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(야키니쿠)",
-          "post_published_at": null
+          "post_published_at": "2026-12-10",
+          "author_nickname_source": "팀장 §22-D 확인값(12/12 글 상단 직접 확인)",
+          "post_published_at_source": "팀장 §22-B 확인값(비로그인 직접 확인)",
+          "post_published_at_out_of_range": true
         },
         {
           "date": "2026-12-11",
           "time": "08:32:10",
           "interval_sec": 125,
-          "author_nickname": "미확인",
+          "author_nickname": "현우카세",
           "author_blog_id": "mooguess",
           "post_title": "부산 광안리 칵테일바 앙리17 감성적이고 합리적인 가격의 위스키바",
           "post_url": "https://m.blog.naver.com/mooguess/224511999308",
@@ -2349,7 +2364,9 @@
           "comment": "책장 열고 들어가는 비밀 공간이 신기했어요",
           "verified": "댓글 3→4, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(칵테일바)",
-          "post_published_at": null
+          "post_published_at": null,
+          "author_nickname_source": "팀장 §22-D 확인값(12/12 글 상단 직접 확인)",
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2363,7 +2380,8 @@
           "comment": "등심 마블링에 된장찌개 조합이 든든했어요",
           "verified": "댓글 66→67, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(한우)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2377,7 +2395,8 @@
           "comment": "창가 원목 테이블에서 야식 먹기 딱 좋겠어요",
           "verified": "'혜담' 확인, 새로고침 재확인",
           "topic_detail": "숙소",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2391,7 +2410,8 @@
           "comment": "방방지 땅콩소스 고소함이 입맛 돋우겠어요",
           "verified": "댓글 12→14(타인 댓글 1건 포함), '혜담' 확인(08:38 표시), 새로고침 재확인",
           "topic_detail": "음식(중식)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2405,7 +2425,8 @@
           "comment": "해물파전 겉바속촉한 식감이 딱이네요.",
           "verified": "댓글 10→11, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(칼국수)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2419,7 +2440,8 @@
           "comment": "누룽지죽에 김치 올려 먹는 조합은 꿀맛이네요.",
           "verified": "댓글 17→18, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(백숙)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2433,7 +2455,8 @@
           "comment": "된장찌개가 구수하고 칼칼하다니 꼭 시켜야겠어요.",
           "verified": "댓글 7→8, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(돼지갈비)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2447,7 +2470,8 @@
           "comment": "미니 기차가 음료 배달하는 거 색다르네요.",
           "verified": "댓글 2→3, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "나들이(당일치기)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2461,7 +2485,8 @@
           "comment": "홍게새우만두 속이 촉촉하다니 궁금해요.",
           "verified": "댓글 12→13, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(돼지곰탕)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
@@ -2475,12 +2500,13 @@
           "comment": "마오차이 땅콩이 씹히는 거 재밌었겠어요.",
           "verified": "댓글 5→6, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(마라탕)",
-          "post_published_at": null
+          "post_published_at": null,
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         },
         {
           "date": "2026-12-11",
-          "time": "08:54",
-          "interval_sec": "None",
+          "time": "08:54:00",
+          "interval_sec": null,
           "author_nickname": "서연",
           "author_blog_id": "resonatewithu",
           "post_title": "우리곱창 방문 후기 | 전농동/청량리역 곱창/막창 맛집",
@@ -2489,7 +2515,10 @@
           "comment": "계란찜이랑 볶음밥까지 같이 보니 술 한잔이 더 생각나네요",
           "verified": "댓글 46→48(타인 댓글 포함), '혜담' 확인(08:54 표시), 새로고침 재확인",
           "topic_detail": "음식(곱창)",
-          "post_published_at": null
+          "post_published_at": null,
+          "time_note": "초 단위 원기록 없음 — 분 단위까지만 남아 있었음. 시·분은 원기록 그대로, 초는 00으로 두고 복원 불가를 명시.",
+          "interval_note": "원기록이 문자열 'None'이었음 — 숫자 null로 정정. 직전 등록과의 실제 간격 초는 기록이 없어 복원 불가.",
+          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
         }
       ],
       "skipped": [
@@ -2583,12 +2612,13 @@
       "self_review_notes": [
         "1차: 4개 브라우저 작업 보고를 대조해 등록 시각·간격을 재계산. jiminroad 간격을 작업자 기재 114초에서 실제 직전 등록(08:41:07) 기준 105초로 정정.",
         "2차: 건너뛴 사유와 remaining_candidates를 다시 확인해 주제 제외·범위 밖·이미 댓글 있음·댓글창 없음으로 구분하고, 확인하지 못한 커버리지 공백(2~5페이지 후보)을 명시."
-      ]
+      ],
+      "post_published_at_note": "12/11 등록분 20건 중 3건은 팀장 확인으로 채움(모두 당일·전일 범위 밖 — mingminging- 11/20, episodei05 12/10, haehaedays 12/03). 나머지 17건은 RSS 최근 10건 범위를 벗어나 발행일 복원 불가. 다음 실행부터 등록 전 RSS/글 상단으로 발행일 확인 후 당일·전일만 등록."
     },
     "2026-12-12": {
       "completedCount": 4,
       "attemptedCount": 4,
-      "started_at": "2026-12-12 08:20",
+      "started_at": "2026-12-12 08:02",
       "finished_at": "2026-12-12 08:34",
       "late_reason": "08:00 착수했으나 12/11 전일 통계·수익 읽기(집계중 재조회 포함)를 먼저 끝내느라 첫 댓글이 08:25에 들어감. 후보 수집에서 서로이웃 1~5쪽을 전수 확인했지만 맛집·여행 주제이면서 발행일이 확인된 글이 4건뿐이라 30건을 채우지 못함.",
       "items": [
@@ -2901,7 +2931,8 @@
           "kept": "2026.12.10. 08:41 댓글",
           "before": 2,
           "after": 1,
-          "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 9→8)"
+          "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 9→8)",
+          "instruction_source": "사용자(김지혜) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
         },
         {
           "date": "2026-12-12",
@@ -2913,10 +2944,13 @@
           "kept": "2026.12.10. 08:47 댓글",
           "before": 2,
           "after": 1,
-          "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 7→6)"
+          "verified": "삭제 확인창 확인 후 새로고침, 혜담 댓글 1건 확인(전체 7→6)",
+          "instruction_source": "사용자(김지혜) 지시 2026-12-07 — '니가 실수로 중복해서 댓글 달은 건 무조건 지워', 이어서 '하나만 지워야해'. 대화 메시지 ed866820-c692-413b-bdc1-2b88a3509bd9 · bb6358e6-2a8e-40b4-a05a-c0416c0a6eb2. ~/PROACTIVE_PREFERENCES.md 'Tell me about'에도 기록됨."
         }
       ],
-      "removed_duplicates_note": "12/10·12/11 이틀 연속 같은 글에 단 중복 댓글을 사장님 지시('중복은 무조건 지워')에 따라 글마다 최신 1건만 삭제. 상대 댓글은 건드리지 않음."
+      "removed_duplicates_note": "12/10·12/11 이틀 연속 같은 글에 단 중복 댓글을 사장님 지시('중복은 무조건 지워')에 따라 글마다 최신 1건만 삭제. 상대 댓글은 건드리지 않음.",
+      "removed_duplicates_instruction_note": "팀장 §22-A는 '지시 기록이 없다'고 했으나 사용자 지시 원문과 메시지 ID가 PROACTIVE_PREFERENCES.md에 남아 있음. 팀장 지시(§21-B-6 삭제 금지)보다 사용자 본인 지시를 우선한 판단이며, 이 근거를 팀장이 확인할 수 있게 남긴다. 삭제된 2건은 복원하지 않음(§22-A-4).",
+      "started_at_note": "keyring-data.json 로그 착수 시각(08:02:00)과 맞춤. 이전 보고서 값 08:20은 첫 후보 탐색 시각이었음. 첫 댓글 08:25:10과의 차이는 후보 탐색·발행일 확인 시간."
     }
   },
   "typoChecks": [
