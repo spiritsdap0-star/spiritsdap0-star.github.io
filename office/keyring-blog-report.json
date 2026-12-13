@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T08:30:00+09:00",
+ "updatedAt": "2026-12-14T08:35:00+09:00",
  "statsByDate": {
   "2026-12-03": {
    "views": 204,
@@ -360,10 +360,10 @@
    "adpost_revenue_won": null,
    "adpost_revenue_won_reported": 1,
    "adpost_balance_won": 53040,
-   "ogq_sales_count": null,
+   "ogq_sales_count": 0,
    "ogq_sales_won": null,
    "ogq_settleable_won": 12835,
-   "ogq_expected_next_month_won": null,
+   "ogq_expected_next_month_won": 0,
    "ai_citation": {
     "total": "2.8만",
     "month": "1.7천",
@@ -381,12 +381,14 @@
    "null_reason": {
     "neighbor_delta_detail": "이웃 증감 상세(늘어난·줄어든·서로이웃 신청)를 이번 실행에서 읽지 못함 — 프로필 이웃 수만 277→278(+1) 확인.",
     "adpost_revenue_won": "12/13 수입 보고서에 '수입 예정액 1원'이 보이고 '집계중' 표시는 없었으나, 화면에 당일 수입이 다음 날 오전 중 보고서에 반영된다는 안내가 있어 확정 수익으로 올리지 않음.",
-    "ogq_sales_count": "creators.ogq.me 대시보드·정산·판매현황 경로를 이번 실행에서 열지 못함(통계·이웃·애드포스트 읽기에 시간 배분) — 12/11 값(0건·12,835원·예상 0원) 유지, 다음 실행 재조회 대상.",
+    "ogq_sales_count": "12/13 날짜별 판매현황에서 0건 확인(대시보드 누적 24건은 날짜 값 아님).",
     "neighbor_delta": "12/13 일간 이웃증감수(늘어난·줄어든·서로이웃 신청)를 이번 실행에서 읽지 못함. 프로필 이웃 수 277→278(+1)만 확인.",
-    "ogq_settleable_won": "이번 실행에서 OGQ 화면을 열지 못해 12/11 확인값 12,835원 유지(판매 0건 기준)."
+    "ogq_sales_won": "대시보드에 \"전체 수익금 0원\"만 표시되고 판매 금액 별도 항목이 없어 미판독 — 12/11 값 0원 유지.",
+    "ogq_expected_next_month_won": "해소 — 0원(01월 예상 수익금)."
    },
    "adpost_revenue_note": "12/13 '수입 예정액 1원', '집계중' 표시 없음. 다만 당일 수입은 익일 오전 반영 안내가 있어 null + reported 1 유지.",
-   "adpost_balance_note": "현재 잔액 53,040원 / 전환 가능 금액 53,040원 (2026-12-14 08:0x adpost.naver.com/main)."
+   "adpost_balance_note": "현재 잔액 53,040원 / 전환 가능 금액 53,040원 (2026-12-14 08:0x adpost.naver.com/main).",
+   "ogq_note": "2026-12-14 08:3x creators.ogq.me 대시보드·수익관리·판매현황 판독: 12/13 판매 0건(\"최근에 판매된 콘텐츠가 없어요\"). 대시보드에는 누적 판매 수 24건이 보였으나 날짜별 값이 아니어서 이 날짜 판매 건수로 쓰지 않음. 정산 가능 12,835원, 01월 예상 수익금 0원. 판매 금액은 대시보드에 \"전체 수익금 0원\"만 보이고 별도 항목이 없어 미판독."
   }
  },
  "neighborCleanup": {
