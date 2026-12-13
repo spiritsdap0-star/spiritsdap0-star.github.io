@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:32:00+09:00",
+  "updatedAt": "2026-12-14T06:55:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -316,7 +316,7 @@
         "buddy_requests": 1
       },
       "blog_neighbors": 277,
-      "adpost_revenue_won": 668,
+      "adpost_revenue_won": null,
       "adpost_balance_won": 52370,
       "ogq_sales_count": null,
       "ogq_sales_won": null,
@@ -341,7 +341,7 @@
       },
       "value_note": "조회 356·방문횟수 316·순방문자 304·공감 24·댓글 15. 이웃 증감 0(늘어난 0·줄어든 0·서로이웃 신청 1). 12/12 값에 '집계중' 표시는 없었음.",
       "adpost_revenue_won_reported": 668,
-      "adpost_revenue_note": "12/12 '수입 예정액 668원'으로 표시됨. 화면이 '집계중'이라 확정 수익인지 미확인 — 다음 실행에서 재조회해 확정. 잔액·전환 가능 금액은 12/11 값(52,370원) 유지.",
+      "adpost_revenue_note": "12/12 '수입 예정액 668원'으로 표시됨. 이번 조회에서 '집계중' 표시 유무를 확정하지 못해 확정 수익으로 올리지 않고 reported 에만 남긴다. 다음 조회에서 수입 보고서와 잔액(52,370+668=53,038) 검산으로 확정한다.",
       "adpost_balance_note": "12/12 조회에서 '현재 잔액'·'전환 가능 금액' 항목을 읽지 못해 12/11 확정값 52,370원을 유지. 갱신 필요."
     }
   },
@@ -2283,7 +2283,7 @@
           "topic_detail": "음식(중식)",
           "post_published_at": null,
           "author_nickname_source": "팀장 §22-D 확인값(12/12 글 상단 직접 확인)",
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2314,7 +2314,7 @@
           "verified": "댓글 53→54, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(고기구이)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2329,7 +2329,7 @@
           "verified": "댓글 0→1, '혜담' 확인, 새로고침 재확인 / 간격 40초 위반",
           "topic_detail": "나들이(아울렛)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2344,7 +2344,7 @@
           "verified": "댓글 0→1, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(대구탕)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2359,7 +2359,7 @@
           "verified": "댓글 12→13, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "카페·디저트",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2374,7 +2374,7 @@
           "verified": "'혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(막국수)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2407,7 +2407,7 @@
           "topic_detail": "음식(칵테일바)",
           "post_published_at": null,
           "author_nickname_source": "팀장 §22-D 확인값(12/12 글 상단 직접 확인)",
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2422,7 +2422,7 @@
           "verified": "댓글 66→67, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(한우)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2437,7 +2437,7 @@
           "verified": "'혜담' 확인, 새로고침 재확인",
           "topic_detail": "숙소",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2452,7 +2452,7 @@
           "verified": "댓글 12→14(타인 댓글 1건 포함), '혜담' 확인(08:38 표시), 새로고침 재확인",
           "topic_detail": "음식(중식)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2467,7 +2467,7 @@
           "verified": "댓글 10→11, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(칼국수)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2482,7 +2482,7 @@
           "verified": "댓글 17→18, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(백숙)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2497,7 +2497,7 @@
           "verified": "댓글 7→8, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(돼지갈비)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2512,7 +2512,7 @@
           "verified": "댓글 2→3, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "나들이(당일치기)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2527,7 +2527,7 @@
           "verified": "댓글 12→13, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(돼지곰탕)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2542,7 +2542,7 @@
           "verified": "댓글 5→6, '혜담' 확인, 새로고침 재확인",
           "topic_detail": "음식(마라탕)",
           "post_published_at": null,
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         },
         {
           "date": "2026-12-11",
@@ -2559,7 +2559,7 @@
           "post_published_at": null,
           "time_note": "초 단위 원기록 없음 — 분 단위까지만 남아 있었음. 시·분은 원기록 그대로, 초는 00으로 두고 복원 불가를 명시.",
           "interval_note": "원기록이 문자열 'None'이었음 — 숫자 null로 정정. 직전 등록과의 실제 간격 초는 기록이 없어 복원 불가.",
-          "post_published_at_note": "발행일 미확인 — 12/11 등록 당시 기록하지 않았고, 이후 RSS에는 최근 10건만 남아 확인 불가"
+          "post_published_at_note": "RSS 10건 밖 — 복원 불가"
         }
       ],
       "skipped": [
@@ -2654,7 +2654,7 @@
         "1차: 4개 브라우저 작업 보고를 대조해 등록 시각·간격을 재계산. jiminroad 간격을 작업자 기재 114초에서 실제 직전 등록(08:41:07) 기준 105초로 정정.",
         "2차: 건너뛴 사유와 remaining_candidates를 다시 확인해 주제 제외·범위 밖·이미 댓글 있음·댓글창 없음으로 구분하고, 확인하지 못한 커버리지 공백(2~5페이지 후보)을 명시."
       ],
-      "post_published_at_note": "12/11 등록분 20건 중 3건은 팀장 확인으로 채움(모두 당일·전일 범위 밖 — mingminging- 11/20, episodei05 12/10, haehaedays 12/03). 나머지 17건은 RSS 최근 10건 범위를 벗어나 발행일 복원 불가. 다음 실행부터 등록 전 RSS/글 상단으로 발행일 확인 후 당일·전일만 등록."
+      "post_published_at_note": "20건 중 3건(mingminging- 11/20·haehaedays 12/03·episodei05 12/10)은 팀장 확인값으로 채움. 나머지 17건은 RSS 최근 10건 밖이라 복원 불가로 표시. 12/14 RSS 재조회에서도 12/1~12/12 범위만 남아 12/11 등록분은 복원되지 않음."
     },
     "2026-12-12": {
       "completedCount": 4,
@@ -3495,7 +3495,7 @@
       "published_at": "2026-12-11 10:00",
       "published_at_source": "블로그 공개 RSS pubDate(Fri, 11 Dec 2026 10:00:00 +0900) — 본문 상단은 '20시간 전' 상대 표기",
       "checked_at": "2026-12-12 06:53:00",
-      "typo_count": 7,
+      "typo_count": 14,
       "typos": [
         {
           "sentence": "증강현식 (AR)을 활용한 다크라이드이며, 4인이 함께 탑승합니다.",
@@ -3538,9 +3538,58 @@
           "wrong_part": "포비드 저니",
           "suggestion": "포비든 저니",
           "context_reason": "6건과 같은 시설을 가리키므로 '포비든'이 맞음"
+        },
+        {
+          "sentence": "엎드리는 자세로 탑승하는 기구이기 때문에 안전 보안이 굉장히 중요해요",
+          "wrong_part": "안전 보안이",
+          "suggestion": "안전 확보가",
+          "context_reason": "'안전 보안'은 어색한 결합이고 문맥상 '안전 확보'가 맞음",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "감탄사 밖에 안 나오는 공연입니다",
+          "wrong_part": "감탄사 밖에",
+          "suggestion": "감탄사밖에",
+          "context_reason": "'~밖에'는 앞말에 붙여 씀",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "연기 배우들이 스펙터클한 액션이 돋보이는 수상 액션 스턴트쇼입니다",
+          "wrong_part": "연기 배우들이 스펙터클한 액션이",
+          "suggestion": "연기 배우들의 스펙터클한 액션이",
+          "context_reason": "주어·서술어 호응 오류 — '배우들이 …액션이 돋보인다'가 되어 주어가 중복됨. '배우들의 액션이'로 고침",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "밤 - 낮컨셉 + 정전",
+          "wrong_part": "밤 - 낮컨셉 + 정전",
+          "suggestion": "밤 – 낮 컨셉 + 암전",
+          "context_reason": "'낮컨셉'은 띄어 쓰고, 공연에서 불을 끄는 것은 '정전'이 아니라 '암전'",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "(쇼 목록 번호) 01 · 02",
+          "wrong_part": "01·02",
+          "suggestion": "10·11",
+          "context_reason": "기구 01~09 뒤에 쇼 목록이 01·02로 번호가 다시 시작됨 — 이어지는 번호 10·11이 맞음",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "제목 '11개 놀이기구' / 본문 '9개의 기구와 2개의 쇼'",
+          "wrong_part": "11개 놀이기구",
+          "suggestion": "기구 11개가 아니라 '기구 9개 + 쇼 2개'에 맞춘 제목",
+          "context_reason": "제목이 쇼 2개까지 기구로 세어 실제 구성과 어긋남",
+          "source": "팀장 §23-G-16"
+        },
+        {
+          "sentence": "익스프레스 권 / 익스프레스 패스 · 비틀 쥬스",
+          "wrong_part": "익스프레스 권 ↔ 익스프레스 패스, 비틀 쥬스",
+          "suggestion": "표기 통일(익스프레스 패스), '비틀 쥬스'는 사장님 표기 확인",
+          "context_reason": "같은 대상을 두 표기로 씀 — 본문 안에서 하나로 통일 필요",
+          "source": "팀장 §23-G-16"
         }
       ],
-      "note": "고유명사·놀이기구 브랜드 표기는 제외하고 명백한 한국어 오탈자·문맥 오타만 셈. '포비드' 2회는 각각 1건으로 집계. 본문 수정 없음.",
+      "note": "원 검수 7건 + 팀장 §23-G-16 요청 7개 계열 추가 = 14건. 본문 수정 없음.",
       "awkward_refs": [
         {
           "sentence": "낮이 조형물들도 더 잘 보이고, 스토리도 눈에 띄어요",
@@ -3558,7 +3607,7 @@
       "published_at": "2026-12-12 12:34",
       "published_at_source": "RSS pubDate(Sat, 12 Dec 2026 12:34:55 +0900) — 본문 상단 '18시간 전'",
       "checked_at": "2026-12-13 06:45:05",
-      "typo_count": 10,
+      "typo_count": 11,
       "typos": [
         {
           "sentence": "오사카 유니버셜 스튜디오, 비오는 날 저렴하게 우비 구매하는 법",
@@ -3619,15 +3668,22 @@
           "wrong_part": "하루종일",
           "suggestion": "하루 종일",
           "context_reason": "'하루 종일'은 띄어 씀"
+        },
+        {
+          "sentence": "지도에 원형 표기 해둔 곳이 쥬라기 공원 더 라이드 입장줄입니다.",
+          "wrong_part": "표기 해둔",
+          "suggestion": "표기해 둔",
+          "context_reason": "'표기하다'는 한 단어이고 '-어 두다'는 띄어 씀(표기해 두다 → 관형형 '표기해 둔')",
+          "source": "팀장 §23-G-17"
         }
       ],
-      "note": "띄어쓰기 위주. 제목의 '비오는'이 가장 눈에 띄고, '진짜 였습니다'·'못사겠다'·'이다보니'는 붙여쓰기 오류. 본문 수정 없음."
+      "note": "원 검수 10건 + 팀장 §23-G-17 보충 1건 = 11건. 띄어쓰기 위주. 본문 수정 없음."
     }
   ],
   "typoChecksSummary": {
-    "checked_at": "2026-12-13 08:24:00",
+    "checked_at": "2026-12-14 06:52",
     "post_count": 4,
-    "typo_total": 60,
-    "note": "RSS(hyedam_log_.xml) 확인 결과 최신 글은 2026-12-12 12:34 발행 우비 구매법 글(224513404051)로 12/12 검수분과 동일 — 12/12 이후 새 발행 글이 없어 이번 회차 추가 검수 없음."
+    "typo_total": 68,
+    "note": "팀장 §23-G 반영: USJ 글 7개 계열 추가(총 14건), 우비 글 '표기 해둔→표기해 둔' 보충(총 11건). 본문 수정 없음."
   }
 }
