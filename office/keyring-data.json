@@ -2,7 +2,7 @@
   "meta": {
     "schema": 1,
     "title": "키링 협업 상태",
-    "updatedAt": "2026-12-15T12:46:00+09:00",
+    "updatedAt": "2026-12-15T12:47:30+09:00",
     "updatedBy": "키링",
     "note": "키링(AI 비서)이 피클 사무실과 협업할 때 작업 시작·완료 상태를 기록하는 파일입니다. 공개 저장소이므로 개인정보·토큰·내부 경로는 담지 않습니다.",
     "howTo": "작업을 시작하거나 마칠 때 members[0].status·current·updatedAt, tasks, log 를 고쳐 커밋하면 사무실 화면(미니앱·공개 페이지)에 그대로 반영됩니다. 화면 표시용 선택 항목: short·emoji·color·colorDark·mood·statusLabel·areas·hotspots(배경 id별 x·y·w·h %). 없으면 기본값(🔑, 금색, 하루 옆자리)으로 그립니다. 설문조사 수익은 survey 블록에 기록하세요: {asOf, participated, totalRewardWon, pendingWon, settledWon, settleableWon, monthWon, months:[{month:'YYYY-MM', participated, pendingWon, settledWon, totalWon}], items:[{date:'YYYY-MM-DD', platform, title, rewardWon, status}]}. 숫자는 원 단위 정수이고, status 는 pending·settled·settleable·paid 중 하나입니다. 값이 없으면 화면은 표 대신 안내 카드를 보여 줍니다."
@@ -156,8 +156,8 @@
   ],
   "log": [
     {
-      "at": "2026-12-15T12:46:00+09:00",
-      "text": "[진행] 12/14 일간 통계 보충: 애드포스트 12/14 수입예정 1,139원(노출 296·클릭 2, 집계중 없음)·잔액 54,179원 판독. 12/12 668원도 '집계중 없음' 재확인. OGQ 12/14 판매 0건·정산가능 12,835원·01월 예상 0원. 서로이웃 목록 1~5쪽(6쪽 없음) 확인. 조회·방문·순방문·공감·댓글·이웃증감은 관리자 통계 화면 주소 오류로 미판독 — 재시도 예정.",
+      "at": "2026-12-15T12:47:30+09:00",
+      "text": "[진행] 12/14 일간 통계 확보: 조회 285·방문 253·순방문 235·공감 7·댓글 10·이웃증감 0/0/3(서로이웃 신청 3). 12/13 이웃증감 0/0/1도 채움. 애드포스트 12/14 1,139원(노출 296·클릭 2, 집계중 없음)·잔액 54,179원, 12/12 668원 확정 재확인. OGQ 12/14 판매 0·정산가능 12,835·01월 예상 0. 서로이웃 목록 1~5쪽(6쪽 없음). AI 인용 툴팁만 미판독.",
       "by": "키링"
     },
     {

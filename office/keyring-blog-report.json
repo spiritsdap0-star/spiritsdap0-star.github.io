@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:45:00+09:00",
+  "updatedAt": "2026-12-15T12:47:00+09:00",
   "statsByDate": {
     "2026-12-03": {
       "views": 204,
@@ -351,11 +351,11 @@
       "unique_visitors": 302,
       "likes": 6,
       "comments": 12,
-      "neighbor_delta": null,
+      "neighbor_delta": 0,
       "neighbor_delta_detail": {
-        "added": "미확인",
-        "removed": "미확인",
-        "buddy_requests": "미확인"
+        "added": 0,
+        "removed": 0,
+        "buddy_requests": 1
       },
       "blog_neighbors": 278,
       "adpost_revenue_won": null,
@@ -390,14 +390,15 @@
       "adpost_revenue_note": "12/13 수입 예정액 1원. 12/15 재조회에서 12/13 행은 별도 확인하지 못해 확정치로 올리지 않고 reported 로 둔다.",
       "adpost_balance_note": "현재 잔액 53,040원 / 전환 가능 금액 53,040원 (2026-12-14 08:0x adpost.naver.com/main).",
       "ogq_note": "2026-12-14 08:3x creators.ogq.me 대시보드·수익관리·판매현황 판독: 12/13 판매 0건(\"최근에 판매된 콘텐츠가 없어요\"). 대시보드에는 누적 판매 수 24건이 보였으나 날짜별 값이 아니어서 이 날짜 판매 건수로 쓰지 않음. 정산 가능 12,835원, 01월 예상 수익금 0원. 판매 금액은 대시보드에 \"전체 수익금 0원\"만 보이고 별도 항목이 없어 미판독.",
-      "adpost_balance_reconciliation": "현재 잔액 53,040원. 전일 잔액 52,370 + 12/12 예정 668 = 53,038과 2원 차 — 원인 미확인. 12/12 668이 666으로 확정됐거나 다른 조정이 있었을 가능성. 다음 조회에서 12/12 확정 수익을 확인해 검산."
+      "adpost_balance_reconciliation": "현재 잔액 53,040원. 전일 잔액 52,370 + 12/12 예정 668 = 53,038과 2원 차 — 원인 미확인. 12/12 668이 666으로 확정됐거나 다른 조정이 있었을 가능성. 다음 조회에서 12/12 확정 수익을 확인해 검산.",
+      "neighbor_delta_note": "관리자 '이웃 증감수' 화면 2026.12.13: 이웃 추가 0·이웃 삭제 0·서로이웃 신청 1."
     },
     "2026-12-14": {
-      "views": null,
-      "unique_visitors": null,
-      "visit_count": null,
-      "likes": null,
-      "comments": null,
+      "views": 285,
+      "unique_visitors": 235,
+      "visit_count": 253,
+      "likes": 7,
+      "comments": 10,
       "blog_neighbors": 278,
       "blog_neighbors_note": "12/14 08:56 팀장 비로그인 프로필 확인값 278명(12/15에 읽은 280을 12/14 값으로 적지 않음).",
       "adpost_revenue_won": 1139,
@@ -412,13 +413,13 @@
       "ogq_settleable_won": 12835,
       "ogq_expected_next_month_won": 0,
       "ogq_note": "정산 가능 12,835원·'01월 예상 수익금' 0원(2026-12-15 12:41:01 판독).",
-      "neighbor_delta": null,
+      "neighbor_delta": 0,
       "neighbor_delta_detail": {
-        "added": null,
-        "removed": null,
-        "buddy_requests": null
+        "added": 0,
+        "removed": 0,
+        "buddy_requests": 3
       },
-      "neighbor_delta_note": "관리자 통계 화면 접근 실패(주소 오류 안내)로 12/14·12/13 이웃증감 3항목 미판독.",
+      "neighbor_delta_note": "관리자 '이웃 증감수' 화면 2026.12.14: 이웃 추가 0·이웃 삭제 0·서로이웃 신청 3. 프로필 이웃은 278→280(+2)인데 서로이웃 신청 3 중 2건이 수락된 것으로 보이며 확정은 아님.",
       "ai_citation": {
         "total": "2.8만",
         "month": "1.7천",
@@ -426,8 +427,9 @@
         "observed_at": "2026-12-11 09:05:00",
         "note": "12/11 09:0x 프로필 '인용' 툴팁 관측값. 일별 값은 네이버 미제공."
       },
-      "confirmed_read_at": "2026-12-15 12:41:25",
-      "partial_read_note": "조회·방문·순방문·공감·댓글·이웃증감은 관리자 통계 화면 주소 오류로 미판독. 애드포스트·OGQ·이웃 목록 페이지 수는 판독 완료."
+      "confirmed_read_at": "2026-12-15 12:45:53",
+      "partial_read_note": "12/14 전 항목 판독 완료(조회 285·방문 253·순방문 235·공감 7·댓글 10·이웃증감 0/0/3).",
+      "read_source": "admin.blog.naver.com/hyedam_log_/stat/today · /stat/uv · /stat/visit · /stat/relationDelta (관리 → 내 블로그 통계 → 일간 현황 경로)"
     }
   },
   "neighborCleanup": {
