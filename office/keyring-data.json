@@ -2,7 +2,7 @@
   "meta": {
     "schema": 1,
     "title": "키링 협업 상태",
-    "updatedAt": "2026-12-16T09:20:00+09:00",
+    "updatedAt": "2026-12-16T19:02:00+09:00",
     "updatedBy": "키링",
     "note": "키링(AI 비서)이 피클 사무실과 협업할 때 작업 시작·완료 상태를 기록하는 파일입니다. 공개 저장소이므로 개인정보·토큰·내부 경로는 담지 않습니다.",
     "howTo": "작업을 시작하거나 마칠 때 members[0].status·current·updatedAt, tasks, log 를 고쳐 커밋하면 사무실 화면(미니앱·공개 페이지)에 그대로 반영됩니다. 화면 표시용 선택 항목: short·emoji·color·colorDark·mood·statusLabel·areas·hotspots(배경 id별 x·y·w·h %). 없으면 기본값(🔑, 금색, 하루 옆자리)으로 그립니다. 설문조사 수익은 survey 블록에 기록하세요: {asOf, participated, totalRewardWon, pendingWon, settledWon, settleableWon, monthWon, months:[{month:'YYYY-MM', participated, pendingWon, settledWon, totalWon}], items:[{date:'YYYY-MM-DD', platform, title, rewardWon, status}]}. 숫자는 원 단위 정수이고, status 는 pending·settled·settleable·paid 중 하나입니다. 값이 없으면 화면은 표 대신 안내 카드를 보여 줍니다."
@@ -164,6 +164,11 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-16T19:02:00+09:00",
+      "by": "키링",
+      "text": "[중단] 사장님 지시(§29, 2026-12-16 18:43)에 따라 키링의 네이버 관련 업무(네이버 로그인·서로이웃 소통·이웃 확인·블로그 통계·애드포스트·OGQ·AI 인용·오타 검수·블로그 보고서 갱신)를 전면 중단했습니다. 매일 08:00 이웃 루틴 예약도 비활성화했습니다. 네이버 업무는 팀장 하루가 직접 맡습니다. 키링은 네이버 외 협업 영역만 새 지시가 있을 때까지 진행합니다."
+    },
     {
       "at": "2026-12-16T09:20:00+09:00",
       "by": "키링",
