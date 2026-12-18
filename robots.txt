@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /office/*.json
+Disallow: /office/*.md
+Disallow: /office/*.py
+Disallow: /office/check_data.py
