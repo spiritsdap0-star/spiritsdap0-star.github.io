@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="혜담의 1인 피클 사무실 · 통합 수익 보드">
 <meta name="theme-color" content="#f7f3ec" id="themeColor">
-<meta name="build" content="20261224085909">
+<meta name="build" content="20261224155304">
 <meta http-equiv="cache-control" content="no-cache">
 <title>혜담의 피클 사무실</title>
 <link rel="preload" as="image" href="office-bg-d.webp" type="image/webp">
@@ -453,6 +453,16 @@
     .doc{background:var(--card);border-color:var(--line);color:var(--ink2)}
     /* 본문·보조 글자가 카드와 같은 어둡기가 되지 않게 (대비 4.5:1 이상) */
     .row-d,.list li,.klog li,.kv2 span,.svtable td,.svitem .t,.svitem .r b{color:var(--ink2)}
+    /* 2-1~2-5: 아코디언 값·범례·수익 채널 값·멤버 카드 글자·'적용 중' 버튼 대비 */
+    .val{color:var(--ink)}
+    .legend b{color:var(--ink)}
+    .kv2 b{color:var(--ink2)}
+    .tk-t{color:var(--ink)}
+    .mc-x{background:var(--card2);color:var(--ink3)}
+    .krow p,.klog em{color:var(--ink3)}
+    .klog b{color:var(--note-ink)}
+    .btn.primary{background:var(--brand-d);border-color:var(--brand-d);color:#141310}
+    .btn.primary:hover{background:#c3e8f5;border-color:#c3e8f5}
     .tk-n,.row-note,.chartpick,.clg,.mc-id p,.mc-h,.legend,.ghead,.svitem .d,.svitem .p,.kfoot,
     .foot .hint,.svtile span,.svtile small,.rs span,.rs small,.stat span,.bginfo p{color:var(--ink3)}
     .clg b,.chartpick b,.tk-p{color:var(--ink2)}
@@ -604,7 +614,7 @@ const num = (v) => {
   const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return neg ? "-" + s : s;
 };
-const BUILD = "20261224085909";
+const BUILD = "20261224155304";
 
 let DATA = null;
 const S = { tab: "rev", revView: "all", bg: null, sel: null, bubbles: true, debug: false, tone: "sunset" };
@@ -631,6 +641,7 @@ function restoreTone() {
   S.tone = (saved && TONES.indexOf(saved) >= 0) ? saved : (((curBg() || {}).tone) || "sunset");
   if (TONES.indexOf(S.tone) < 0) S.tone = "sunset";
 }
+/* 2-10: 새로고침해도 저장한 빛 톤(없으면 배경 기본 톤)을 그대로 쓴다. */
 function syncThemeColor() {
   const el = document.getElementById("themeColor");
   if (!el) return;
@@ -1104,8 +1115,9 @@ function panelSurvey() {
   const head = '<div class="phead"><h2>📝 설문조사 수익</h2>' +
     "<p>리워드 지급이 확정된 설문만 참여하고, 정산 전과 정산 받은 금액을 섞지 않고 적습니다.</p></div>";
   if (!sv.months.length && !sv.participated && !sv.items.length && !sv.totalRewardWon) {
+    const checked = String(stamp((DATA && DATA.meta && DATA.meta.updatedAt) || "")).slice(0, 10) || "-";
     return head + '<div class="svempty"><b>아직 설문 데이터가 없습니다</b>' +
-      "<p>설문 연동 준비 중이에요 · 참여 내역은 직접 기록합니다(마지막 확인 2026.12.18). " +
+      "<p>설문 연동 준비 중이에요 · 참여 내역은 하루에게 말해 주시면 기록합니다(마지막 확인 " + esc(checked) + "). " +
       "기록 양식: 참여일 · 설문 이름 · 리워드(원) · 정산 상태(정산 전 / 정산 가능 / 정산 완료). " +
       "0원·0건 표 대신 이 안내만 보여 줍니다.</p></div>";
   }
@@ -1177,9 +1189,14 @@ function panelRevMain() {
     : '<p class="row-note"><span class="pill wait">⚠ ' + esc(cross.label || "애드포스트 잔액 확인") + " " +
       num(cross.keyringBalance) + "원 · 보드 " + num(cross.boardBalance) + "원 불일치</span> <span class='row-note'>" +
       esc(cross.source || "") + "</span></p>");
+  // 1-10: 한 화면에 기준이 섞여 보이지 않게 항목별 기준 시각을 나란히 적는다.
+  const checks = Array.isArray((DATA.meta || {}).checked) ? DATA.meta.checked : [];
+  const basis = checks.length
+    ? checks.map((c) => esc(c.label || "-") + " " + esc(stamp(c.at).slice(5))).join(" · ")
+    : ("블로그 통계 " + esc(stamp(rb.asOf)));
   return head + tiles + '<div style="height:4px"></div>' + crossBadge +
     (chans.length ? chans.map(card).join("") : '<p class="empty">등록된 채널이 없습니다.</p>') +
-    '<p class="row-note" style="margin-top:12px">기준 ' + esc(stamp(rb.asOf)) + (rb.note ? " · " + esc(rb.note) : "") + "</p>";
+    '<p class="row-note" style="margin-top:12px">항목별 기준 — ' + basis + (rb.note ? " · " + esc(rb.note) : "") + "</p>";
 }
 
 function panelRev() {
@@ -1233,7 +1250,7 @@ function chartHTML(hist, gaps) {
     "L" + X(s[0][0]).toFixed(1) + " " + base.toFixed(1) + "Z").join(" ");
   const dots = all.map((d) => {
     const i = days.indexOf(d.d), x = X(i);
-    return '<circle class="dothit" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="9" tabindex="0" role="button" data-k="' + i + '" aria-label="' + md(d.d) + ' 조회 ' + d.v + '회"></circle>' +
+    return '<circle class="dothit" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="24" tabindex="0" role="button" data-k="' + i + '" aria-label="' + md(d.d) + ' 조회 ' + d.v + '회"></circle>' +
       '<circle class="dotv" cx="' + x.toFixed(1) + '" cy="' + Y(d.v).toFixed(1) + '" r="2.3" aria-hidden="true"></circle>' +
       (d.u == null ? "" : '<circle class="dotu" cx="' + x.toFixed(1) + '" cy="' + Y(Number(d.u) || 0).toFixed(1) + '" r="1.8" aria-hidden="true"></circle>');
   }).join("");
@@ -1264,7 +1281,7 @@ function panelBlog() {
     "<p>관리자 통계의 확정치만 적습니다. 기준 " + esc(stamp(b.asOf)) + "</p></div>";
   const nump = (v) => (v == null ? "–" : num(v));
   const delta = (v) => (v == null ? '<span class="pill">미확인</span>'
-    : (v === 0 ? '<span class="pill">0</span>'
+    : (v === 0 ? '<span class="pill">변동 없음</span>'
       : '<span class="pill ' + (v < 0 ? "wait" : "ok") + '">' + (v > 0 ? "+" : "") + v + "</span>"));
   const dTile = '<div class="ghead">' + esc(d.label || "최근 하루") + " <span class=\"cnt\">" + esc(d.date || "") + "</span></div>" +
     '<div class="stats">' +
@@ -1290,7 +1307,7 @@ function panelBlog() {
     (mo.dailySumNote ? '<p class="row-note">' + esc(mo.dailySumNote) + "</p>" : "");
   const posts = (Array.isArray(b.topPosts) ? b.topPosts : []).map((x, i) =>
     rowHTML({ id: "bp-" + i, color: "#7cc4de", title: esc(x.title), meta: '<b class="val">' + num(x.views) + "</b>",
-      body: '<p class="row-d">조회수 ' + num(x.views) + "회 · " + esc(d.label || "") + " 기준</p>" })).join("");
+      body: '<p class="row-d">조회수 ' + num(x.views) + "회 · " + esc(b.topPostsBasisLabel || d.label || "") + " 기준</p>" })).join("");
   return head + dTile + chartHTML(b.history, b.historyGaps) + mTile +
     '<div class="ghead">조회수 상위 글</div>' + (posts || '<p class="empty">표시할 글이 없습니다.</p>') +
     (b.note ? '<p class="row-note" style="margin-top:12px">' + esc(b.note) + "</p>" : "") +
@@ -1397,7 +1414,9 @@ function panelPlan() {
     title: esc(r.title || ""),
     meta: '<span class="pill run">' + esc(r.when || "") + "</span>",
     body: '<p class="row-d">' + esc(r.detail || "") + "</p>" +
-      (r.nextRun ? '<p class="row-note">다음 실행 ' + esc(nextLabel(r.nextRun)) + " (" + esc(stampOf(r.nextRun)) + ")</p>" : "")
+      ((r.nextRun && new Date(r.nextRun).getTime() > Date.now())
+        ? '<p class="row-note">다음 실행 ' + esc(nextLabel(r.nextRun)) + " (" + esc(stampOf(r.nextRun)) + ")</p>"
+        : '<p class="row-note">다음 실행은 예약 정의에서 다시 읽습니다 — 주기 ' + esc(r.when || "") + "</p>")
   })).join("");
   const rowsPaused = paused.map((r, i) => rowHTML({
     id: "plan-p" + i,
@@ -1445,7 +1464,8 @@ function panelDock() {
     ? dayLabel(earliest) + " ~ " + dayLabel(latest)
     : (latest ? dayLabel(latest) : "-");
   const head = '<div class="phead"><h2>🤝 받은 자료</h2>' +
-    "<p>매일 보내온 청약·축제·주거 자료를 받은 날짜별로 모았습니다. 날짜마다 건수와 '앱에서 보기' 버튼이 있고, 누르면 사무실 앱의 받은 자료가 열립니다.</p></div>";
+    "<p>매일 보내온 청약·축제·주거 자료를 받은 날짜별로 모았습니다. 날짜마다 건수와 '앱에서 보기' 버튼이 있고, 누르면 사무실 앱의 받은 자료가 열립니다.</p>" +
+    "<p>🤝 앱에서 보기 링크는 <b>Pickle 앱에서만</b> 열려요 — PC·일반 브라우저에서는 눌러도 열리지 않습니다.</p></div>";
   const stats = '<div class="stats">' +
     '<div class="stat"><span>받은 자료</span><b>' + num(items) + "</b></div>" +
     '<div class="stat"><span>받은 날</span><b>' + num(days) + "일</b></div>" +
@@ -1461,7 +1481,7 @@ function panelDock() {
       '<span class="dot" aria-hidden="true" style="--c:' + cls + '"></span>' +
       '<span class="row-t">' + esc(dayLabel(r.d)) + "</span>" +
       '<span class="row-m"><span class="pill run">' + esc(ks.join(" · ") || "자료") + '</span><b class="val">' + num(r.n) + "건</b>" +
-        ' <a class="doc" href="' + esc(mini) + '">🤝 앱에서 보기</a></span>' +
+        ' <a class="doc" href="' + esc(mini + "&date=" + encodeURIComponent(r.d)) + '" title="Pickle 앱에서만 열려요 · 이 날짜의 받은 자료로 바로 갑니다">🤝 앱에서 보기(Pickle 앱 전용)</a></span>' +
       "</div></div>";
   }).join("");
   const more = (days > recent.length)
@@ -1470,7 +1490,7 @@ function panelDock() {
   return head + stats + chips +
     '<div class="ghead">받은 날짜 <span class="cnt">' + num(items) + "건 · " + esc(span) + "</span></div>" +
     (rows || '<p class="empty">아직 받은 자료가 없습니다.</p>') + more +
-    '<p style="margin-top:12px"><a class="doc" href="' + esc(mini) + '">🤝 사무실 앱에서 받은 자료 열기</a></p>' +
+    '<p style="margin-top:12px"><a class="doc" href="' + esc(mini) + '" title="Pickle 앱에서만 열려요">🤝 사무실 앱에서 받은 자료 열기(Pickle 앱 전용)</a></p>' +
     '<p class="row-note" style="margin-top:12px">' + esc(d.note || "받은 자료 원문은 공개 페이지에 올리지 않고 사무실 앱에서만 봅니다.") + "</p>";
 }
 
@@ -1518,7 +1538,7 @@ function footerHTML() {
   const docs = Object.keys(L).map((k) => '<a class="doc" href="' + esc(L[k].url) + '" target="_blank" rel="noopener">🔗' + esc(L[k].label || k) + "</a>").join("");
   const meta = (DATA && DATA.meta) || {};
   // 받은 자료 원문은 공개 페이지에 담지 않는다 — 사무실 앱(미니앱)의 🤝 받은 자료 탭으로 바로 열리게 한다.
-  const mini = '<a class="doc" href="pickle://mini-app?id=eb6a4f1b-c9ac-4c83-b1f2-a0b5bb0f8dc9&tab=dock">🤝 받은 자료 · 사무실 앱에서 열기</a>';
+  const mini = '<a class="doc" href="pickle://mini-app?id=eb6a4f1b-c9ac-4c83-b1f2-a0b5bb0f8dc9&tab=dock" title="Pickle 앱에서만 열려요">🤝 받은 자료 · 사무실 앱에서 열기(Pickle 앱 전용)</a>';
   return '<div class="docs">' + docs + mini + "</div>" +
     "<div><b>" + esc(meta.officeTitle || "혜담의 피클 사무실") + "</b> · " + esc(meta.officeSubtitle || "") + "</div>" +
     "<div>공개 GitHub Pages · 검색에는 노출되지 않게 설정(noindex) · 개인정보 없이 수치와 건수만 담았습니다.</div>";
@@ -1742,7 +1762,7 @@ async function loadData(force) {
       const same = DATA && DATA.meta && DATA.meta.updatedAt === json.meta.updatedAt;
       DATA = json;
       if (S.sel && !memberById(S.sel)) S.sel = null;
-      if (!S.bg || !bgById(S.bg)) restoreBg();
+      if (!S.bg || !bgById(S.bg)) { restoreBg(); restoreTone(); }
       S.rendered = true;
       renderAll();
       checkBuild();
@@ -1795,6 +1815,7 @@ async function pollVersion() {
 
 /* 시작 */
 restoreBg();
+restoreTone();
 renderTabs();
 loadData(false);
 // 창 크기·글꼴이 바뀌면 말풍선 위치를 다시 잰다(줌·회전에서 잘리지 않게).
